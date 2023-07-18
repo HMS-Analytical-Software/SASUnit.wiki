@@ -96,30 +96,37 @@ style color_list
 
 ##### Style elements for a table that looks like background (blindTable)
 
+```
 blindTable from table "Table that appears like background" 
 blindData from data "Data cell in a blind Table"
 blindHeader from header "Header cell in a blind Table"
 blindCaption from blindData "Caption row in a blind Table"
 blindDataStrong from DataStrong "Strong data cell in a blind Table"
 blindFixedFontData from blindData "Fixed font data cell in a blind Table"
+```
 
 
 ##### Style elements for test coverage report
 
+```
 tcgCoveredData "data cell with covered code in tcg report"
 tcgNonCoveredData "data cell with non-covered code in tcg report"
 tcgCommentData "data cell with commented code in tcg report"
 tcgNonContribData "data cell with non-contributing code in tcg report"
+```
 
 
 ##### Style elements for rendering overview pages
 
+```
 logerrcountmsg from blindData "Count of scenario error messages in test case overview"
 datacolumnerror "Renders an error in a column"
+```
 
 
 ##### Style elements for JQuery tablesorter
 
+```
 tablesorterheader "Tablesorter-header for jQuery TableSorter"
 headerSortUp "HeaderSortUp for jQuery TableSorter"
 tablesorterheaderSortUp "Ablesorter-headerSortUp for jQuery TableSorter"
@@ -127,10 +134,11 @@ tablesorterheaderAsc "Tablesorter-headerAsc for jQuery TableSorter"
 headerSortDown "HeaderSortDown for jQuery TableSorter"
 tablesorterheaderSortDown "Tablesorter-headerSortDown for jQuery TableSorter"
 tablesorterheaderDesc "Tablesorter-headerDesc for jQuery TableSorter"
-
+```
 
 ##### Style elements for SASUnit program documentation
 
+```
 pgmDocHeader from Header "Header of pgmdoc report"
 pgmDocTodoHeader from Header "Header of ToDo section in pgmdoc report"
 pgmDocTestHeader from Header "Header of Test section in pgmdoc report"
@@ -147,4 +155,5 @@ pgmDocTestData from pgmDocTestHeader "data cell of Test section in pgmdoc report
 pgmDocBugData from pgmDocBugHeader "data cell of Bug section in pgmdoc report"
 pgmDocRemarkData from pgmDocRemarkHeader  "data cell of Remark section in pgmdoc report"
 pgmDocDepData from pgmDocDepHeader "data cell of Deprecated section in pgmdoc report"
+```
 
