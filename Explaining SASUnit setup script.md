@@ -143,24 +143,26 @@ pause
 ## What do I have to change?
 
 You need to change where SAS is located (change values in bold):
+<pre>
 REM --------------------------------------------------------------------------------
 REM --- EnvVars for SAS Configuration ----------------------------------------------
-SET SASUNIT_HOST_OS=**windows**
-SET SASUNIT_HOST_ENCODING=**PCOEM850**
+SET SASUNIT_HOST_OS=<b>windows</b>
+SET SASUNIT_HOST_ENCODING=<b>PCOEM850</b>
 SET SASUNIT_SAS_VERSION=9.4
-SET SASUNIT_SASPATH=**C:\Program Files\SASHome\SASFoundation\%SASUNIT_SAS_VERSION%**
+SET SASUNIT_SASPATH=<b>C:\Program Files\SASHome\SASFoundation\%SASUNIT_SAS_VERSION%</b>
 SET SASUNIT_SAS_EXE=%SASUNIT_SASPATH%\sas.exe
 SET SASUNIT_SAS_CFG=%SASUNIT_SASPATH%\nls\%SASUNIT_LANGUAGE%\sasv9.cfg
 
 Then you need to adjust you SASUnit setup (change values in bold):
 REM --------------------------------------------------------------------------------
 REM --- EnvVars for SAS Unit Configuration -----------------------------------------
-SET SASUNIT_ROOT=**c:\projects\sasunit**
-SET SASUNIT_PROJECTROOT=**c:\projects\sasunit\example**
+SET SASUNIT_ROOT=<b>c:\projects\sasunit</b>
+SET SASUNIT_PROJECTROOT=<b>c:\projects\sasunit\example</b>
 SET SASUNIT_TESTDB_PATH=%SASUNIT_PROJECTROOT%\%SASUNIT_LANGUAGE%\testdb
 SET SASUNIT_LOG_PATH=%SASUNIT_PROJECTROOT%\%SASUNIT_LANGUAGE%\logs
 SET SASUNIT_SCN_LOG_PATH=%SASUNIT_PROJECTROOT%\%SASUNIT_LANGUAGE%\scn_logs
 SET SASUNIT_REPORT_PATH=%SASUNIT_PROJECTROOT%\%SASUNIT_LANGUAGE%\doc
-SET SASUNIT_RUNALL=**%SASUNIT_PROJECTROOT%\saspgm\run_all.sas**
+SET SASUNIT_RUNALL=<b>%SASUNIT_PROJECTROOT%\saspgm\run_all.sas</b>
 SET SASUNIT_LOG_LEVEL=INFO
 SET SASUNIT_SCN_LOG_LEVEL=INFO
+</pre>
