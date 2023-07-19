@@ -1,4 +1,4 @@
-New tickets can be created by every registered user of SourceForge, not only by project members. When creating a new ticket, please fill out the details as following:
+New tickets can be created by every registered user of Github, not only by project members. When creating a new ticket, please fill out the details as following:
 
 * **Ticket title**: should be short and descriptive.
 * **Milestone**: assignment to a specific completion time frame. You should not change the milestone from the default setting.
