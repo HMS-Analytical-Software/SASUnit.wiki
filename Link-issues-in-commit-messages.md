@@ -1,0 +1,3 @@
+To make changes you do within the SASUnit sourcecode replicable it is necessary to know why they were made. This is accomplished by linking the id of issues in the git commits.
+
+When a git commit solves an issue, you can simply link to it by including it in the commit message with a note like `closes #4`. Github will automatically detect these notes and close the linked issue as soon as the commit is merged into main.
