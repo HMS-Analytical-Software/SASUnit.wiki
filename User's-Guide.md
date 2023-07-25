@@ -7,7 +7,7 @@
 SASUnit is a unit testing framework for SAS(TM)-programs. It can be used for the development, execution and automatic documentation of tests for SAS programs. SASUnit is written purely on the basis of SAS macros and a few shell commands.
 
 * [System Requirements](System%20Requirements)
-* [Readme file and licence information](readme.v1.7)
+* [Readme file and licence information](readme)
 * [Installation and initial operation](Installation%20and%20initial%20operation)
 * [Getting started with unit testing of SAS programs](Getting%20started%20with%20unit%20testing%20of%20SAS%20programs) ([corresponding video on YouTube](http://www.youtube.com/watch?v=Kc66hADHNyI))
 * [How to and Best Practices](How%20to%20and%20Best%20Practices)
