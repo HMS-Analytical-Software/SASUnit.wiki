@@ -85,7 +85,7 @@ If a script does not run, i.e. shows errors in the command prompt window, try th
 * When there is a message "file not found", you probably used the wrong command script for your environment. See section about script choice above.
 * When using the proper command script for your environment, it might be that you have a non standard SAS installation. Copy the command script and modify the path to sas.exe in the copy.
 * When errors or warnings in the SAS log are indicated, first try to open the test report by means of the proper html file in example\\doc. If it opens, there is a link to run_all.log on the main page. Otherwise open example\\doc\sasunit\<language>\run_all.doc. Errors or Warnings might result from special configuration of your SAS or OS installation.
-* We have a support forum at https://sourceforge.net/p/sasunit/discussion/support/. 
+* We have a support forum at https://github.com/HMS-Analytical-Software/SASUnit/issues. 
 
 
 Back to [User's Guide](User's%20Guide)
