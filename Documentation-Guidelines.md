@@ -4,7 +4,7 @@ Documentation for users and developers of SASUnit should follow the following st
 ##### Structure
 
 
-Documentation is structured into books, chapters, sections and subsections and so on which are hierarchically linked wiki pages. Main page is [SASUnit Documentation Home](Home). We have two books - [User's Guide](User's%20Guide) and [Development Guidelines](Development%20Guidelines). For each book there is a hierarchical structure in linked subpages. Pages should be approximately the same size. 
+Documentation is structured into books, chapters, sections and subsections and so on which are hierarchically linked wiki pages. Main page is [Home](SASUnit Documentation Home). We have two books - [User's Guide](User's%20Guide) and [Development Guidelines](Development%20Guidelines). For each book there is a hierarchical structure in linked subpages. Pages should be approximately the same size. 
 
 
 ##### Linking and back linking
