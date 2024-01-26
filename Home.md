@@ -31,6 +31,14 @@ SASUnit is a [unit testing](http://en.wikipedia.org/wiki/Unit_testing) framework
 * see [System Requirements](System%20Requirements) for detailed test environements
 
 
+#### Project Vidoes on YouTube
+
+[SASUnit setting up made easy - with the new startup script](https://www.youtube.com/watch?v=9drW_6eg6G4&pp=ygUHc2FzdW5pdA%3D%3D)
+
+[How to use SASUnit with the Enterprise Guide](https://www.youtube.com/watch?v=dlW6V2puSFY&pp=ygUHc2FzdW5pdA%3D%3D)
+
+[SASUnit getting started](https://www.youtube.com/watch?v=Kc66hADHNyI&pp=ygUHc2FzdW5pdA%3D%3D)
+
 #### Project Screenhshots
 
 ![Interactive usage in Enterprise Guide](./images/sasunit_2_0.png)
