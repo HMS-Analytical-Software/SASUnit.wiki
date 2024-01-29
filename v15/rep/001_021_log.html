@@ -1,0 +1,68 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 021 in test scenario 001 (boxplot.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 1 
+==>
+<a href="#error001">1</a>
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+213        data blood_pressure2;
+214           set testdata.blood_pressure;
+215           if med=1 then do;
+216              output;
+217              med=2;
+218              output;
+219           end;
+220           else output;
+221        run;
+ 
+NOTE: There were 240 observations read from the data set TESTDATA.BLOOD_PRESSURE.
+NOTE: The data set WORK.BLOOD_PRESSURE2 has 360 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+222        %boxplot(data=blood_pressure2, x=visit, y=sbp, group=med, report=&g_work\report21.pdf)
+MPRINT(BOXPLOT):   proc sql noprint;
+MPRINT(BOXPLOT):   select distinct visit into :xvalues separated by '" "' from blood_pressure2;
+MPRINT(BOXPLOT):   select distinct visit into :xvalues2 separated by ' ' from blood_pressure2;
+MPRINT(BOXPLOT):   quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(BOXPLOT):   proc sql noprint;
+MPRINT(BOXPLOT):   select count(distinct med) into :count from blood_pressure2;
+MPRINT(BOXPLOT):   select min(med) into :lower from blood_pressure2;
+MPRINT(BOXPLOT):   quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+123                                                                                                                      The SAS System                                                                                           14:00 Friday, January 16, 20
+ 
+<span style="color:#FF0000"><a name="error001">ERROR: boxplot: Variable med must have exactly two values</a></span>
+223        %assertLogMsg(i_logMsg=ERROR: boxplot: Variable med must have exactly two values)
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG="C:\projects\sasunit\example\doc\sasunit\en/log/001.log" PRINT="C:\projects\sasunit\example\doc\sasunit\en/tst/001.lst" ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>

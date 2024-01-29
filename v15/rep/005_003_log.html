@@ -1,0 +1,43 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 003 in test scenario 005 (nobs.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+38         data big;
+39            do i=1 to 1000000;
+40               x=ranuni(0);
+41               output;
+42            end;
+43         run;
+ 
+14                                                                                                                       The SAS System                                                                                           14:00 Friday, January 16, 20
+ 
+NOTE: The data set WORK.BIG has 1000000 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+ 
+ 
+44         %let nobs=%nobs(big);
+45         %endTestcall()
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG="C:\projects\sasunit\example\doc\sasunit\en/log/005.log" PRINT="C:\projects\sasunit\example\doc\sasunit\en/tst/005.lst" ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>

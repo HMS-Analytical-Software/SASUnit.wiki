@@ -1,0 +1,298 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log from initSASUnit</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+1                                         The SAS System            14:00 Friday, January 16, 2015
+ 
+NOTE: Copyright (c) 2002-2012 by SAS Institute Inc., Cary, NC, USA.
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M0)
+      Licensed to HMS GMBH WINDOWS SERVER CLIENT 64BIT, Site 70128358.
+NOTE: This session is executing on the X64_7PRO  platform.
+ 
+ 
+ 
+NOTE: Updated analytical products:
+ 
+      SAS/STAT 12.3 (maintenance)
+      SAS/ETS 12.3 (maintenance)
+      SAS/OR 12.3 (maintenance)
+      SAS/IML 12.3 (maintenance)
+      SAS/QC 12.3 (maintenance)
+ 
+NOTE: Additional host information:
+ 
+ X64_7PRO WIN 6.1.7601 Service Pack 1 Workstation
+ 
+NOTE: SAS initialization used:
+      real time           0.15 seconds
+      cpu time            0.09 seconds
+ 
+NOTE: The macro _SCENARIO completed compilation without errors.
+      59 instructions 1792 bytes.
+MPRINT(_SCENARIO):  =MAX;
+NOTE: The macro _INITERRORHANDLER completed compilation without errors.
+      25 instructions 460 bytes.
+MPRINT(_SCENARIO):  ;
+NOTE: The macro _HANDLEERROR completed compilation without errors.
+      70 instructions 1712 bytes.
+NOTE: The macro _EXISTDIR completed compilation without errors.
+      42 instructions 856 bytes.
+MPRINT(_SCENARIO):   LIBNAME target "C:\projects\sasunit\example\doc\sasunit\en";
+NOTE: Libref TARGET was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en
+NOTE: The macro _LOADENVIRONMENT completed compilation without errors.
+      225 instructions 7500 bytes.
+NOTE: The macro _NOBS completed compilation without errors.
+      32 instructions 640 bytes.
+MPRINT(_LOADENVIRONMENT):   DATA _null_;
+MPRINT(_LOADENVIRONMENT):   SET target.tsu;
+MPRINT(_LOADENVIRONMENT):   call symput ('g_project' , tsu_project);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_root' , tsu_root);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunitroot' , tsu_sasunitroot);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunit' , tsu_sasunit);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunit_os' , tsu_sasunit_os);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasautos' , tsu_sasautos);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasautos0' , tsu_sasautos);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos1" , tsu_sasautos1);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos2" , tsu_sasautos2);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos3" , tsu_sasautos3);
+2                                                                                                                        The SAS System                                                                                           14:00 Friday, January 16, 20
+ 
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos4" , tsu_sasautos4);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos5" , tsu_sasautos5);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos6" , tsu_sasautos6);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos7" , tsu_sasautos7);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos8" , tsu_sasautos8);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos9" , tsu_sasautos9);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_autoexec' , tsu_autoexec);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sascfg' , tsu_sascfg);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasuser' , tsu_sasuser);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_testdata' , tsu_testdata);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_refdata' , tsu_refdata);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_doc' , tsu_doc);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_testcoverage' , put (tsu_testcoverage, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_verbose' , put (tsu_verbose, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_crossref' , put (tsu_crossref, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_crossrefsasunit', put (tsu_crossrefsasunit, z1.));
+MPRINT(_LOADENVIRONMENT):   RUN;
+ 
+NOTE: There were 1 observations read from the data set TARGET.TSU.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _ABSPATH completed compilation without errors.
+      55 instructions 1240 bytes.
+NOTE: The macro _DETECTSYMBOLS completed compilation without errors.
+      41 instructions 1300 bytes.
+MPRINT(_DETECTSYMBOLS):   proc printto log=work.detect.note.log new;
+MPRINT(_DETECTSYMBOLS):   run;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_DETECTSYMBOLS):   filename _detect catalog "work.detect.note.log";
+MPRINT(_DETECTSYMBOLS):   data _null_;
+MPRINT(_DETECTSYMBOLS):   infile _detect truncover;
+MPRINT(_DETECTSYMBOLS):   input line $char256.;
+MPRINT(_DETECTSYMBOLS):   call symput ("g_note", scan(line, 1, ':'));
+MPRINT(_DETECTSYMBOLS):   stop;
+MPRINT(_DETECTSYMBOLS):   run;
+ 
+NOTE: The infile _DETECT is:
+3                                                                                                                        The SAS System                                                                                           14:00 Friday, January 16, 20
+ 
+      Catalog Name=WORK.DETECT.NOTE.LOG,
+      Catalog Page Size=4096,
+      Number of Catalog Pages=4,
+      Created=Freitag, 16. Januar 2015 14:00:42,
+      Last Modified=Freitag, 16. Januar 2015 14:00:42,
+      Filename=C:\Temp\SAS Temporary Files\_TD6684_HD1PCMS0061_\detect.sas7bcat,
+      Release Created=9.0401M0,Host Created=X64_7PRO
+ 
+NOTE: 1 record was read from the infile _DETECT.
+      The minimum record length was 50.
+      The maximum record length was 50.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(_DETECTSYMBOLS):   filename _detect;
+NOTE: Fileref _DETECT has been deassigned.
+MPRINT(_DETECTSYMBOLS):   proc datasets lib=work nolist;
+MPRINT(_DETECTSYMBOLS):   delete detect / memtype=catalog;
+MPRINT(_DETECTSYMBOLS):   quit;
+ 
+NOTE: Deleting WORK.DETECT (memtype=CATALOG).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(_LOADENVIRONMENT):  ;
+MPRINT(_LOADENVIRONMENT):   LIBNAME testout "C:\projects\sasunit\example\doc\sasunit\en/tst";
+NOTE: Libref TESTOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst
+MPRINT(_LOADENVIRONMENT):   FILENAME testout "C:\projects\sasunit\example\doc\sasunit\en/tst";
+MPRINT(_LOADENVIRONMENT):   LIBNAME testdata "C:/projects/sasunit/example/dat";
+NOTE: Libref TESTDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\dat
+MPRINT(_LOADENVIRONMENT):   FILENAME testdata "C:/projects/sasunit/example/dat";
+MPRINT(_LOADENVIRONMENT):   LIBNAME refdata "C:/projects/sasunit/example/dat";
+NOTE: Libref REFDATA refers to the same physical library as TESTDATA.
+NOTE: Libref REFDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\dat
+MPRINT(_LOADENVIRONMENT):   FILENAME refdata "C:/projects/sasunit/example/dat";
+MPRINT(_LOADENVIRONMENT):   OPTIONS MAUTOSOURCE SASAUTOS=(SASAUTOS "C:/projects/sasunit/saspgm/sasunit" "C:/projects/sasunit/saspgm/sasunit/windows" "C:/projects/sasunit/example/saspgm" );
+NOTE: The macro _OSCMDS completed compilation without errors.
+      81 instructions 3220 bytes.
+MPRINT(_OSCMDS):   * retrieve dateformat from WINDOWS registry *;
+MPRINT(_OSCMDS):   * Set default if anything goes wrong *;
+MPRINT(_OSCMDS):   options noxwait xsync xmin;
+MPRINT(_OSCMDS):   options XWAIT XSYNC NOXMIN;
+MPRINT(_OSCMDS):   data _null_;
+4                                                                                                                        The SAS System                                                                                           14:00 Friday, January 16, 20
+ 
+MPRINT(_OSCMDS):   length g_dateformat $40;
+MPRINT(_OSCMDS):   infile "C:\Temp\SAS Temporary Files\_TD6684_HD1PCMS0061_\retrive_dateformat.txt";
+MPRINT(_OSCMDS):   input;
+MPRINT(_OSCMDS):   if index (upcase (_INFILE_), "REG_SZ") then do;
+MPRINT(_OSCMDS):   dateformat = lowcase (scan (_INFILE_,3," "));
+MPRINT(_OSCMDS):   * Building SAS-format name from WIN-Dateformat *;
+MPRINT(_OSCMDS):   * Set default for dateformat *;
+MPRINT(_OSCMDS):   g_dateformat = "nldate.";
+MPRINT(_OSCMDS):   * Check if monthname is displayed *;
+MPRINT(_OSCMDS):   if (index (dateformat,"mmm")=0) then do;
+MPRINT(_OSCMDS):   * Check order of day month year *;
+MPRINT(_OSCMDS):   index_d=index (dateformat,"d");
+MPRINT(_OSCMDS):   index_m=index (dateformat,"m");
+MPRINT(_OSCMDS):   index_y=index (dateformat,"y");
+MPRINT(_OSCMDS):   if (index_y &lt; index_m) then do;
+MPRINT(_OSCMDS):   if (index_d &lt; index_m) then do;
+MPRINT(_OSCMDS):   g_dateformat = "yyddmm10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   g_dateformat = "yymmdd10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   if (index_d &gt; index_m) then do;
+MPRINT(_OSCMDS):   g_dateformat = "mmddyy10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   g_dateformat = "ddmmyy10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   call symputx ("G_DATEFORMAT", trim (g_dateformat));
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   run;
+ 
+NOTE: The infile "C:\Temp\SAS Temporary Files\_TD6684_HD1PCMS0061_\retrive_dateformat.txt" is:
+      Filename=C:\Temp\SAS Temporary Files\_TD6684_HD1PCMS0061_\retrive_dateformat.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=91,
+      Last Modified=16. Januar 2015 14.00 Uhr,
+      Create Time=16. Januar 2015 14.00 Uhr
+ 
+NOTE: 4 records were read from the infile "C:\Temp\SAS Temporary Files\_TD6684_HD1PCMS0061_\retrive_dateformat.txt".
+      The minimum record length was 0.
+      The maximum record length was 45.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_LOADENVIRONMENT):  ;
+GLOBAL G_AUTOEXEC
+GLOBAL G_COPYDIR xcopy /E /I /Y
+GLOBAL G_CROSSREF 1
+5                                                                                                                        The SAS System                                                                                           14:00 Friday, January 16, 20
+ 
+GLOBAL G_CROSSREFSASUNIT 0
+GLOBAL G_DATEFORMAT ddmmyy10.
+GLOBAL G_DOC
+GLOBAL G_ENDCOMMAND
+GLOBAL G_ERROR ERROR
+GLOBAL G_ERROR_CODE
+GLOBAL G_ERROR_MACRO
+GLOBAL G_ERROR_MSG
+GLOBAL G_LOG C:\projects\sasunit\example\doc\sasunit\en/log
+GLOBAL G_LOGFILE
+GLOBAL G_MAKEDIR md
+GLOBAL G_NOTE NOTE
+GLOBAL G_PRINTFILE
+GLOBAL G_PROJECT SASUnit Examples
+GLOBAL G_REFDATA C:\projects\sasunit\example\dat
+GLOBAL G_REMOVEDIR rd /S /Q
+GLOBAL G_REMOVEFILE del /S /Q
+GLOBAL G_REP_ENCODING UTF8
+GLOBAL G_ROOT C:\projects\sasunit\example
+GLOBAL G_SASAUTOS C:/projects/sasunit/example/saspgm
+GLOBAL G_SASAUTOS0 C:/projects/sasunit/example/saspgm
+GLOBAL G_SASAUTOS1
+GLOBAL G_SASAUTOS2
+GLOBAL G_SASAUTOS3
+GLOBAL G_SASAUTOS4
+GLOBAL G_SASAUTOS5
+GLOBAL G_SASAUTOS6
+GLOBAL G_SASAUTOS7
+GLOBAL G_SASAUTOS8
+GLOBAL G_SASAUTOS9
+GLOBAL G_SASCFG C:/projects/sasunit/example/bin/sasunit.9.4.windows.en.cfg
+GLOBAL G_SASSTART "C:\Program Files\SASHome2\SASFoundation\9.4/sas.exe"
+GLOBAL G_SASUNIT C:/projects/sasunit/saspgm/sasunit
+GLOBAL G_SASUNITROOT C:/projects/sasunit
+GLOBAL G_SASUNIT_OS C:/projects/sasunit/saspgm/sasunit/windows
+GLOBAL G_SASUSER
+GLOBAL G_SPLASH -nosplash
+GLOBAL G_TARGET C:\projects\sasunit\example\doc\sasunit\en
+GLOBAL G_TESTCOVERAGE 1
+GLOBAL G_TESTDATA C:\projects\sasunit\example\dat
+GLOBAL G_TESTOUT C:\projects\sasunit\example\doc\sasunit\en/tst
+GLOBAL G_VERBOSE 1
+GLOBAL G_WARNING WARNING
+GLOBAL G_WORK C:\Temp\SAS Temporary Files\_TD6684_HD1PCMS0061_
+1          LIBNAME awork "C:\Temp\SAS Temporary Files\_TD3088_HD1PCMS0061_";
+NOTE: Libref AWORK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\Temp\SAS Temporary Files\_TD3088_HD1PCMS0061_
+2          DATA awork.check; RUN;
+ 
+NOTE: The data set AWORK.CHECK has 1 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+6                                                                                                                        The SAS System                                                                                           14:00 Friday, January 16, 20
+ 
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _TERMSCENARIO completed compilation without errors.
+      27 instructions 536 bytes.
+ 
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           0.31 seconds
+      cpu time            0.18 seconds
+ 
+</pre>
+</body>
+</html>
