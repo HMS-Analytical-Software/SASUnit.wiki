@@ -18,7 +18,7 @@ You always have a triplet of files:
 **sasunit.setup.9.4.cmd**: This is the core script file that will create all starting scripts.  
 **sasunit.setup.9.4.en.cmd**: Will create script files using english as SASUnit language.  
 **sasunit.setup.9.4.de.cmd**: Will create script files using german as SASUnit language.  
-This represents the script under WIndows
+This represents the script under Windows
 
 There is also a triplet with ending **.sh** for Linux environments.
 
