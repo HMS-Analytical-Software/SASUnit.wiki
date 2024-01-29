@@ -1,0 +1,56 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 003 in test scenario 003 (CrossReferenceTest3.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+45
+46         ods listing;
+47         %CrossReferenceTest3 (5);
+MPRINT(CROSSREFERENCETEST3):   proc freq data=test;
+MPRINT(CROSSREFERENCETEST3):   table sex*age;
+MPRINT(CROSSREFERENCETEST3):   title "A Standard Frequency Output";
+MPRINT(CROSSREFERENCETEST3):   run;
+ 
+NOTE: There were 19 observations read from the data set WORK.TEST.
+NOTE: The PROCEDURE FREQ printed page 5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(CROSSREFERENCETEST3):   Title;
+MPRINT(CROSSREFERENCETEST3):   data var;
+MPRINT(CROSSREFERENCETEST3):   var =
+MPRINT(CROSSREFERENCETEST4):   8;
+MPRINT(CROSSREFERENCETEST3):  ;
+MPRINT(CROSSREFERENCETEST3):   run;
+ 
+NOTE: The data set WORK.VAR has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+48
+49         %endTestcall()
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG=LOG PRINT=PRINT ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>

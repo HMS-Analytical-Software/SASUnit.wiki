@@ -1,0 +1,37 @@
+/**
+   \file
+   \ingroup    SASUNIT_REPORT
+
+   \brief      create HTML header for a page in the HTML report
+
+   \version    \$Revision: 451 $
+   \author     \$Author: klandwich $
+   \date       \$Date: 2015-09-07 08:49:43 +0200 (Mo, 07 Sep 2015) $
+   
+   \sa         For further information please refer to https://sourceforge.net/p/sasunit/wiki/User%27s%20Guide/
+               Here you can find the SASUnit documentation, release notes and license information.
+   \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/trunk/saspgm/sasunit/_reportheaderhtml.sas $
+   \copyright  This file is part of SASUnit, the Unit testing framework for SAS(R) programs.
+               For copyright information and terms of usage under the GPL license see included file readme.txt
+               or https://sourceforge.net/p/sasunit/wiki/readme/.
+			   
+  \deprecated No longer used because we create HTML now via SAS ODS
+
+   \param   i_title        page title (displayed in browser window)
+*/ /** \cond */ 
+
+%MACRO _reportHeaderHTML (i_title   
+                         );
+
+      PUT "<html xmlns=""http://www.w3.org/1999/xhtml"" xml:lang=""en"" lang=""en"">";
+      PUT "  <head>";
+      PUT "    <meta http-equiv=""Content-Type"" content=""text/xhtml;charset=utf-8"" />";
+      PUT "    <meta http-equiv=""Content-Style-Type"" content=""text/css"" />";
+      PUT "    <meta http-equiv=""Content-Language"" content=""de"" />";
+      PUT "    <link href=""css/SAS_SASUnit.css"" rel=""stylesheet"" type=""text/css"">";
+      PUT "    <link rel=""shortcut icon"" href=""./favicon.ico"" type=""image/x-icon"" />";
+      PUT "    <title>&i_title</title>";
+      PUT "  </head>";
+
+%MEND _reportHeaderHTML;
+/** \endcond */

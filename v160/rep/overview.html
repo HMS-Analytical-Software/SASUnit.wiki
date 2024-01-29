@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
+<meta name="Generator" content="SAS Software Version 9.4, see www.sas.com">
+<meta http-equiv="Content-Style-Type" content="text/css" /><meta http-equiv="Content-Language" content="EN" />
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<title>SASUnit Examples | &lt;a href=&quot;http://sourceforge.net/projects/sasunit/&quot; class=&quot;link&quot; title=&quot;SASUnit&quot; target=&quot;_blank&quot;&gt;SASUnit &lt;img src=&quot;SASUnit_Logo.png&quot; alt=&quot;SASUnit&quot; title=&quot;SASUnit&quot; width=26px height=26px align=&quot;top&quot; border=&quot;0&quot;&gt;&lt;/a&gt; Test Documentation</title>
+<link rel="stylesheet" type="text/css" href="css/SAS_SASUnit.css">
+<style type="text/css">
+<!--
+.l {text-align: left }
+.c {text-align: center }
+.r {text-align: right }
+.d {text-align: right }
+.j {text-align: justify }
+.t {vertical-align: top }
+.m {vertical-align: middle }
+.b {vertical-align: bottom }
+TD, TH {vertical-align: top }
+.stacked_cell{padding: 0 }
+-->
+</style>
+<script language="javascript" type="text/javascript">
+<!-- 
+function startup(){
+
+}
+function shutdown(){
+
+}
+
+//-->
+</script>
+
+</head>
+<body onload="startup()" onunload="shutdown()" class="body">
+
+<script language="javascript" type="text/javascript">
+<!-- 
+var _info = navigator.userAgent
+var _ie = (_info.indexOf("MSIE") > 0
+          && _info.indexOf("Win") > 0
+          && _info.indexOf("Windows 3.1") < 0);
+var _ie64 = _info.indexOf("x64") > 0
+
+//-->
+</script>
+
+<div class="branch">
+<a name="IDX459"></a>
+<table class="systitleandfootercontainer" width="100%" cellspacing="1" cellpadding="1" rules="none" frame="void" summary="Page Layout">
+<tr>
+<td class="c systemtitle">SASUnit Examples | <a href="http://sourceforge.net/projects/sasunit/" class="link" title="SASUnit" target="_blank">SASUnit <img src="SASUnit_Logo.png" alt="SASUnit" title="SASUnit" width=26px height=26px align="top" border="0"></a> Test Documentation</td>
+</tr>
+<tr>
+<td class="l systemtitle2"><ul class="tabs"> <li id="current"><a href="overview.html">Main Page</a></li> <li ><a href="scn_overview.html">Test Scenarios</a></li> <li ><a href="cas_overview.html">Test Cases</a></li> <li ><a href="auton_overview.html">Units under Test</a></li> </ul></td>
+</tr>
+</table><br>
+<div>
+<div align="left">
+<table class="table" cellspacing="2" cellpadding="1" rules="all" frame="box" summary="Procedure Report: Detailed and/or summarized report">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="c blindheader" scope="col">idColumn</th>
+<th class="c blindheader" scope="col">parameterColumn</th>
+<th class="c blindheader" scope="col">valueColumn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l m blinddata" colspan="3">Properties&nbsp;of&nbsp;this&nbsp;test&nbsp;suite</td>
+</tr>
+<tr>
+<th class="c header" colspan="3" scope="colgroup">Properties&nbsp;of&nbsp;project</th>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Name of project</th>
+<td class="l m data"><span title="SASUnit Examples" class="l">&g_project</span></td>
+<td class="l m data">SASUnit Examples</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Root directory</th>
+<td class="l m data"><span title="C:\projects\sasunit\example" class="l">&g_root</span></td>
+<td class="l m data"><span title="C:\projects\sasunit\example" class="l"><a href="file:///C:\projects\sasunit\example">C:\projects\sasunit\example</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Path to test repository</th>
+<td class="l m data"><span title="C:\projects\sasunit\example\doc\sasunit\en" class="l">&g_target</span></td>
+<td class="l m data"><span title="C:\projects\sasunit\example\doc\sasunit\en" class="l"><a href="file:///C:\projects\sasunit\example\doc\sasunit\en">doc/sasunit/en</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Program libraries<br/>
+(macro autocall paths)<br/>
+</th>
+<td class="l m data"><span title="C:/projects/sasunit/example/saspgm" class="l">&g_sasautos</span></td>
+<td class="l m data"><span title="C:/projects/sasunit/example/saspgm" class="l"><a href="file:///C:/projects/sasunit/example/saspgm">saspgm</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Folder for test data</th>
+<td class="l m data"><span title="C:/projects/sasunit/example/dat" class="l">&g_testdata</span></td>
+<td class="l m data"><span title="C:/projects/sasunit/example/dat" class="l"><a href="file:///C:/projects/sasunit/example/dat">dat</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Folder for reference data</th>
+<td class="l m data"><span title="C:/projects/sasunit/example/dat" class="l">&g_refdata</span></td>
+<td class="l m data"><span title="C:/projects/sasunit/example/dat" class="l"><a href="file:///C:/projects/sasunit/example/dat">dat</a>
+</span></td>
+</tr>
+<tr>
+<th class="c header" colspan="3" scope="colgroup">Configuration&nbsp;of&nbsp;SASUnit</th>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Path to SASUnit macros</th>
+<td class="l m data"><span title="C:/projects/sasunit/saspgm/sasunit" class="l">&g_sasunit</span><br/>
+<span title="C:/projects/sasunit/saspgm/sasunit/windows" class="l">&g_sasunit_os</span></td>
+<td class="l m data"><span title="C:/projects/sasunit/saspgm/sasunit" class="l"><a href="file:///C:/projects/sasunit/saspgm/sasunit">C:\projects\sasunit\saspgm\sasunit</a>
+</span><br/>
+<span title="C:/projects/sasunit/saspgm/sasunit/windows" class="l"><a href="file:///C:/projects/sasunit/saspgm/sasunit/windows">C:\projects\sasunit\saspgm\sasunit/windows</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SAS log of reporting job</th>
+<td class="l m data">&nbsp;</td>
+<td class="l m data"><span title="C:\projects\sasunit\example\doc\sasunit\en\run_all.log" class="l"><a href="file:///C:\projects\sasunit\example\doc\sasunit\en\run_all.log">doc/sasunit/en/run_all.log</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SASUnit data base version</th>
+<td class="l m data">&nbsp;</td>
+<td class="l m data">1.6.0</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SASUnit language</th>
+<td class="l m data">SASUNIT_LANGUAGE</td>
+<td class="l m data">en</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Encoding of HTML reports</th>
+<td class="l m data">&amp;g_rep_encoding</td>
+<td class="l m data">UTF8</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SASUnit started with test coverage</th>
+<td class="l m data">SASUNIT_COVERAGEASSESSMENT<br/>
+&amp;g_testcoverage</td>
+<td class="l m data">Yes<br/>
+Yes</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SASUnit started in overwrite mode</th>
+<td class="l m data">SASUNIT_OVERWRITE</td>
+<td class="l m data">Yes</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Document call hierarchy</th>
+<td class="l m data">&amp;g_crossref</td>
+<td class="l m data">Yes</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Call hierarchy includes SASUnit macros</th>
+<td class="l m data">&amp;g_crossrefsasunit</td>
+<td class="l m data">Yes</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Number of test scenarios (failed)</th>
+<td class="l m data">&nbsp;</td>
+<td class="l m data">12 (1)</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Number of test cases (failed)</th>
+<td class="l m data">&nbsp;</td>
+<td class="l m data">55 (1)</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Number of assertions (failed)</th>
+<td class="l m data">&nbsp;</td>
+<td class="l m data">141 (1)</td>
+</tr>
+<tr>
+<th class="c header" colspan="3" scope="colgroup">Properties&nbsp;of&nbsp;run-time&nbsp;environment</th>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SAS configuration file for test scenarios</th>
+<td class="l m data"><span title="C:/projects/sasunit/example/bin/sasunit.9.4.windows.en.cfg" class="l">&g_sascfg</span></td>
+<td class="l m data"><span title="C:/projects/sasunit/example/bin/sasunit.9.4.windows.en.cfg" class="l"><a href="file:///C:/projects/sasunit/example/bin/sasunit.9.4.windows.en.cfg">bin/sasunit.9.4.windows.en.cfg</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Platform</th>
+<td class="l m data">&amp;SYSSCP<br/>
+&amp;SYSSCPL</td>
+<td class="l m data">WIN<br/>
+X64_7PRO</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SAS Version</th>
+<td class="l m data">&amp;SYSVLONG4</td>
+<td class="l m data">9.04.01M2P07232014</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Encoding of SAS session</th>
+<td class="l m data">&amp;SYSENCODING</td>
+<td class="l m data">wlatin1</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">User ID</th>
+<td class="l m data">&amp;SYSUSERID</td>
+<td class="l m data">landwich</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<br>
+<table class="systitleandfootercontainer" width="100%" cellspacing="1" cellpadding="1" rules="none" frame="void" summary="Page Layout">
+<tr>
+<td class="l systemfooter"><hr size="1"></td>
+</tr>
+<tr>
+<td class="r systemfooter2"><small>Generated on    Monday,   15 February 2016,  9:58:33 by <a href="http://sourceforge.net/projects/sasunit/" class="link" title="SASUnit" onclick="window.open(this.href); return false;"> SASUnit <img src="SASUnit_Logo.png" title="SASUnit" alt="SASUnit" width=18px height=18px align="absmiddle" border="0"></a> Version 1.6.0 (464) </small></td>
+</tr>
+</table><br>
+</div>
+</body>
+</html>
