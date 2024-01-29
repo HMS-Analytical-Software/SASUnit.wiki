@@ -1,0 +1,79 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 001 in test scenario 002 (basedatasets.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+34         %basedatasets
+NOTE: The macro BASEDATASETS completed compilation without errors.
+      7 instructions 572 bytes.
+MPRINT(BASEDATASETS):   data work.Customer;
+MPRINT(BASEDATASETS):   do i=1 to 5;
+MPRINT(BASEDATASETS):   CustomerNumber=i;
+MPRINT(BASEDATASETS):   CustomerName="Customer " !! put (i,z2.);
+MPRINT(BASEDATASETS):   output;
+MPRINT(BASEDATASETS):   end;
+MPRINT(BASEDATASETS):   drop i;
+MPRINT(BASEDATASETS):   run;
+ 
+NOTE: The data set WORK.CUSTOMER has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(BASEDATASETS):   data work.Contracts;
+MPRINT(BASEDATASETS):   do i=1 to 8;
+MPRINT(BASEDATASETS):   ContractNumber=i;
+MPRINT(BASEDATASETS):   ContractType=mod (i,3)+1;
+MPRINT(BASEDATASETS):   output;
+MPRINT(BASEDATASETS):   end;
+MPRINT(BASEDATASETS):   drop i;
+MPRINT(BASEDATASETS):   run;
+ 
+NOTE: The data set WORK.CONTRACTS has 8 observations and 2 variables.
+6                                                                                                                        The SAS System                                                                                             11:39 Friday, March 21, 20
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(BASEDATASETS):   data work.CustomerContracts;
+MPRINT(BASEDATASETS):   do i=1 to 8;
+MPRINT(BASEDATASETS):   ContractNumber=i;
+MPRINT(BASEDATASETS):   CustomerNumber=mod (i,5)+1;
+MPRINT(BASEDATASETS):   output;
+MPRINT(BASEDATASETS):   end;
+MPRINT(BASEDATASETS):   drop i;
+MPRINT(BASEDATASETS):   run;
+ 
+NOTE: The data set WORK.CUSTOMERCONTRACTS has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+35         %endTestCall()
+NOTE: The macro ENDTESTCALL completed compilation without errors.
+      67 instructions 2128 bytes.
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG="c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3\example\doc\sasunit\en/log/002.log" PRINT="c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3\example\doc\sasunit\en/tst/002.lst" ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>

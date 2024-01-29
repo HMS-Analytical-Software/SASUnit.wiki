@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<link href="tabs.css" rel="stylesheet" type="text/css"/><link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
+<meta name="Generator" content="SAS Software Version 9.3, see www.sas.com">
+<meta http-equiv="Content-Style-Type" content="text/css" /><meta http-equiv="Content-Language" content="EN" />
+<meta http-equiv="Content-type" content="text/html; charset=windows-1252">
+<title>SASUnit Examples | &lt;a href=&quot;http://sourceforge.net/projects/sasunit/&quot; class=&quot;link&quot; title=&quot;SASUnit&quot; target=&quot;_blank&quot;&gt;SASUnit &lt;img src=&quot;SASUnit_Logo.png&quot; alt=&quot;SASUnit&quot; title=&quot;SASUnit&quot; width=26px height=26px align=&quot;top&quot; border=&quot;0&quot;&gt;&lt;/a&gt; Test Documentation</title>
+<link rel="stylesheet" type="text/css" href="SAS_SASUnit.css">
+<style type="text/css">
+<!--
+.l {text-align: left }
+.c {text-align: center }
+.r {text-align: right }
+.d {text-align: right }
+.j {text-align: justify }
+.t {vertical-align: top }
+.m {vertical-align: middle }
+.b {vertical-align: bottom }
+TD, TH {vertical-align: top }
+.stacked_cell{padding: 0 }
+-->
+</style>
+<script language="javascript" type="text/javascript">
+<!-- 
+function startup(){
+
+}
+function shutdown(){
+
+}
+
+//-->
+</script>
+
+</head>
+<body onload="startup()" onunload="shutdown()" class="body">
+
+<script language="javascript" type="text/javascript">
+<!-- 
+var _info = navigator.userAgent
+var _ie = (_info.indexOf("MSIE") > 0
+          && _info.indexOf("Win") > 0
+          && _info.indexOf("Windows 3.1") < 0);
+var _ie64 = _info.indexOf("x64") > 0
+
+//-->
+</script>
+
+<div class="branch">
+<a name="IDX"></a>
+<table class="systitleandfootercontainer" width="100%" cellspacing="1" cellpadding="1" rules="none" frame="void" summary="Page Layout">
+<tr>
+<td class="c systemtitle">SASUnit Examples | <a href="http://sourceforge.net/projects/sasunit/" class="link" title="SASUnit" target="_blank">SASUnit <img src="SASUnit_Logo.png" alt="SASUnit" title="SASUnit" width=26px height=26px align="top" border="0"></a> Test Documentation</td>
+</tr>
+<tr>
+<td class="l systemtitle2"><div class="tabs"><ul> <li class="current"><a href="overview.html"><span>Main Page</span></a></li> <li ><a href="scn_overview.html"><span>Test Scenarios</span></a></li> <li ><a href="cas_overview.html"><span>Test Cases</span></a></li> <li ><a href="auton_overview.html"><span>Units under Test</span></a></li> </ul></div></td>
+</tr>
+</table><br>
+<div>
+<div align="left">
+<table class="table" cellspacing="2" cellpadding="1" rules="all" frame="box" summary="Procedure Report: Detailed and/or summarized report">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="c blindheader" scope="col">idColumn</th>
+<th class="c blindheader" scope="col">parameterColumn</th>
+<th class="c blindheader" scope="col">valueColumn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l m blinddata" colspan="3">Properties&nbsp;of&nbsp;this&nbsp;test&nbsp;suite</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Name of project</th>
+<td class="l m data"><span title="SASUnit Examples" class="l">&amp;g_project</span></td>
+<td class="l m data">SASUnit Examples</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Root directory</th>
+<td class="l m data"><span title="c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3" class="l">&amp;g_root</span></td>
+<td class="l m data"><span title="c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3" class="l"><a href="file:///c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3">c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Path to test repository</th>
+<td class="l m data"><span title="c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3\example\doc\sasunit\en" class="l">&amp;g_target</span></td>
+<td class="l m data"><span title="c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3\example\doc\sasunit\en" class="l"><a href="file:///c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3\example\doc\sasunit\en">example/doc/sasunit/en</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Program libraries<br>
+(macro autocall paths)<br>
+</th>
+<td class="l m data"><span title="c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/saspgm" class="l">&amp;g_sasautos</span></td>
+<td class="l m data"><span title="c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/saspgm" class="l"><a href="file:///c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/saspgm">example/saspgm</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SAS configuration file for test scenarios</th>
+<td class="l m data"><span title="c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/bin/sasunit.9.3.windows.en.cfg" class="l">&amp;g_sascfg</span></td>
+<td class="l m data"><span title="c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/bin/sasunit.9.3.windows.en.cfg" class="l"><a href="file:///c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/bin/sasunit.9.3.windows.en.cfg">example/bin/sasunit.9.3.windows.en.cfg</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Folder for test data</th>
+<td class="l m data"><span title="c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/dat" class="l">&amp;g_testdata</span></td>
+<td class="l m data"><span title="c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/dat" class="l"><a href="file:///c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/dat">example/dat</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Folder for reference data</th>
+<td class="l m data"><span title="c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/dat" class="l">&amp;g_refdata</span></td>
+<td class="l m data"><span title="c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/dat" class="l"><a href="file:///c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/example/dat">example/dat</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Path to SASUnit macros</th>
+<td class="l m data"><span title="c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/saspgm/sasunit" class="l">&amp;g_sasunit</span></td>
+<td class="l m data"><span title="c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/saspgm/sasunit" class="l"><a href="file:///c:/.jenkins/jobs/SASUnit Build Release ZIP-File/workspace/v1.3/saspgm/sasunit">saspgm/sasunit</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SAS log of reporting job</th>
+<td class="l m data">&nbsp;</td>
+<td class="l m data"><span title="c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3\example\doc\sasunit\en\run_all.log" class="l"><a href="file:///c:\.jenkins\jobs\SASUnit Build Release ZIP-File\workspace\v1.3\example\doc\sasunit\en\run_all.log">example/doc/sasunit/en/run_all.log</a>
+</span></td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SASUnit Data Base Version</th>
+<td class="l m data">&nbsp;</td>
+<td class="l m data">1.3.0</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Platform</th>
+<td class="l m data">&amp;SYSSCP<br>
+&amp;SYSSCPL</td>
+<td class="l m data">WIN<br>
+X64_7PRO</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SAS Version</th>
+<td class="l m data">&amp;SYSVLONG4</td>
+<td class="l m data">9.03.01M2P08152012</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Encoding of SAS session</th>
+<td class="l m data">&amp;SYSENCODING</td>
+<td class="l m data">wlatin1</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">User ID</th>
+<td class="l m data">&amp;SYSUSERID</td>
+<td class="l m data">redmine-svn</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">SASUnit Language</th>
+<td class="l m data">SASUNIT_LANGUAGE</td>
+<td class="l m data">en</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Number of test scenarios</th>
+<td class="l m data">&nbsp;</td>
+<td class="l m data">6</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Number of test cases</th>
+<td class="l m data">&nbsp;</td>
+<td class="l m data">43</td>
+</tr>
+<tr>
+<th class="l m rowheader" scope="row">Number of assertions</th>
+<td class="l m data">&nbsp;</td>
+<td class="l m data">105</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<br>
+<table class="systitleandfootercontainer" width="100%" cellspacing="1" cellpadding="1" rules="none" frame="void" summary="Page Layout">
+<tr>
+<td class="l systemfooter"><hr size="1"></td>
+</tr>
+<tr>
+<td class="r systemfooter2"><small>Generated on    Friday,      21 March 2014, 11:39:57 by <a href="http://sourceforge.net/projects/sasunit/" class="link" title="SASUnit" onclick="window.open(this.href); return false;"> SASUnit <img src="SASUnit_Logo.png" title="SASUnit" alt="SASUnit" width=18px height=18px align="absmiddle" border="0"></a> Version 1.3.0 (320) </small></td>
+</tr>
+</table><br>
+</div>
+</body>
+</html>
