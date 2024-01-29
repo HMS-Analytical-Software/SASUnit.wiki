@@ -1,0 +1,1583 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test scenario 002 (assertImage.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+1                                         The SAS System               11:41 Sunday, June 18, 2017
+ 
+NOTE: Copyright (c) 2002-2012 by SAS Institute Inc., Cary, NC, USA.
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M2)
+      Licensed to HMS GMBH JMP CLINICAL, Site 70105186.
+NOTE: This session is executing on the X64_7PRO  platform.
+ 
+ 
+ 
+NOTE: Updated analytical products:
+ 
+      SAS/STAT 13.2
+      SAS/IML 13.2
+ 
+NOTE: Additional host information:
+ 
+ X64_7PRO WIN 6.1.7601 Service Pack 1 Workstation
+ 
+NOTE: SAS initialization used:
+      real time           1.32 seconds
+      cpu time            0.43 seconds
+ 
+NOTE: The macro _SCENARIO completed compilation without errors.
+      59 instructions 1792 bytes.
+MPRINT(_SCENARIO):  =MAX;
+NOTE: The macro _INITERRORHANDLER completed compilation without errors.
+      25 instructions 460 bytes.
+MPRINT(_SCENARIO):  ;
+NOTE: The macro _HANDLEERROR completed compilation without errors.
+      70 instructions 1712 bytes.
+NOTE: The macro _EXISTDIR completed compilation without errors.
+      42 instructions 856 bytes.
+MPRINT(_SCENARIO):   LIBNAME target "C:\projects\sasunit\example\doc\sasunit\en";
+NOTE: Libref TARGET was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en
+NOTE: The macro _LOADENVIRONMENT completed compilation without errors.
+      225 instructions 7500 bytes.
+NOTE: The macro _NOBS completed compilation without errors.
+      32 instructions 640 bytes.
+MPRINT(_LOADENVIRONMENT):   DATA _null_;
+MPRINT(_LOADENVIRONMENT):   SET target.tsu;
+MPRINT(_LOADENVIRONMENT):   call symput ('g_project' , tsu_project);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_root' , tsu_root);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunitroot' , tsu_sasunitroot);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunit' , tsu_sasunit);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunit_os' , tsu_sasunit_os);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasautos' , tsu_sasautos);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasautos0' , tsu_sasautos);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos1" , tsu_sasautos1);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos2" , tsu_sasautos2);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos3" , tsu_sasautos3);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos4" , tsu_sasautos4);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos5" , tsu_sasautos5);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos6" , tsu_sasautos6);
+2                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos7" , tsu_sasautos7);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos8" , tsu_sasautos8);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos9" , tsu_sasautos9);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_autoexec' , tsu_autoexec);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sascfg' , tsu_sascfg);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasuser' , tsu_sasuser);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_testdata' , tsu_testdata);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_refdata' , tsu_refdata);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_doc' , tsu_doc);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_testcoverage' , put (tsu_testcoverage, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_verbose' , put (tsu_verbose, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_crossref' , put (tsu_crossref, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_crossrefsasunit', put (tsu_crossrefsasunit, z1.));
+MPRINT(_LOADENVIRONMENT):   RUN;
+ 
+NOTE: There were 1 observations read from the data set TARGET.TSU.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _ABSPATH completed compilation without errors.
+      55 instructions 1240 bytes.
+NOTE: The macro _DETECTSYMBOLS completed compilation without errors.
+      41 instructions 1300 bytes.
+MPRINT(_DETECTSYMBOLS):   proc printto log=work.detect.note.log new;
+MPRINT(_DETECTSYMBOLS):   run;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(_DETECTSYMBOLS):   filename _detect catalog "work.detect.note.log";
+MPRINT(_DETECTSYMBOLS):   data _null_;
+MPRINT(_DETECTSYMBOLS):   infile _detect truncover;
+MPRINT(_DETECTSYMBOLS):   input line $char256.;
+MPRINT(_DETECTSYMBOLS):   call symput ("g_note", scan(line, 1, ':'));
+MPRINT(_DETECTSYMBOLS):   stop;
+MPRINT(_DETECTSYMBOLS):   run;
+ 
+NOTE: The infile _DETECT is:
+      Catalog Name=WORK.DETECT.NOTE.LOG,
+      Catalog Page Size=4096,
+      Number of Catalog Pages=4,
+3                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+      Created=Sonntag, 18. Juni 2017 11:41:46,
+      Last Modified=Sonntag, 18. Juni 2017 11:41:46,
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\detect.sas7bcat,
+      Release Created=9.0401M2,Host Created=X64_7PRO
+ 
+NOTE: 1 record was read from the infile _DETECT.
+      The minimum record length was 50.
+      The maximum record length was 50.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_DETECTSYMBOLS):   filename _detect;
+NOTE: Fileref _DETECT has been deassigned.
+MPRINT(_DETECTSYMBOLS):   proc datasets lib=work nolist;
+MPRINT(_DETECTSYMBOLS):   delete detect / memtype=catalog;
+MPRINT(_DETECTSYMBOLS):   quit;
+ 
+NOTE: Deleting WORK.DETECT (memtype=CATALOG).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+ 
+ 
+MPRINT(_LOADENVIRONMENT):  ;
+MPRINT(_LOADENVIRONMENT):   LIBNAME testout "C:\projects\sasunit\example\doc\sasunit\en/tst";
+NOTE: Libref TESTOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst
+MPRINT(_LOADENVIRONMENT):   FILENAME testout "C:\projects\sasunit\example\doc\sasunit\en/tst";
+MPRINT(_LOADENVIRONMENT):   LIBNAME testdata "C:/projects/sasunit/example/dat";
+NOTE: Libref TESTDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\dat
+MPRINT(_LOADENVIRONMENT):   FILENAME testdata "C:/projects/sasunit/example/dat";
+MPRINT(_LOADENVIRONMENT):   LIBNAME refdata "C:/projects/sasunit/example/dat";
+NOTE: Libref REFDATA refers to the same physical library as TESTDATA.
+NOTE: Libref REFDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\dat
+MPRINT(_LOADENVIRONMENT):   FILENAME refdata "C:/projects/sasunit/example/dat";
+MPRINT(_LOADENVIRONMENT):   OPTIONS MAUTOSOURCE SASAUTOS=(SASAUTOS "C:/projects/sasunit/saspgm/sasunit" "C:/projects/sasunit/saspgm/sasunit/windows" "C:/projects/sasunit/example/saspgm" );
+NOTE: The macro _OSCMDS completed compilation without errors.
+      85 instructions 3352 bytes.
+MPRINT(_OSCMDS):   * retrieve dateformat from WINDOWS registry *;
+MPRINT(_OSCMDS):   * Set default if anything goes wrong *;
+MPRINT(_OSCMDS):   options noxwait xsync xmin;
+MPRINT(_OSCMDS):   options XWAIT XSYNC NOXMIN;
+MPRINT(_OSCMDS):   data _null_;
+MPRINT(_OSCMDS):   length g_dateformat $40 dateformat $80;
+MPRINT(_OSCMDS):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\retrive_dateformat.txt";
+MPRINT(_OSCMDS):   input;
+4                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+MPRINT(_OSCMDS):   if index (upcase (_INFILE_), "REG_SZ") then do;
+MPRINT(_OSCMDS):   dateformat = lowcase (scan (_INFILE_,3," "));
+MPRINT(_OSCMDS):   * Building SAS-format name from WIN-Dateformat *;
+MPRINT(_OSCMDS):   * Set default for dateformat *;
+MPRINT(_OSCMDS):   g_dateformat = "nldate.";
+MPRINT(_OSCMDS):   * Check if monthname is displayed *;
+MPRINT(_OSCMDS):   if (index (dateformat,"mmm")=0) then do;
+MPRINT(_OSCMDS):   * Check order of day month year *;
+MPRINT(_OSCMDS):   index_d=index (dateformat,"d");
+MPRINT(_OSCMDS):   index_m=index (dateformat,"m");
+MPRINT(_OSCMDS):   index_y=index (dateformat,"y");
+MPRINT(_OSCMDS):   if (index_y &lt; index_m) then do;
+MPRINT(_OSCMDS):   if (index_d &lt; index_m) then do;
+MPRINT(_OSCMDS):   g_dateformat = "yyddmm10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   g_dateformat = "yymmdd10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   if (index_d &gt; index_m) then do;
+MPRINT(_OSCMDS):   g_dateformat = "mmddyy10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   g_dateformat = "ddmmyy10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   call symputx ("G_DATEFORMAT", trim (g_dateformat));
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\retrive_dateformat.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\retrive_dateformat.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=91,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 4 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\retrive_dateformat.txt".
+      The minimum record length was 0.
+      The maximum record length was 45.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_LOADENVIRONMENT):  ;
+GLOBAL G_AUTOEXEC
+GLOBAL G_COPYDIR xcopy /E /I /Y
+GLOBAL G_CROSSREF 1
+GLOBAL G_CROSSREFSASUNIT 1
+GLOBAL G_DATEFORMAT ddmmyy10.
+GLOBAL G_DOC
+5                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+GLOBAL G_ENDCOMMAND
+GLOBAL G_ERROR ERROR
+GLOBAL G_ERROR_CODE
+GLOBAL G_ERROR_MACRO
+GLOBAL G_ERROR_MSG
+GLOBAL G_INFILE_OPTIONS IGNOREDOSEOF
+GLOBAL G_LOG C:\projects\sasunit\example\doc\sasunit\en/log
+GLOBAL G_LOGFILE
+GLOBAL G_MAKEDIR md
+GLOBAL G_NOTE NOTE
+GLOBAL G_PRINTFILE
+GLOBAL G_PROJECT SASUnit Examples
+GLOBAL G_REFDATA C:\projects\sasunit\example\dat
+GLOBAL G_REMOVEDIR rd /S /Q
+GLOBAL G_REMOVEFILE del /S /Q
+GLOBAL G_REP_ENCODING UTF8
+GLOBAL G_ROOT C:\projects\sasunit\example
+GLOBAL G_SASAUTOS C:/projects/sasunit/example/saspgm
+GLOBAL G_SASAUTOS0 C:/projects/sasunit/example/saspgm
+GLOBAL G_SASAUTOS1
+GLOBAL G_SASAUTOS2
+GLOBAL G_SASAUTOS3
+GLOBAL G_SASAUTOS4
+GLOBAL G_SASAUTOS5
+GLOBAL G_SASAUTOS6
+GLOBAL G_SASAUTOS7
+GLOBAL G_SASAUTOS8
+GLOBAL G_SASAUTOS9
+GLOBAL G_SASCFG C:/projects/sasunit/example/bin/sasunit.9.4.windows.en.cfg
+GLOBAL G_SASSTART "C:\Program Files\SASHome2\SASFoundation\9.4/sas.exe"
+GLOBAL G_SASUNIT C:/projects/sasunit/saspgm/sasunit
+GLOBAL G_SASUNITROOT C:/projects/sasunit
+GLOBAL G_SASUNIT_OS C:/projects/sasunit/saspgm/sasunit/windows
+GLOBAL G_SASUSER
+GLOBAL G_SPLASH -nosplash
+GLOBAL G_TARGET C:\projects\sasunit\example\doc\sasunit\en
+GLOBAL G_TESTCOVERAGE 1
+GLOBAL G_TESTDATA C:\projects\sasunit\example\dat
+GLOBAL G_TESTOUT C:\projects\sasunit\example\doc\sasunit\en/tst
+GLOBAL G_VERBOSE 1
+GLOBAL G_WARNING WARNING
+GLOBAL G_WORK C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_
+1          /**
+2             \file
+3             \ingroup    SASUNIT_EXAMPLES_TEST
+4
+5             \brief      Test examples for assertImage.sas
+6
+7             \version    \$Revision: 456 $
+8             \author     \$Author: klandwich $
+9             \date       \$Date: 2015-09-17 14:15:34 +0200 (Do, 17 Sep 2015) $
+10            \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/trunk/saspgm/test/assertimage_test.sas $
+11            \copyright  Copyright 2010, 2012 HMS Analytical Software GmbH.
+6                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+12                        This file is part of SASUnit, the Unit testing framework for SAS(R) programs.
+13                        For terms of usage under the GPL license see included file readme.txt
+14                        or https://sourceforge.net/p/sasunit/wiki/readme.v1.2/.
+15         */ /** \cond */
+16
+17         %MACRO _createtestfiles();
+18            %_copyfile(&g_root/dat/rose.jpg, &g_work./rose.jpg);
+19            %_copyfile(&g_root/dat/rose.jpg, &g_work./rose_copy.jpg);
+20            %_copyfile(&g_root/dat/reconstruct.jpg, &g_work./reconstruct.jpg);
+21
+22            options printerpath=png nodate;
+23            ods printer file="%sysfunc(pathname(work))/class.png";
+24               proc print data=sashelp.class;
+25               run;
+26            ods printer close;
+27
+28            data class;
+29               set sashelp.class;
+30               if name="Barbara" then age=20;
+31            run;
+32
+33            options printerpath=png nodate;
+34            ods printer file="%sysfunc(pathname(work))/class1.png";
+35               proc print data=class;
+36               run;
+37            footnote .j=r "01/07/2015";
+38            ods printer file="%sysfunc(pathname(work))/class2.png";
+39               proc print data=sashelp.class;
+40               run;
+41            footnote .j=r "02/07/2015";
+42            ods printer file="%sysfunc(pathname(work))/class3.png";
+43               proc print data=sashelp.class;
+44               run;
+45            footnote;
+46            ods printer close;
+47
+48         %MEND _createtestfiles;
+NOTE: The macro _CREATETESTFILES completed compilation without errors.
+      12 instructions 1044 bytes.
+49
+50         %MACRO _adaptToOS();
+51            %GLOBAL
+52               assertImage_script
+53               assertImage_image1
+54               assertImage_image2
+55               assertImage_image3
+56               assertImage_image4
+57               assertImage_image5
+58               assertImage_image6
+59               assertImage_image7
+60            ;
+61            /* Prepare macro variables to adapt to OS specific test */
+62            %IF %LOWCASE(%SYSGET(SASUNIT_HOST_OS)) EQ windows %THEN %DO;
+7                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+63               %LET assertImage_script        =%sysfunc(translate(&g_sasunit_os.\assertImage.cmd,\,/));
+64               %LET assertImage_image1        =%sysfunc(translate(&g_work.\rose.jpg        ,\ ,/));
+65               %LET assertImage_image2        =%sysfunc(translate(&g_work.\rose_copy.jpg   ,\ ,/));
+66               %LET assertImage_image3        =%sysfunc(translate(&g_work.\reconstruct.jpg ,\ ,/));
+67               %LET assertImage_image4        =%sysfunc(translate(&g_work.\class.png       ,\ ,/));
+68               %LET assertImage_image5        =%sysfunc(translate(&g_work.\class1.png      ,\ ,/));
+69               %LET assertImage_image6        =%sysfunc(translate(&g_work.\class2.png       ,\ ,/));
+70               %LET assertImage_image7        =%sysfunc(translate(&g_work.\class3.png      ,\ ,/));
+71
+72            %END;
+73            %ELSE %IF %LOWCASE(%SYSGET(SASUNIT_HOST_OS)) EQ linux %THEN %DO;
+74               %LET assertImage_script        =%_abspath(&g_sasunit_os.,assertImage.sh);
+75               %LET assertImage_image1        =%_abspath(&g_work.,rose.jpg);
+76               %LET assertImage_image2        =%_abspath(&g_work.,rose_copy.jpg);
+77               %LET assertImage_image3        =%_abspath(&g_work.,reconstruct.jpg);
+78               %LET assertImage_image4        =%_abspath(&g_work.,class.png);
+79               %LET assertImage_image5        =%_abspath(&g_work.,class1.png);
+80               %LET assertImage_image6        =%_abspath(&g_work.,class2.png);
+81               %LET assertImage_image7        =%_abspath(&g_work.,class3.png);
+82            %END;
+83         %MEND _adaptToOS;
+NOTE: The macro _ADAPTTOOS completed compilation without errors.
+      84 instructions 2632 bytes.
+84
+85         /* create test files */
+86         %_createtestfiles;
+NOTE: The macro _COPYFILE completed compilation without errors.
+      21 instructions 740 bytes.
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\projects\sasunit\example/dat/rose.jpg" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_/rose.jpg" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\projects\sasunit\example/dat/rose.jpg" is:
+      Filename=C:\projects\sasunit\example\dat\rose.jpg,
+      RECFM=N,LRECL=1048576,File Size (bytes)=4069,
+      Last Modified=17. September 2015 14.10 Uhr,
+      Create Time=05. Februar 2016 10.15 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_/rose.jpg" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+ 
+8                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+ 
+MPRINT(_CREATETESTFILES):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\projects\sasunit\example/dat/rose.jpg" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_/rose_copy.jpg" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\projects\sasunit\example/dat/rose.jpg" is:
+      Filename=C:\projects\sasunit\example\dat\rose.jpg,
+      RECFM=N,LRECL=1048576,File Size (bytes)=4069,
+      Last Modified=17. September 2015 14.10 Uhr,
+      Create Time=05. Februar 2016 10.15 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_/rose_copy.jpg" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose_copy.jpg,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_CREATETESTFILES):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\projects\sasunit\example/dat/reconstruct.jpg" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_/reconstruct.jpg" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\projects\sasunit\example/dat/reconstruct.jpg" is:
+      Filename=C:\projects\sasunit\example\dat\reconstruct.jpg,
+      RECFM=N,LRECL=1048576,File Size (bytes)=4294,
+      Last Modified=17. September 2015 14.10 Uhr,
+      Create Time=05. Februar 2016 10.15 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_/reconstruct.jpg" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+9                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+ 
+ 
+MPRINT(_CREATETESTFILES):  ;
+MPRINT(_CREATETESTFILES):   options printerpath=png nodate;
+MPRINT(_CREATETESTFILES):   ods printer file="C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_/class.png";
+NOTE: Writing ODS PRINTER output to DISK destination "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class.png", printer "png".
+MPRINT(_CREATETESTFILES):   proc print data=sashelp.class;
+MPRINT(_CREATETESTFILES):   run;
+ 
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The PROCEDURE PRINT printed page 1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.12 seconds
+ 
+ 
+MPRINT(_CREATETESTFILES):   ods printer close;
+NOTE: ODS PRINTER printed 1 page to C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class.png.
+MPRINT(_CREATETESTFILES):   data class;
+MPRINT(_CREATETESTFILES):   set sashelp.class;
+MPRINT(_CREATETESTFILES):   if name="Barbara" then age=20;
+MPRINT(_CREATETESTFILES):   run;
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.CLASS has 19 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(_CREATETESTFILES):   options printerpath=png nodate;
+MPRINT(_CREATETESTFILES):   ods printer file="C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_/class1.png";
+NOTE: Writing ODS PRINTER output to DISK destination "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class1.png", printer "png".
+MPRINT(_CREATETESTFILES):   proc print data=class;
+MPRINT(_CREATETESTFILES):   run;
+ 
+NOTE: There were 19 observations read from the data set WORK.CLASS.
+NOTE: The PROCEDURE PRINT printed page 2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.14 seconds
+ 
+ 
+MPRINT(_CREATETESTFILES):   footnote .j=r "01/07/2015";
+MPRINT(_CREATETESTFILES):   ods printer file="C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_/class2.png";
+NOTE: ODS PRINTER printed 1 page to C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class1.png.
+NOTE: Writing ODS PRINTER output to DISK destination "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class2.png", printer "png".
+MPRINT(_CREATETESTFILES):   proc print data=sashelp.class;
+MPRINT(_CREATETESTFILES):   run;
+ 
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The PROCEDURE PRINT printed page 3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.14 seconds
+10                                                                                                                       The SAS System
+ 
+      cpu time            0.12 seconds
+ 
+ 
+MPRINT(_CREATETESTFILES):   footnote .j=r "02/07/2015";
+MPRINT(_CREATETESTFILES):   ods printer file="C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_/class3.png";
+NOTE: ODS PRINTER printed 1 page to C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class2.png.
+NOTE: Writing ODS PRINTER output to DISK destination "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class3.png", printer "png".
+MPRINT(_CREATETESTFILES):   proc print data=sashelp.class;
+MPRINT(_CREATETESTFILES):   run;
+ 
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The PROCEDURE PRINT printed page 4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.14 seconds
+ 
+ 
+MPRINT(_CREATETESTFILES):   footnote;
+MPRINT(_CREATETESTFILES):   ods printer close;
+NOTE: ODS PRINTER printed 1 page to C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class3.png.
+87         %_adaptToOS;
+NOTE: The macro LOWCASE completed compilation without errors.
+      29 instructions 504 bytes.
+88
+89         %let scnid = %substr(00&g_scnid,%length(&g_scnid));
+90
+91         %*** test case 1 ------------------------------------ ***;
+92         %initTestcase(i_object   = assertImage.sas
+NOTE: The macro INITTESTCASE completed compilation without errors.
+      153 instructions 4480 bytes.
+93                      ,i_desc     = Tests with matching and non matching images
+94                      )
+NOTE: The macro _GETAUTOCALLNUMBER completed compilation without errors.
+      68 instructions 1332 bytes.
+NOTE: The macro CMPRES completed compilation without errors.
+      43 instructions 816 bytes.
+NOTE: The macro LEFT completed compilation without errors.
+      43 instructions 772 bytes.
+NOTE: The macro QTRIM completed compilation without errors.
+      42 instructions 800 bytes.
+NOTE: The macro VERIFY completed compilation without errors.
+      65 instructions 1332 bytes.
+NOTE: The macro _STDPATH completed compilation without errors.
+      77 instructions 1820 bytes.
+MPRINT(INITTESTCASE):   PROC SQL NOPRINT;
+MPRINT(INITTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 002;
+MPRINT(INITTESTCASE):   SELECT exa_id INTO :l_exaid FROM target.exa WHERE lowcase (exa_pgm) = "assertimage.sas" and exa_auton=0;
+MPRINT(INITTESTCASE):   INSERT INTO target.cas VALUES ( 002 ,1 ,109 ,"assertImage.sas" ,"Tests with matching and non matching images" ,
+MPRINT(INITTESTCASE):  "" ,1813405307.233 ,. ,. );
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+MPRINT(INITTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+11                                                                                                                       The SAS System
+ 
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== test case 1 ======================================================
+MPRINT(INITTESTCASE):   PROC PRINTTO NEW LOG="C:\projects\sasunit\example\doc\sasunit\en/log/002_001.log" PRINT="C:\projects\sasunit\example\doc\sasunit\en/tst/002_001.lst" ;
+MPRINT(INITTESTCASE):   RUN;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=002;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   UPDATE target.cas SET cas_end = 1813405307.264 WHERE cas_scnid = 002 AND cas_id = 1;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=002;
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   DATA _null_;
+MPRINT(ENDTESTCALL):   INFILE "C:\projects\sasunit\example\doc\sasunit\en/tst/002_001.lst";
+MPRINT(ENDTESTCALL):   INPUT;
+MPRINT(ENDTESTCALL):   CALL symput ('l_filled','1');
+12                                                                                                                       The SAS System
+ 
+MPRINT(ENDTESTCALL):   STOP;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+NOTE: The infile "C:\projects\sasunit\example\doc\sasunit\en/tst/002_001.lst" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\002_001.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\projects\sasunit\example\doc\sasunit\en/tst/002_001.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _DELFILE completed compilation without errors.
+      26 instructions 552 bytes.
+MPRINT(ENDTESTCALL):   ODS _ALL_ CLOSE;
+96
+97         %assertImage(i_script             =&assertImage_script.
+NOTE: The macro ASSERTIMAGE completed compilation without errors.
+      251 instructions 6912 bytes.
+98                     ,i_expected           =&assertImage_image1.
+99                     ,i_actual             =&assertImage_image2.
+100                    ,i_expected_shell_rc  =0
+101                    ,i_modifier           =-metric ae
+102                    ,i_desc               =Images match
+103                    );
+NOTE: The macro _GETSCENARIOTESTID completed compilation without errors.
+      138 instructions 3708 bytes.
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 002;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 002 AND tst_casid= 1;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+NOTE: The macro _CREATETESTSUBFOLDER completed compilation without errors.
+      68 instructions 1896 bytes.
+NOTE: The macro _GETTESTSUBFOLDER completed compilation without errors.
+      112 instructions 2920 bytes.
+13                                                                                                                       The SAS System
+ 
+MPRINT(_CREATETESTSUBFOLDER):  ;
+NOTE: The macro _MKDIR completed compilation without errors.
+      60 instructions 1648 bytes.
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_001_assertimage" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_001_assertimage/_image_exp.jpg" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg,
+      RECFM=N,LRECL=1048576,File Size (bytes)=4069,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_001_assertimage/_image_exp.jpg" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_001_assertimage\_image_exp.jpg,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+14                                                                                                                       The SAS System
+ 
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose_copy.jpg" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_001_assertimage/_image_act.jpg" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose_copy.jpg" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose_copy.jpg,
+      RECFM=N,LRECL=1048576,File Size (bytes)=4069,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_001_assertimage/_image_act.jpg" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_001_assertimage\_image_act.jpg,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+NOTE: The macro _XCMDWITHPATH completed compilation without errors.
+      80 instructions 2088 bytes.
+MPRINT(_XCMDWITHPATH):   OPTIONS noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: "C:\projects\sasunit\saspgm\sasunit\windows\assertImage.cmd" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary
+Files\_TD1924_HD1PCMS0125_\rose_copy.jpg" "C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_001_assertimage\_image_diff.png" "-metric ae" "0" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt"
+MPRINT(_XCMDWITHPATH):   DATA _NULL_;
+MPRINT(_XCMDWITHPATH):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt" truncover;
+MPRINT(_XCMDWITHPATH):   input;
+MPRINT(_XCMDWITHPATH):   putlog _infile_;
+MPRINT(_XCMDWITHPATH):   RUN;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=402,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+sasunit_image1: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg"
+sasunit_image2: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose_copy.jpg"
+sasunit_mod: -metric ae
+sasunit_dest: "C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_001_assertimage\_image_diff.png"
+15                                                                                                                       The SAS System
+ 
+sasunit_threshold: 0
+Pixels different: 0
+retCode: 0
+NOTE: 7 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt".
+      The minimum record length was 10.
+      The maximum record length was 109.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_XCMDWITHPATH):   OPTIONS XWAIT XSYNC NOXMIN;
+MPRINT(ASSERTIMAGE):  ;
+NOTE: The macro _ASSERTS completed compilation without errors.
+      161 instructions 4560 bytes.
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertImage: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=002;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 002 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 002 , 1 ,1 ,"assertImage" ,"Images match " ,"0#.jpg#C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg " ,"0#.jpg#C:\Users\landwich\AppData\Local\Temp\SAS Temporary
+Files\_TD1924_HD1PCMS0125_\rose_copy.jpg " ,0 ,"assertImage: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.1 (assertImage) =====================================
+MPRINT(ASSERTIMAGE):  ;
+104
+105        %assertImage(i_script             =&assertImage_script.
+106                    ,i_expected           =&assertImage_image1.
+107                    ,i_actual             =&assertImage_image3.
+108                    ,i_expected_shell_rc  =1
+109                    ,i_modifier           =-metric ae
+110                    ,i_desc               =Images do not match
+111                    );
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 002;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+16                                                                                                                       The SAS System
+ 
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 002 AND tst_casid= 1;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_002_assertimage" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_002_assertimage/_image_exp.jpg" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg,
+      RECFM=N,LRECL=1048576,File Size (bytes)=4069,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_002_assertimage/_image_exp.jpg" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_002_assertimage\_image_exp.jpg,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+17                                                                                                                       The SAS System
+ 
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_002_assertimage/_image_act.jpg" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg,
+      RECFM=N,LRECL=1048576,File Size (bytes)=4294,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_002_assertimage/_image_act.jpg" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_002_assertimage\_image_act.jpg,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_XCMDWITHPATH):   OPTIONS noxwait xsync xmin;
+======== OS Command Start ========
+ERROR(SASUNIT): Sysrc : 1 -&gt; An Error occured
+NOTE(SASUNIT): SYSEXEC COMMAND IS: "C:\projects\sasunit\saspgm\sasunit\windows\assertImage.cmd" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary
+Files\_TD1924_HD1PCMS0125_\reconstruct.jpg" "C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_002_assertimage\_image_diff.png" "-metric ae" "0" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt"
+MPRINT(_XCMDWITHPATH):   DATA _NULL_;
+MPRINT(_XCMDWITHPATH):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt" truncover;
+MPRINT(_XCMDWITHPATH):   input;
+MPRINT(_XCMDWITHPATH):   putlog _infile_;
+MPRINT(_XCMDWITHPATH):   RUN;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=407,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+18                                                                                                                       The SAS System
+ 
+sasunit_image1: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg"
+sasunit_image2: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg"
+sasunit_mod: -metric ae
+sasunit_dest: "C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_002_assertimage\_image_diff.png"
+sasunit_threshold: 0
+Pixels different: 2959
+retCode: 1
+NOTE: 7 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt".
+      The minimum record length was 10.
+      The maximum record length was 111.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_XCMDWITHPATH):   OPTIONS XWAIT XSYNC NOXMIN;
+MPRINT(ASSERTIMAGE):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertImage: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=002;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 002 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 002 , 1 ,2 ,"assertImage" ,"Images do not match " ,"1#.jpg#C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg " ,"1#.jpg#C:\Users\landwich\AppData\Local\Temp\SAS
+Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg " ,0 ,"assertImage: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.2 (assertImage) =====================================
+MPRINT(ASSERTIMAGE):  ;
+112
+113        %assertImage(i_script             =&assertImage_script.
+114                    ,i_expected           =&assertImage_image1.
+115                    ,i_actual             =&assertImage_image3.
+116                    ,i_expected_shell_rc  =0
+117                    ,i_modifier           =-metric ae %nrbquote(-fuzz 25%)
+118                    ,i_desc               =%str(Images do not match, but threshold param used with fuzz)
+119                    );
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 002;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+19                                                                                                                       The SAS System
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 002 AND tst_casid= 1;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_003_assertimage" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_003_assertimage/_image_exp.jpg" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg,
+      RECFM=N,LRECL=1048576,File Size (bytes)=4069,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_003_assertimage/_image_exp.jpg" is:
+20                                                                                                                       The SAS System
+ 
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_003_assertimage\_image_exp.jpg,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_003_assertimage/_image_act.jpg" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg,
+      RECFM=N,LRECL=1048576,File Size (bytes)=4294,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_003_assertimage/_image_act.jpg" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_003_assertimage\_image_act.jpg,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_XCMDWITHPATH):   OPTIONS noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: "C:\projects\sasunit\saspgm\sasunit\windows\assertImage.cmd" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary
+Files\_TD1924_HD1PCMS0125_\reconstruct.jpg" "C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_003_assertimage\_image_diff.png" "-metric ae -fuzz 25%" "0" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt
+MPRINT(_XCMDWITHPATH):   DATA _NULL_;
+MPRINT(_XCMDWITHPATH):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt" truncover;
+MPRINT(_XCMDWITHPATH):   input;
+MPRINT(_XCMDWITHPATH):   putlog _infile_;
+MPRINT(_XCMDWITHPATH):   RUN;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=414,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+21                                                                                                                       The SAS System
+ 
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+sasunit_image1: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg"
+sasunit_image2: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg"
+sasunit_mod: -metric ae -fuzz 25%
+sasunit_dest: "C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_003_assertimage\_image_diff.png"
+sasunit_threshold: 0
+Pixels different: 0
+retCode: 0
+NOTE: 7 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt".
+      The minimum record length was 10.
+      The maximum record length was 111.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_XCMDWITHPATH):   OPTIONS XWAIT XSYNC NOXMIN;
+MPRINT(ASSERTIMAGE):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertImage: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=002;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 002 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 002 , 1 ,3 ,"assertImage" ,"Images do not match, but threshold param used with fuzz " ,"0#.jpg#C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\rose.jpg "
+,"0#.jpg#C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\reconstruct.jpg " ,0 ,"assertImage: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.3 (assertImage) =====================================
+MPRINT(ASSERTIMAGE):  ;
+120
+121        %assertImage(i_script             =&assertImage_script.
+122                    ,i_expected           =&assertImage_image4.
+123                    ,i_actual             =&assertImage_image5.
+124                    ,i_expected_shell_rc  =1
+125                    ,i_modifier           =-metric ae
+126                    ,i_desc               =%str(Comparence of pngs, images do not match)
+127                    );
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 002;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+22                                                                                                                       The SAS System
+ 
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 002 AND tst_casid= 1;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_004_assertimage" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class.png" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_004_assertimage/_image_exp.png" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class.png" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class.png,
+      RECFM=N,LRECL=1048576,File Size (bytes)=36293,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+23                                                                                                                       The SAS System
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_004_assertimage/_image_exp.png" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_004_assertimage\_image_exp.png,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class1.png" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_004_assertimage/_image_act.png" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class1.png" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class1.png,
+      RECFM=N,LRECL=1048576,File Size (bytes)=36366,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_004_assertimage/_image_act.png" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_004_assertimage\_image_act.png,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_XCMDWITHPATH):   OPTIONS noxwait xsync xmin;
+======== OS Command Start ========
+ERROR(SASUNIT): Sysrc : 1 -&gt; An Error occured
+NOTE(SASUNIT): SYSEXEC COMMAND IS: "C:\projects\sasunit\saspgm\sasunit\windows\assertImage.cmd" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class.png" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary
+Files\_TD1924_HD1PCMS0125_\class1.png" "C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_004_assertimage\_image_diff.png" "-metric ae" "0" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt"
+MPRINT(_XCMDWITHPATH):   DATA _NULL_;
+MPRINT(_XCMDWITHPATH):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt" truncover;
+MPRINT(_XCMDWITHPATH):   input;
+MPRINT(_XCMDWITHPATH):   putlog _infile_;
+MPRINT(_XCMDWITHPATH):   RUN;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt,
+24                                                                                                                       The SAS System
+ 
+      RECFM=V,LRECL=32767,File Size (bytes)=401,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+sasunit_image1: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class.png"
+sasunit_image2: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class1.png"
+sasunit_mod: -metric ae
+sasunit_dest: "C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_004_assertimage\_image_diff.png"
+sasunit_threshold: 0
+Pixels different: 68
+retCode: 1
+NOTE: 7 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt".
+      The minimum record length was 10.
+      The maximum record length was 106.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_XCMDWITHPATH):   OPTIONS XWAIT XSYNC NOXMIN;
+MPRINT(ASSERTIMAGE):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertImage: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=002;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 002 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 002 , 1 ,4 ,"assertImage" ,"Comparence of pngs, images do not match " ,"1#.png#C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class.png "
+,"1#.png#C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class1.png " ,0 ,"assertImage: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.4 (assertImage) =====================================
+MPRINT(ASSERTIMAGE):  ;
+128
+129        %assertImage(i_script             =&assertImage_script.
+130                    ,i_expected           =&assertImage_image6.
+131                    ,i_actual             =&assertImage_image7.
+132                    ,i_expected_shell_rc  =0
+133                    ,i_threshold          =60
+134                    ,i_modifier           =-metric ae /* -metric ae counts the absolute amount of different pixels */
+135                    ,i_desc               =Graphs do not match%str(,) i_modifier set to "-metric ae" and i_threshold allowing 60 pixels to be different
+136                    );
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 002;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+25                                                                                                                       The SAS System
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 002 AND tst_casid= 1;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_005_assertimage" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class2.png" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_005_assertimage/_image_exp.png" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class2.png" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class2.png,
+      RECFM=N,LRECL=1048576,File Size (bytes)=37302,
+26                                                                                                                       The SAS System
+ 
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_005_assertimage/_image_exp.png" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_005_assertimage\_image_exp.png,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_COPYFILE):   DATA _null_;
+MPRINT(_COPYFILE):   INFILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class3.png" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_COPYFILE):   FILE "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_005_assertimage/_image_act.png" RECFM=N LRECL=32768 BLKSIZE=1048576;
+MPRINT(_COPYFILE):   INPUT line $char32767.;
+MPRINT(_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class3.png" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class3.png,
+      RECFM=N,LRECL=1048576,File Size (bytes)=37356,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/projects/sasunit/example/doc/sasunit/en/tst/_002_001_005_assertimage/_image_act.png" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_005_assertimage\_image_act.png,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTIMAGE):  ;
+MPRINT(_XCMDWITHPATH):   OPTIONS noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: "C:\projects\sasunit\saspgm\sasunit\windows\assertImage.cmd" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class2.png" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary
+Files\_TD1924_HD1PCMS0125_\class3.png" "C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_005_assertimage\_image_diff.png" "-metric ae" "60" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt"
+MPRINT(_XCMDWITHPATH):   DATA _NULL_;
+MPRINT(_XCMDWITHPATH):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt" truncover;
+MPRINT(_XCMDWITHPATH):   input;
+MPRINT(_XCMDWITHPATH):   putlog _infile_;
+MPRINT(_XCMDWITHPATH):   RUN;
+27                                                                                                                       The SAS System
+ 
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=403,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+sasunit_image1: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class2.png"
+sasunit_image2: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class3.png"
+sasunit_mod: -metric ae
+sasunit_dest: "C:\projects\sasunit\example\doc\sasunit\en\tst\_002_001_005_assertimage\_image_diff.png"
+sasunit_threshold: 60
+Pixels different: 54
+retCode: 0
+NOTE: 7 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\___log.txt".
+      The minimum record length was 10.
+      The maximum record length was 106.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_XCMDWITHPATH):   OPTIONS XWAIT XSYNC NOXMIN;
+MPRINT(ASSERTIMAGE):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertImage: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=002;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 002 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 002 , 1 ,5 ,"assertImage" ,"Graphs do not match, i_modifier set to ""-metric ae"" and i_threshold allowing 60 pixels to be different " ,"0#.png#C:\Users\landwich\AppData\Local\Temp\SAS Temporary
+Files\_TD1924_HD1PCMS0125_\class2.png " ,"0#.png#C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD1924_HD1PCMS0125_\class3.png " ,0 ,"assertImage: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.5 (assertImage) =====================================
+MPRINT(ASSERTIMAGE):  ;
+137
+138        /** \endcond */
+ 
+NOTE: The macro _TERMSCENARIO completed compilation without errors.
+      27 instructions 536 bytes.
+NOTE: The macro ENDTESTCASE completed compilation without errors.
+      76 instructions 2128 bytes.
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=002;
+MPRINT(ENDTESTCASE):   SELECT count(*) INTO :l_assertLog FROM target.tst WHERE tst_scnid = 002 AND tst_casid = 1 AND tst_type='assertLog';
+28                                                                                                                       The SAS System
+ 
+NOTE: The macro ASSERTLOG completed compilation without errors.
+      75 instructions 2484 bytes.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTLOG):   PROC SQL NOPRINT;
+MPRINT(ASSERTLOG):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 002;
+MPRINT(ASSERTLOG):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _CHECKLOG completed compilation without errors.
+      34 instructions 1896 bytes.
+MPRINT(_CHECKLOG):   DATA _null_;
+MPRINT(_CHECKLOG):   INFILE "C:\projects\sasunit\example\doc\sasunit\en/log/002_001.log" TRUNCOVER end=eof IGNOREDOSEOF;
+MPRINT(_CHECKLOG):   INPUT logline $char255.;
+MPRINT(_CHECKLOG):   ATTRIB _errorPatternId LENGTH = 8 _ignoreErrPatternId LENGTH = 8 _warningPatternId LENGTH = 8 _errcount LENGTH = 8 _warncount LENGTH = 8 ;
+MPRINT(_CHECKLOG):   RETAIN _errorPatternId 0 _ignoreErrPatternId 0 _warningPatternId 0 _errcount 0 _warncount 0 ;
+MPRINT(_CHECKLOG):   IF _n_=1 THEN DO;
+MPRINT(_CHECKLOG):   _errorPatternId = prxparse("/^ERROR[: ]/");
+MPRINT(_CHECKLOG):   _warningPatternId = prxparse("/^WARNING[: ]/");
+MPRINT(_CHECKLOG):   _ignoreErrPatternId = prxparse("/^ERROR: Errors printed on page/");
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   IF prxmatch (_errorPatternId, logline) AND (NOT prxmatch (_ignoreErrPatternId, logline)) THEN DO;
+MPRINT(_CHECKLOG):   _errcount = _errcount+1;
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   ELSE IF prxmatch (_warningPatternId, logline) THEN DO;
+MPRINT(_CHECKLOG):   _warncount = _warncount+1;
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   IF eof THEN DO;
+MPRINT(_CHECKLOG):   CALL symputx ("l_error_count" , put(_errcount,8.));
+MPRINT(_CHECKLOG):   CALL symputx ("l_warning_count", put(_warncount,8.));
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   RUN;
+ 
+NOTE: The infile "C:\projects\sasunit\example\doc\sasunit\en/log/002_001.log" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\log\002_001.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=361,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 11 records were read from the infile "C:\projects\sasunit\example\doc\sasunit\en/log/002_001.log".
+      The minimum record length was 0.
+      The maximum record length was 65.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+29                                                                                                                       The SAS System
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertLog: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=002;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 002 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 002 , 1 ,6 ,"assertLog" ,"Scan log for errors " ,"0#0 " ,"0#0 " ,0 ,"assertLog: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.6 (assertLog) =====================================
+MPRINT(ENDTESTCASE):   QUIT;
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max (tst_res) INTO :l_result FROM target.tst WHERE tst_scnid=002 AND tst_casid=1;
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   UPDATE target.cas SET cas_res = 0 WHERE cas_scnid = 002 AND cas_id = 1;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_TERMSCENARIO):  ;
+ 
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           5.39 seconds
+      cpu time            1.87 seconds
+ 
+</pre>
+</body>
+</html>

@@ -1,0 +1,1145 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test scenario 001 (assertexternal.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+1                                         The SAS System               11:41 Sunday, June 18, 2017
+ 
+NOTE: Copyright (c) 2002-2012 by SAS Institute Inc., Cary, NC, USA.
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M2)
+      Licensed to HMS GMBH JMP CLINICAL, Site 70105186.
+NOTE: This session is executing on the X64_7PRO  platform.
+ 
+ 
+ 
+NOTE: Updated analytical products:
+ 
+      SAS/STAT 13.2
+      SAS/IML 13.2
+ 
+NOTE: Additional host information:
+ 
+ X64_7PRO WIN 6.1.7601 Service Pack 1 Workstation
+ 
+NOTE: SAS initialization used:
+      real time           1.32 seconds
+      cpu time            0.46 seconds
+ 
+NOTE: The macro _SCENARIO completed compilation without errors.
+      59 instructions 1792 bytes.
+MPRINT(_SCENARIO):  =MAX;
+NOTE: The macro _INITERRORHANDLER completed compilation without errors.
+      25 instructions 460 bytes.
+MPRINT(_SCENARIO):  ;
+NOTE: The macro _HANDLEERROR completed compilation without errors.
+      70 instructions 1712 bytes.
+NOTE: The macro _EXISTDIR completed compilation without errors.
+      42 instructions 856 bytes.
+MPRINT(_SCENARIO):   LIBNAME target "C:\projects\sasunit\example\doc\sasunit\en";
+NOTE: Libref TARGET was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en
+NOTE: The macro _LOADENVIRONMENT completed compilation without errors.
+      225 instructions 7500 bytes.
+NOTE: The macro _NOBS completed compilation without errors.
+      32 instructions 640 bytes.
+MPRINT(_LOADENVIRONMENT):   DATA _null_;
+MPRINT(_LOADENVIRONMENT):   SET target.tsu;
+MPRINT(_LOADENVIRONMENT):   call symput ('g_project' , tsu_project);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_root' , tsu_root);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunitroot' , tsu_sasunitroot);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunit' , tsu_sasunit);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunit_os' , tsu_sasunit_os);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasautos' , tsu_sasautos);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasautos0' , tsu_sasautos);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos1" , tsu_sasautos1);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos2" , tsu_sasautos2);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos3" , tsu_sasautos3);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos4" , tsu_sasautos4);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos5" , tsu_sasautos5);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos6" , tsu_sasautos6);
+2                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos7" , tsu_sasautos7);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos8" , tsu_sasautos8);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos9" , tsu_sasautos9);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_autoexec' , tsu_autoexec);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sascfg' , tsu_sascfg);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasuser' , tsu_sasuser);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_testdata' , tsu_testdata);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_refdata' , tsu_refdata);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_doc' , tsu_doc);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_testcoverage' , put (tsu_testcoverage, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_verbose' , put (tsu_verbose, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_crossref' , put (tsu_crossref, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_crossrefsasunit', put (tsu_crossrefsasunit, z1.));
+MPRINT(_LOADENVIRONMENT):   RUN;
+ 
+NOTE: There were 1 observations read from the data set TARGET.TSU.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: The macro _ABSPATH completed compilation without errors.
+      55 instructions 1240 bytes.
+NOTE: The macro _DETECTSYMBOLS completed compilation without errors.
+      41 instructions 1300 bytes.
+MPRINT(_DETECTSYMBOLS):   proc printto log=work.detect.note.log new;
+MPRINT(_DETECTSYMBOLS):   run;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_DETECTSYMBOLS):   filename _detect catalog "work.detect.note.log";
+MPRINT(_DETECTSYMBOLS):   data _null_;
+MPRINT(_DETECTSYMBOLS):   infile _detect truncover;
+MPRINT(_DETECTSYMBOLS):   input line $char256.;
+MPRINT(_DETECTSYMBOLS):   call symput ("g_note", scan(line, 1, ':'));
+MPRINT(_DETECTSYMBOLS):   stop;
+MPRINT(_DETECTSYMBOLS):   run;
+ 
+NOTE: The infile _DETECT is:
+      Catalog Name=WORK.DETECT.NOTE.LOG,
+      Catalog Page Size=4096,
+      Number of Catalog Pages=4,
+3                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+      Created=Sonntag, 18. Juni 2017 11:41:43,
+      Last Modified=Sonntag, 18. Juni 2017 11:41:43,
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\detect.sas7bcat,
+      Release Created=9.0401M2,Host Created=X64_7PRO
+ 
+NOTE: 1 record was read from the infile _DETECT.
+      The minimum record length was 50.
+      The maximum record length was 50.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_DETECTSYMBOLS):   filename _detect;
+NOTE: Fileref _DETECT has been deassigned.
+MPRINT(_DETECTSYMBOLS):   proc datasets lib=work nolist;
+MPRINT(_DETECTSYMBOLS):   delete detect / memtype=catalog;
+MPRINT(_DETECTSYMBOLS):   quit;
+ 
+NOTE: Deleting WORK.DETECT (memtype=CATALOG).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(_LOADENVIRONMENT):  ;
+MPRINT(_LOADENVIRONMENT):   LIBNAME testout "C:\projects\sasunit\example\doc\sasunit\en/tst";
+NOTE: Libref TESTOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst
+MPRINT(_LOADENVIRONMENT):   FILENAME testout "C:\projects\sasunit\example\doc\sasunit\en/tst";
+MPRINT(_LOADENVIRONMENT):   LIBNAME testdata "C:/projects/sasunit/example/dat";
+NOTE: Libref TESTDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\dat
+MPRINT(_LOADENVIRONMENT):   FILENAME testdata "C:/projects/sasunit/example/dat";
+MPRINT(_LOADENVIRONMENT):   LIBNAME refdata "C:/projects/sasunit/example/dat";
+NOTE: Libref REFDATA refers to the same physical library as TESTDATA.
+NOTE: Libref REFDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\dat
+MPRINT(_LOADENVIRONMENT):   FILENAME refdata "C:/projects/sasunit/example/dat";
+MPRINT(_LOADENVIRONMENT):   OPTIONS MAUTOSOURCE SASAUTOS=(SASAUTOS "C:/projects/sasunit/saspgm/sasunit" "C:/projects/sasunit/saspgm/sasunit/windows" "C:/projects/sasunit/example/saspgm" );
+NOTE: The macro _OSCMDS completed compilation without errors.
+      85 instructions 3352 bytes.
+MPRINT(_OSCMDS):   * retrieve dateformat from WINDOWS registry *;
+MPRINT(_OSCMDS):   * Set default if anything goes wrong *;
+MPRINT(_OSCMDS):   options noxwait xsync xmin;
+MPRINT(_OSCMDS):   options XWAIT XSYNC NOXMIN;
+MPRINT(_OSCMDS):   data _null_;
+MPRINT(_OSCMDS):   length g_dateformat $40 dateformat $80;
+MPRINT(_OSCMDS):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\retrive_dateformat.txt";
+MPRINT(_OSCMDS):   input;
+4                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+MPRINT(_OSCMDS):   if index (upcase (_INFILE_), "REG_SZ") then do;
+MPRINT(_OSCMDS):   dateformat = lowcase (scan (_INFILE_,3," "));
+MPRINT(_OSCMDS):   * Building SAS-format name from WIN-Dateformat *;
+MPRINT(_OSCMDS):   * Set default for dateformat *;
+MPRINT(_OSCMDS):   g_dateformat = "nldate.";
+MPRINT(_OSCMDS):   * Check if monthname is displayed *;
+MPRINT(_OSCMDS):   if (index (dateformat,"mmm")=0) then do;
+MPRINT(_OSCMDS):   * Check order of day month year *;
+MPRINT(_OSCMDS):   index_d=index (dateformat,"d");
+MPRINT(_OSCMDS):   index_m=index (dateformat,"m");
+MPRINT(_OSCMDS):   index_y=index (dateformat,"y");
+MPRINT(_OSCMDS):   if (index_y &lt; index_m) then do;
+MPRINT(_OSCMDS):   if (index_d &lt; index_m) then do;
+MPRINT(_OSCMDS):   g_dateformat = "yyddmm10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   g_dateformat = "yymmdd10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   if (index_d &gt; index_m) then do;
+MPRINT(_OSCMDS):   g_dateformat = "mmddyy10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   g_dateformat = "ddmmyy10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   call symputx ("G_DATEFORMAT", trim (g_dateformat));
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\retrive_dateformat.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\retrive_dateformat.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=91,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 4 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\retrive_dateformat.txt".
+      The minimum record length was 0.
+      The maximum record length was 45.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_LOADENVIRONMENT):  ;
+GLOBAL G_AUTOEXEC
+GLOBAL G_COPYDIR xcopy /E /I /Y
+GLOBAL G_CROSSREF 1
+GLOBAL G_CROSSREFSASUNIT 1
+GLOBAL G_DATEFORMAT ddmmyy10.
+GLOBAL G_DOC
+5                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+GLOBAL G_ENDCOMMAND
+GLOBAL G_ERROR ERROR
+GLOBAL G_ERROR_CODE
+GLOBAL G_ERROR_MACRO
+GLOBAL G_ERROR_MSG
+GLOBAL G_INFILE_OPTIONS IGNOREDOSEOF
+GLOBAL G_LOG C:\projects\sasunit\example\doc\sasunit\en/log
+GLOBAL G_LOGFILE
+GLOBAL G_MAKEDIR md
+GLOBAL G_NOTE NOTE
+GLOBAL G_PRINTFILE
+GLOBAL G_PROJECT SASUnit Examples
+GLOBAL G_REFDATA C:\projects\sasunit\example\dat
+GLOBAL G_REMOVEDIR rd /S /Q
+GLOBAL G_REMOVEFILE del /S /Q
+GLOBAL G_REP_ENCODING UTF8
+GLOBAL G_ROOT C:\projects\sasunit\example
+GLOBAL G_SASAUTOS C:/projects/sasunit/example/saspgm
+GLOBAL G_SASAUTOS0 C:/projects/sasunit/example/saspgm
+GLOBAL G_SASAUTOS1
+GLOBAL G_SASAUTOS2
+GLOBAL G_SASAUTOS3
+GLOBAL G_SASAUTOS4
+GLOBAL G_SASAUTOS5
+GLOBAL G_SASAUTOS6
+GLOBAL G_SASAUTOS7
+GLOBAL G_SASAUTOS8
+GLOBAL G_SASAUTOS9
+GLOBAL G_SASCFG C:/projects/sasunit/example/bin/sasunit.9.4.windows.en.cfg
+GLOBAL G_SASSTART "C:\Program Files\SASHome2\SASFoundation\9.4/sas.exe"
+GLOBAL G_SASUNIT C:/projects/sasunit/saspgm/sasunit
+GLOBAL G_SASUNITROOT C:/projects/sasunit
+GLOBAL G_SASUNIT_OS C:/projects/sasunit/saspgm/sasunit/windows
+GLOBAL G_SASUSER
+GLOBAL G_SPLASH -nosplash
+GLOBAL G_TARGET C:\projects\sasunit\example\doc\sasunit\en
+GLOBAL G_TESTCOVERAGE 1
+GLOBAL G_TESTDATA C:\projects\sasunit\example\dat
+GLOBAL G_TESTOUT C:\projects\sasunit\example\doc\sasunit\en/tst
+GLOBAL G_VERBOSE 1
+GLOBAL G_WARNING WARNING
+GLOBAL G_WORK C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_
+1          /**
+2             \file
+3             \ingroup    SASUNIT_EXAMPLES_TEST
+4
+5             \brief      Test examples for assertExternal.sas
+6
+7             \version    \$Revision: 456 $
+8             \author     \$Author: klandwich $
+9             \date       \$Date: 2015-09-17 14:15:34 +0200 (Do, 17 Sep 2015) $
+10            \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/trunk/saspgm/test/assertexternal_test.sas $
+11            \copyright  Copyright 2010, 2012 HMS Analytical Software GmbH.
+6                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+12                        This file is part of SASUnit, the Unit testing framework for SAS(R) programs.
+13                        For terms of usage under the GPL license see included file readme.txt
+14                        or https://sourceforge.net/p/sasunit/wiki/readme.v1.2/.
+15         */ /** \cond */
+16         %MACRO _createtestfiles;
+17            DATA _NULL_;
+18               FILE "&g_work./text1.txt";
+19               PUT "Lorem ipsum dolor sit amet, consectetur adipisici elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua.";
+20               PUT "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquid ex ea commodi consequat. Quis aute";
+21               PUT "iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat";
+22               PUT "non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+23               PUT "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat";
+24               PUT "nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis";
+25               PUT "dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod";
+26               PUT "tincidunt ut laoreet dolore magna aliquam erat volutpat.";
+27            RUN;
+28
+29            DATA _NULL_;
+30               FILE "&g_work./text1_copy.txt";
+31               PUT "Lorem ipsum dolor sit amet, consectetur adipisici elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua.";
+32               PUT "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquid ex ea commodi consequat. Quis aute";
+33               PUT "iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat";
+34               PUT "non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+35               PUT "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat";
+36               PUT "nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis";
+37               PUT "dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod";
+38               PUT "tincidunt ut laoreet dolore magna aliquam erat volutpat.";
+39            RUN;
+40
+41            DATA _NULL_;
+42               FILE "&g_work./text2.txt";
+43               PUT "LOREM IPSUM DOLOR SIT AMET, consectetur adipisici elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua.";
+44               PUT "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquid ex ea commodi consequat. Quis aute";
+45               PUT "iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat";
+46               PUT "non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+47               PUT "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat";
+48               PUT "nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis";
+49               PUT "dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod";
+50               PUT "tincidunt ut laoreet dolore magna aliquam erat volutpat.";
+51            RUN;
+52         %MEND _createtestfiles;
+NOTE: The macro _CREATETESTFILES completed compilation without errors.
+      33 instructions 3500 bytes.
+53
+54         %MACRO _adaptToOS;
+55            %GLOBAL
+56               assertExternal_script1
+57               assertExternal_script2
+58               assertExternal_mod1
+59               assertExternal_work1
+60               assertExternal_work1Copy
+61               assertExternal_work2
+62            ;
+7                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+63            /* Prepare macro variables to adapt to OS specific test */
+64            %IF %LOWCASE(%SYSGET(SASUNIT_HOST_OS)) EQ windows %THEN %DO;
+65               %LET assertExternal_script1        =%sysfunc(translate(&g_sasunit_os.\assertExternal_cnt.cmd,\,/));
+66               %LET assertExternal_script2        =%sysfunc(translate(&g_sasunit_os.\assertExternal_fc.cmd,\,/));
+67               %LET assertExternal_mod1           =/C;
+68               %LET assertExternal_work1          =%sysfunc(translate(&g_work.\text1.txt,\,/));
+69               %LET assertExternal_work1Copy      =%sysfunc(translate(&g_work.\text1_copy.txt,\,/));
+70               %LET assertExternal_work2          =%sysfunc(translate(&g_work.\text2.txt,\,/));
+71            %END;
+72            %ELSE %IF %LOWCASE(%SYSGET(SASUNIT_HOST_OS)) EQ linux %THEN %DO;
+73               %LET assertExternal_script1        = %_abspath(&g_sasunit_os.,assertExternal_wc.sh);
+74               %LET assertExternal_script2        = %_abspath(&g_sasunit_os.,assertExternal_diff.sh);
+75               %LET assertExternal_mod1           =-i;
+76               %LET assertExternal_work1          =%_abspath(&g_work.,text1.txt);
+77               %LET assertExternal_work1Copy      =%_abspath(&g_work.,text1_copy.txt);
+78               %LET assertExternal_work2          =%_abspath(&g_work.,text2.txt);
+79            %END;
+80         %MEND _adaptToOS;
+NOTE: The macro _ADAPTTOOS completed compilation without errors.
+      67 instructions 2052 bytes.
+81
+82
+83         /* create test files */
+84         %_createtestfiles;
+MPRINT(_CREATETESTFILES):   DATA _NULL_;
+MPRINT(_CREATETESTFILES):   FILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_/text1.txt";
+MPRINT(_CREATETESTFILES):   PUT "Lorem ipsum dolor sit amet, consectetur adipisici elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua.";
+MPRINT(_CREATETESTFILES):   PUT "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquid ex ea commodi consequat. Quis aute";
+MPRINT(_CREATETESTFILES):   PUT "iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat";
+MPRINT(_CREATETESTFILES):   PUT "non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+MPRINT(_CREATETESTFILES):   PUT "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat";
+MPRINT(_CREATETESTFILES):   PUT "nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis";
+MPRINT(_CREATETESTFILES):   PUT "dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod";
+MPRINT(_CREATETESTFILES):   PUT "tincidunt ut laoreet dolore magna aliquam erat volutpat.";
+MPRINT(_CREATETESTFILES):   RUN;
+ 
+NOTE: The file "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_/text1.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 8 records were written to the file "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_/text1.txt".
+      The minimum record length was 56.
+      The maximum record length was 121.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_CREATETESTFILES):   DATA _NULL_;
+MPRINT(_CREATETESTFILES):   FILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_/text1_copy.txt";
+MPRINT(_CREATETESTFILES):   PUT "Lorem ipsum dolor sit amet, consectetur adipisici elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua.";
+8                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+MPRINT(_CREATETESTFILES):   PUT "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquid ex ea commodi consequat. Quis aute";
+MPRINT(_CREATETESTFILES):   PUT "iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat";
+MPRINT(_CREATETESTFILES):   PUT "non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+MPRINT(_CREATETESTFILES):   PUT "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat";
+MPRINT(_CREATETESTFILES):   PUT "nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis";
+MPRINT(_CREATETESTFILES):   PUT "dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod";
+MPRINT(_CREATETESTFILES):   PUT "tincidunt ut laoreet dolore magna aliquam erat volutpat.";
+MPRINT(_CREATETESTFILES):   RUN;
+ 
+NOTE: The file "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_/text1_copy.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1_copy.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 8 records were written to the file "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_/text1_copy.txt".
+      The minimum record length was 56.
+      The maximum record length was 121.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_CREATETESTFILES):   DATA _NULL_;
+MPRINT(_CREATETESTFILES):   FILE "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_/text2.txt";
+MPRINT(_CREATETESTFILES):   PUT "LOREM IPSUM DOLOR SIT AMET, consectetur adipisici elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua.";
+MPRINT(_CREATETESTFILES):   PUT "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquid ex ea commodi consequat. Quis aute";
+MPRINT(_CREATETESTFILES):   PUT "iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat";
+MPRINT(_CREATETESTFILES):   PUT "non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+MPRINT(_CREATETESTFILES):   PUT "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat";
+MPRINT(_CREATETESTFILES):   PUT "nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis";
+MPRINT(_CREATETESTFILES):   PUT "dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod";
+MPRINT(_CREATETESTFILES):   PUT "tincidunt ut laoreet dolore magna aliquam erat volutpat.";
+MPRINT(_CREATETESTFILES):   RUN;
+ 
+NOTE: The file "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_/text2.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text2.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 8 records were written to the file "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_/text2.txt".
+      The minimum record length was 56.
+      The maximum record length was 121.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+85         %_adaptToOS;
+NOTE: The macro LOWCASE completed compilation without errors.
+      29 instructions 504 bytes.
+86         %let scnid = %substr(00&g_scnid,%length(&g_scnid));
+9                                                                                                                        The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+87
+88         /* test case 1 ------------------------------------ */
+89         %initTestcase(i_object   = assertexternal.sas
+NOTE: The macro INITTESTCASE completed compilation without errors.
+      153 instructions 4480 bytes.
+90                      ,i_desc     = Successful test with one path and one variable
+91                      );
+NOTE: The macro _GETAUTOCALLNUMBER completed compilation without errors.
+      68 instructions 1332 bytes.
+NOTE: The macro CMPRES completed compilation without errors.
+      43 instructions 816 bytes.
+NOTE: The macro LEFT completed compilation without errors.
+      43 instructions 772 bytes.
+NOTE: The macro QTRIM completed compilation without errors.
+      42 instructions 800 bytes.
+NOTE: The macro VERIFY completed compilation without errors.
+      65 instructions 1332 bytes.
+NOTE: The macro _STDPATH completed compilation without errors.
+      77 instructions 1820 bytes.
+MPRINT(INITTESTCASE):   PROC SQL NOPRINT;
+MPRINT(INITTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 001;
+MPRINT(INITTESTCASE):   SELECT exa_id INTO :l_exaid FROM target.exa WHERE lowcase (exa_pgm) = "assertexternal.sas" and exa_auton=0;
+MPRINT(INITTESTCASE):   INSERT INTO target.cas VALUES ( 001 ,1 ,107 ,"assertexternal.sas" ,"Successful test with one path and one variable" ,
+MPRINT(INITTESTCASE):  "" ,1813405302.974 ,. ,. );
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+MPRINT(INITTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== test case 1 ======================================================
+MPRINT(INITTESTCASE):   PROC PRINTTO NEW LOG="C:\projects\sasunit\example\doc\sasunit\en/log/001_001.log" PRINT="C:\projects\sasunit\example\doc\sasunit\en/tst/001_001.lst" ;
+MPRINT(INITTESTCASE):   RUN;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+10                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   UPDATE target.cas SET cas_end = 1813405303.005 WHERE cas_scnid = 001 AND cas_id = 1;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   DATA _null_;
+MPRINT(ENDTESTCALL):   INFILE "C:\projects\sasunit\example\doc\sasunit\en/tst/001_001.lst";
+MPRINT(ENDTESTCALL):   INPUT;
+MPRINT(ENDTESTCALL):   CALL symput ('l_filled','1');
+MPRINT(ENDTESTCALL):   STOP;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+NOTE: The infile "C:\projects\sasunit\example\doc\sasunit\en/tst/001_001.lst" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\001_001.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\projects\sasunit\example\doc\sasunit\en/tst/001_001.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _DELFILE completed compilation without errors.
+      26 instructions 552 bytes.
+MPRINT(ENDTESTCALL):   ODS _ALL_ CLOSE;
+93
+94         %assertExternal (i_script             =&assertExternal_script1.
+NOTE: The macro ASSERTEXTERNAL completed compilation without errors.
+      144 instructions 3724 bytes.
+95                         ,i_expected           =&assertExternal_work1.
+96                         ,i_actual             =2
+97                         ,i_expected_shell_rc  =0
+11                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+98                         ,i_expectedIsPath     =Y
+99                         ,i_desc               =Word count of "Lorem" equals 2
+100                        ,i_threshold          =NONE
+101                        );
+NOTE: The macro _XCMDWITHPATH completed compilation without errors.
+      80 instructions 2088 bytes.
+MPRINT(_XCMDWITHPATH):   OPTIONS noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: "C:\projects\sasunit\saspgm\sasunit\windows\assertExternal_cnt.cmd" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt" "2" "" "NONE" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS
+Temporary Files\_TD6260_HD1PCMS0125_\___log.txt"
+MPRINT(_XCMDWITHPATH):   DATA _NULL_;
+MPRINT(_XCMDWITHPATH):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt" truncover;
+MPRINT(_XCMDWITHPATH):   input;
+MPRINT(_XCMDWITHPATH):   putlog _infile_;
+MPRINT(_XCMDWITHPATH):   RUN;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=147,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+sasunit_expected: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt"
+sasunit_actual: 2
+sasunit_count:  2
+NOTE: 3 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt".
+      The minimum record length was 17.
+      The maximum record length was 107.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_XCMDWITHPATH):   OPTIONS XWAIT XSYNC NOXMIN;
+MPRINT(ASSERTEXTERNAL):  ;
+NOTE: The macro _ASSERTS completed compilation without errors.
+      161 instructions 4560 bytes.
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertExternal: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 001 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 001 , 1 ,1 ,"assertExternal" ,"Word count of ""Lorem"" equals 2 " ,"0 " ,"0 " ,0 ,"assertExternal: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+12                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+ 
+========================== Check        1.1 (assertExternal) =====================================
+MPRINT(ASSERTEXTERNAL):  ;
+102
+103        %assertExternal (i_script             =&assertExternal_script1.
+104                        ,i_expected           =&assertExternal_work1.
+105                        ,i_actual             =3
+106                        ,i_expected_shell_rc  =1
+107                        ,i_expectedIsPath     =Y
+108                        ,i_desc               =%str(Word count of "Lorem" equals 2, but i_actual=3, so i_expected_shell_rc must be 1)
+109                        ,i_threshold          =NONE
+110                        );
+MPRINT(_XCMDWITHPATH):   OPTIONS noxwait xsync xmin;
+======== OS Command Start ========
+ERROR(SASUNIT): Sysrc : 1 -&gt; An Error occured
+NOTE(SASUNIT): SYSEXEC COMMAND IS: "C:\projects\sasunit\saspgm\sasunit\windows\assertExternal_cnt.cmd" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt" "3" "" "NONE" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS
+Temporary Files\_TD6260_HD1PCMS0125_\___log.txt"
+MPRINT(_XCMDWITHPATH):   DATA _NULL_;
+MPRINT(_XCMDWITHPATH):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt" truncover;
+MPRINT(_XCMDWITHPATH):   input;
+MPRINT(_XCMDWITHPATH):   putlog _infile_;
+MPRINT(_XCMDWITHPATH):   RUN;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=147,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+sasunit_expected: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt"
+sasunit_actual: 3
+sasunit_count:  2
+NOTE: 3 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt".
+      The minimum record length was 17.
+      The maximum record length was 107.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_XCMDWITHPATH):   OPTIONS XWAIT XSYNC NOXMIN;
+MPRINT(ASSERTEXTERNAL):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertExternal: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 001 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 001 , 1 ,2 ,"assertExternal" ,"Word count of ""Lorem"" equals 2, but i_actual=3, so i_expected_shell_rc must be 1 " ,"1 " ,"1 " ,0 ,"assertExternal: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+13                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.2 (assertExternal) =====================================
+MPRINT(ASSERTEXTERNAL):  ;
+111
+112        /* test case 2 ------------------------------------ */
+113        %initTestcase(i_object   = assertexternal.sas
+114                     ,i_desc     = Tests with with two paths as params und file compare command
+115                     );
+NOTE: The macro ENDTESTCASE completed compilation without errors.
+      76 instructions 2128 bytes.
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(ENDTESTCASE):   SELECT count(*) INTO :l_assertLog FROM target.tst WHERE tst_scnid = 001 AND tst_casid = 1 AND tst_type='assertLog';
+NOTE: The macro ASSERTLOG completed compilation without errors.
+      75 instructions 2484 bytes.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTLOG):   PROC SQL NOPRINT;
+MPRINT(ASSERTLOG):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 001;
+MPRINT(ASSERTLOG):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _CHECKLOG completed compilation without errors.
+      34 instructions 1896 bytes.
+MPRINT(_CHECKLOG):   DATA _null_;
+MPRINT(_CHECKLOG):   INFILE "C:\projects\sasunit\example\doc\sasunit\en/log/001_001.log" TRUNCOVER end=eof IGNOREDOSEOF;
+MPRINT(_CHECKLOG):   INPUT logline $char255.;
+MPRINT(_CHECKLOG):   ATTRIB _errorPatternId LENGTH = 8 _ignoreErrPatternId LENGTH = 8 _warningPatternId LENGTH = 8 _errcount LENGTH = 8 _warncount LENGTH = 8 ;
+MPRINT(_CHECKLOG):   RETAIN _errorPatternId 0 _ignoreErrPatternId 0 _warningPatternId 0 _errcount 0 _warncount 0 ;
+MPRINT(_CHECKLOG):   IF _n_=1 THEN DO;
+MPRINT(_CHECKLOG):   _errorPatternId = prxparse("/^ERROR[: ]/");
+MPRINT(_CHECKLOG):   _warningPatternId = prxparse("/^WARNING[: ]/");
+MPRINT(_CHECKLOG):   _ignoreErrPatternId = prxparse("/^ERROR: Errors printed on page/");
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   IF prxmatch (_errorPatternId, logline) AND (NOT prxmatch (_ignoreErrPatternId, logline)) THEN DO;
+MPRINT(_CHECKLOG):   _errcount = _errcount+1;
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   ELSE IF prxmatch (_warningPatternId, logline) THEN DO;
+MPRINT(_CHECKLOG):   _warncount = _warncount+1;
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   IF eof THEN DO;
+MPRINT(_CHECKLOG):   CALL symputx ("l_error_count" , put(_errcount,8.));
+MPRINT(_CHECKLOG):   CALL symputx ("l_warning_count", put(_warncount,8.));
+14                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   RUN;
+ 
+NOTE: The infile "C:\projects\sasunit\example\doc\sasunit\en/log/001_001.log" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\log\001_001.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=361,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 11 records were read from the infile "C:\projects\sasunit\example\doc\sasunit\en/log/001_001.log".
+      The minimum record length was 0.
+      The maximum record length was 65.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertLog: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 001 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 001 , 1 ,3 ,"assertLog" ,"Scan log for errors " ,"0#0 " ,"0#0 " ,0 ,"assertLog: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.3 (assertLog) =====================================
+MPRINT(ENDTESTCASE):   QUIT;
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max (tst_res) INTO :l_result FROM target.tst WHERE tst_scnid=001 AND tst_casid=1;
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   UPDATE target.cas SET cas_res = 0 WHERE cas_scnid = 001 AND cas_id = 1;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(INITTESTCASE):  ;
+15                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+MPRINT(INITTESTCASE):   PROC SQL NOPRINT;
+MPRINT(INITTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 001;
+MPRINT(INITTESTCASE):   SELECT exa_id INTO :l_exaid FROM target.exa WHERE lowcase (exa_pgm) = "assertexternal.sas" and exa_auton=0;
+MPRINT(INITTESTCASE):   INSERT INTO target.cas VALUES ( 001 ,2 ,107 ,"assertexternal.sas" ,"Tests with with two paths as params und file compare command" ,
+MPRINT(INITTESTCASE):  "" ,1813405303.442 ,. ,. );
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+MPRINT(INITTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== test case 2 ======================================================
+MPRINT(INITTESTCASE):   PROC PRINTTO NEW LOG="C:\projects\sasunit\example\doc\sasunit\en/log/001_002.log" PRINT="C:\projects\sasunit\example\doc\sasunit\en/tst/001_002.lst" ;
+MPRINT(INITTESTCASE):   RUN;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   UPDATE target.cas SET cas_end = 1813405303.473 WHERE cas_scnid = 001 AND cas_id = 2;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+16                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   DATA _null_;
+MPRINT(ENDTESTCALL):   INFILE "C:\projects\sasunit\example\doc\sasunit\en/tst/001_002.lst";
+MPRINT(ENDTESTCALL):   INPUT;
+MPRINT(ENDTESTCALL):   CALL symput ('l_filled','1');
+MPRINT(ENDTESTCALL):   STOP;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+NOTE: The infile "C:\projects\sasunit\example\doc\sasunit\en/tst/001_002.lst" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\001_002.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\projects\sasunit\example\doc\sasunit\en/tst/001_002.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   ODS _ALL_ CLOSE;
+117
+118        %assertExternal (i_script             =&assertExternal_script2.
+119                        ,i_expected           =&assertExternal_work1.
+120                        ,i_actual             =&assertExternal_work1Copy.
+121                        ,i_expected_shell_rc  =0
+122                        ,i_expectedIsPath     =Y
+123                        ,i_actualIsPath       =Y
+124                        ,i_desc               =Compared files match
+125                        ,i_threshold          =NONE
+126                        );
+MPRINT(_XCMDWITHPATH):   OPTIONS noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: "C:\projects\sasunit\saspgm\sasunit\windows\assertExternal_fc.cmd" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary
+Files\_TD6260_HD1PCMS0125_\text1_copy.txt" "" "NONE" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt"
+MPRINT(_XCMDWITHPATH):   DATA _NULL_;
+MPRINT(_XCMDWITHPATH):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt" truncover;
+MPRINT(_XCMDWITHPATH):   input;
+MPRINT(_XCMDWITHPATH):   putlog _infile_;
+MPRINT(_XCMDWITHPATH):   RUN;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=520,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+sasunit_expected: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt"
+sasunit_actual: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1_copy.txt"
+sasunit_mod:
+17                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+sasunit_threshold: "NONE"
+Vergleichen der Dateien C:\USERS\LANDWICH\APPDATA\LOCAL\TEMP\SAS TEMPORARY FILES\_TD6260_HD1PCMS0125_\text1.txt und C:\USERS\LANDWICH\APPDATA\LOCAL\TEMP\SAS TEMPORARY FILES\_TD6260_HD1PCMS0125_\TEXT1_COPY.TXT
+FC: Keine Unterschiede gefunden
+ 
+retCode: 0
+NOTE: 8 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt".
+      The minimum record length was 0.
+      The maximum record length was 208.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_XCMDWITHPATH):   OPTIONS XWAIT XSYNC NOXMIN;
+MPRINT(ASSERTEXTERNAL):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertExternal: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 001 AND tst_casid = 2 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 001 , 2 ,1 ,"assertExternal" ,"Compared files match " ,"0 " ,"0 " ,0 ,"assertExternal: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        2.1 (assertExternal) =====================================
+MPRINT(ASSERTEXTERNAL):  ;
+127
+128        %assertExternal (i_script             =&assertExternal_script2.
+129                        ,i_expected           =&assertExternal_work1.
+130                        ,i_actual             =&assertExternal_work2.
+131                        ,i_expected_shell_rc  =1
+132                        ,i_expectedIsPath     =Y
+133                        ,i_actualIsPath       =Y
+134                        ,i_desc               =Compared files do not match
+135                        ,i_threshold          =NONE
+136                        );
+MPRINT(_XCMDWITHPATH):   OPTIONS noxwait xsync xmin;
+======== OS Command Start ========
+ERROR(SASUNIT): Sysrc : 1 -&gt; An Error occured
+NOTE(SASUNIT): SYSEXEC COMMAND IS: "C:\projects\sasunit\saspgm\sasunit\windows\assertExternal_fc.cmd" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary
+Files\_TD6260_HD1PCMS0125_\text2.txt" "" "NONE" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt"
+MPRINT(_XCMDWITHPATH):   DATA _NULL_;
+MPRINT(_XCMDWITHPATH):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt" truncover;
+MPRINT(_XCMDWITHPATH):   input;
+MPRINT(_XCMDWITHPATH):   putlog _infile_;
+MPRINT(_XCMDWITHPATH):   RUN;
+18                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=1150,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+sasunit_expected: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt"
+sasunit_actual: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text2.txt"
+sasunit_mod:
+sasunit_threshold: "NONE"
+Vergleichen der Dateien C:\USERS\LANDWICH\APPDATA\LOCAL\TEMP\SAS TEMPORARY FILES\_TD6260_HD1PCMS0125_\text1.txt und C:\USERS\LANDWICH\APPDATA\LOCAL\TEMP\SAS TEMPORARY FILES\_TD6260_HD1PCMS0125_\TEXT2.TXT
+***** C:\USERS\LANDWICH\APPDATA\LOCAL\TEMP\SAS TEMPORARY FILES\_TD6260_HD1PCMS0125_\text1.txt
+Lorem ipsum dolor sit amet, consectetur adipisici elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua.
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquid ex ea commodi consequat. Quis aute
+***** C:\USERS\LANDWICH\APPDATA\LOCAL\TEMP\SAS TEMPORARY FILES\_TD6260_HD1PCMS0125_\TEXT2.TXT
+LOREM IPSUM DOLOR SIT AMET, consectetur adipisici elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua.
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquid ex ea commodi consequat. Quis aute
+*****
+ 
+retCode: 1
+NOTE: 14 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt".
+      The minimum record length was 0.
+      The maximum record length was 203.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_XCMDWITHPATH):   OPTIONS XWAIT XSYNC NOXMIN;
+MPRINT(ASSERTEXTERNAL):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertExternal: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 001 AND tst_casid = 2 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 001 , 2 ,2 ,"assertExternal" ,"Compared files do not match " ,"1 " ,"1 " ,0 ,"assertExternal: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        2.2 (assertExternal) =====================================
+MPRINT(ASSERTEXTERNAL):  ;
+137
+138        %assertExternal (i_script             =&assertExternal_script2.
+139                        ,i_expected           =&assertExternal_work1.
+140                        ,i_actual             =&assertExternal_work2.
+19                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+141                        ,i_expected_shell_rc  =0
+142                        ,i_expectedIsPath     =Y
+143                        ,i_actualIsPath       =Y
+144                        ,i_modifier           =&assertExternal_mod1.
+145                        ,i_desc               =%str(Compared files do not match, but modifier ignore case used -&gt; test is OK)
+146                        ,i_threshold          =NONE
+147                        );
+MPRINT(_XCMDWITHPATH):   OPTIONS noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: "C:\projects\sasunit\saspgm\sasunit\windows\assertExternal_fc.cmd" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt" "C:\Users\landwich\AppData\Local\Temp\SAS Temporary
+Files\_TD6260_HD1PCMS0125_\text2.txt" "/C" "NONE" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt"
+MPRINT(_XCMDWITHPATH):   DATA _NULL_;
+MPRINT(_XCMDWITHPATH):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt" truncover;
+MPRINT(_XCMDWITHPATH):   input;
+MPRINT(_XCMDWITHPATH):   putlog _infile_;
+MPRINT(_XCMDWITHPATH):   RUN;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=512,
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+sasunit_expected: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text1.txt"
+sasunit_actual: "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\text2.txt"
+sasunit_mod: /C
+sasunit_threshold: "NONE"
+Vergleichen der Dateien C:\USERS\LANDWICH\APPDATA\LOCAL\TEMP\SAS TEMPORARY FILES\_TD6260_HD1PCMS0125_\text1.txt und C:\USERS\LANDWICH\APPDATA\LOCAL\TEMP\SAS TEMPORARY FILES\_TD6260_HD1PCMS0125_\TEXT2.TXT
+FC: Keine Unterschiede gefunden
+ 
+retCode: 0
+NOTE: 8 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD6260_HD1PCMS0125_\___log.txt".
+      The minimum record length was 0.
+      The maximum record length was 203.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_XCMDWITHPATH):   OPTIONS XWAIT XSYNC NOXMIN;
+MPRINT(ASSERTEXTERNAL):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertExternal: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 001 AND tst_casid = 2 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 001 , 2 ,3 ,"assertExternal" ,"Compared files do not match, but modifier ignore case used -&gt; test is OK " ,"0 " ,"0 " ,0 ,"assertExternal: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+20                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        2.3 (assertExternal) =====================================
+MPRINT(ASSERTEXTERNAL):  ;
+148
+149        /** \endcond */
+ 
+NOTE: The macro _TERMSCENARIO completed compilation without errors.
+      27 instructions 536 bytes.
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(ENDTESTCASE):   SELECT count(*) INTO :l_assertLog FROM target.tst WHERE tst_scnid = 001 AND tst_casid = 2 AND tst_type='assertLog';
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTLOG):   PROC SQL NOPRINT;
+MPRINT(ASSERTLOG):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 001;
+MPRINT(ASSERTLOG):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_CHECKLOG):   DATA _null_;
+MPRINT(_CHECKLOG):   INFILE "C:\projects\sasunit\example\doc\sasunit\en/log/001_002.log" TRUNCOVER end=eof IGNOREDOSEOF;
+MPRINT(_CHECKLOG):   INPUT logline $char255.;
+MPRINT(_CHECKLOG):   ATTRIB _errorPatternId LENGTH = 8 _ignoreErrPatternId LENGTH = 8 _warningPatternId LENGTH = 8 _errcount LENGTH = 8 _warncount LENGTH = 8 ;
+MPRINT(_CHECKLOG):   RETAIN _errorPatternId 0 _ignoreErrPatternId 0 _warningPatternId 0 _errcount 0 _warncount 0 ;
+MPRINT(_CHECKLOG):   IF _n_=1 THEN DO;
+MPRINT(_CHECKLOG):   _errorPatternId = prxparse("/^ERROR[: ]/");
+MPRINT(_CHECKLOG):   _warningPatternId = prxparse("/^WARNING[: ]/");
+MPRINT(_CHECKLOG):   _ignoreErrPatternId = prxparse("/^ERROR: Errors printed on page/");
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   IF prxmatch (_errorPatternId, logline) AND (NOT prxmatch (_ignoreErrPatternId, logline)) THEN DO;
+MPRINT(_CHECKLOG):   _errcount = _errcount+1;
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   ELSE IF prxmatch (_warningPatternId, logline) THEN DO;
+MPRINT(_CHECKLOG):   _warncount = _warncount+1;
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   IF eof THEN DO;
+MPRINT(_CHECKLOG):   CALL symputx ("l_error_count" , put(_errcount,8.));
+MPRINT(_CHECKLOG):   CALL symputx ("l_warning_count", put(_warncount,8.));
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   RUN;
+ 
+NOTE: The infile "C:\projects\sasunit\example\doc\sasunit\en/log/001_002.log" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\log\001_002.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=259,
+21                                                                                                                       The SAS System                                                                                              11:41 Sunday, June 18, 20
+ 
+      Last Modified=18. Juni 2017 11.41 Uhr,
+      Create Time=18. Juni 2017 11.41 Uhr
+ 
+NOTE: 9 records were read from the infile "C:\projects\sasunit\example\doc\sasunit\en/log/001_002.log".
+      The minimum record length was 0.
+      The maximum record length was 57.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertLog: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=001;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 001 AND tst_casid = 2 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 001 , 2 ,4 ,"assertLog" ,"Scan log for errors " ,"0#0 " ,"0#0 " ,0 ,"assertLog: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.4 (assertLog) =====================================
+MPRINT(ENDTESTCASE):   QUIT;
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max (tst_res) INTO :l_result FROM target.tst WHERE tst_scnid=001 AND tst_casid=2;
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   UPDATE target.cas SET cas_res = 0 WHERE cas_scnid = 001 AND cas_id = 2;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_TERMSCENARIO):  ;
+ 
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           2.74 seconds
+      cpu time            0.84 seconds
+ 
+</pre>
+</body>
+</html>

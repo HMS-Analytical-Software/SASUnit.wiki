@@ -1,0 +1,2370 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test scenario 007 (basedatasets.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+1                                         The SAS System               11:42 Sunday, June 18, 2017
+ 
+NOTE: Copyright (c) 2002-2012 by SAS Institute Inc., Cary, NC, USA.
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M2)
+      Licensed to HMS GMBH JMP CLINICAL, Site 70105186.
+NOTE: This session is executing on the X64_7PRO  platform.
+ 
+ 
+ 
+NOTE: Updated analytical products:
+ 
+      SAS/STAT 13.2
+      SAS/IML 13.2
+ 
+NOTE: Additional host information:
+ 
+ X64_7PRO WIN 6.1.7601 Service Pack 1 Workstation
+ 
+NOTE: SAS initialization used:
+      real time           1.04 seconds
+      cpu time            0.40 seconds
+ 
+NOTE: The macro _SCENARIO completed compilation without errors.
+      59 instructions 1792 bytes.
+MPRINT(_SCENARIO):  =MAX;
+NOTE: The macro _INITERRORHANDLER completed compilation without errors.
+      25 instructions 460 bytes.
+MPRINT(_SCENARIO):  ;
+NOTE: The macro _HANDLEERROR completed compilation without errors.
+      70 instructions 1712 bytes.
+NOTE: The macro _EXISTDIR completed compilation without errors.
+      42 instructions 856 bytes.
+MPRINT(_SCENARIO):   LIBNAME target "C:\projects\sasunit\example\doc\sasunit\en";
+NOTE: Libref TARGET was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en
+NOTE: The macro _LOADENVIRONMENT completed compilation without errors.
+      225 instructions 7500 bytes.
+NOTE: The macro _NOBS completed compilation without errors.
+      32 instructions 640 bytes.
+MPRINT(_LOADENVIRONMENT):   DATA _null_;
+MPRINT(_LOADENVIRONMENT):   SET target.tsu;
+MPRINT(_LOADENVIRONMENT):   call symput ('g_project' , tsu_project);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_root' , tsu_root);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunitroot' , tsu_sasunitroot);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunit' , tsu_sasunit);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasunit_os' , tsu_sasunit_os);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasautos' , tsu_sasautos);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasautos0' , tsu_sasautos);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos1" , tsu_sasautos1);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos2" , tsu_sasautos2);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos3" , tsu_sasautos3);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos4" , tsu_sasautos4);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos5" , tsu_sasautos5);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos6" , tsu_sasautos6);
+2                                                                                                                        The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos7" , tsu_sasautos7);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos8" , tsu_sasautos8);
+MPRINT(_LOADENVIRONMENT):   call symput ("g_sasautos9" , tsu_sasautos9);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_autoexec' , tsu_autoexec);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sascfg' , tsu_sascfg);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_sasuser' , tsu_sasuser);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_testdata' , tsu_testdata);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_refdata' , tsu_refdata);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_doc' , tsu_doc);
+MPRINT(_LOADENVIRONMENT):   call symput ('g_testcoverage' , put (tsu_testcoverage, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_verbose' , put (tsu_verbose, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_crossref' , put (tsu_crossref, z1.));
+MPRINT(_LOADENVIRONMENT):   call symput ('g_crossrefsasunit', put (tsu_crossrefsasunit, z1.));
+MPRINT(_LOADENVIRONMENT):   RUN;
+ 
+NOTE: There were 1 observations read from the data set TARGET.TSU.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _ABSPATH completed compilation without errors.
+      55 instructions 1240 bytes.
+NOTE: The macro _DETECTSYMBOLS completed compilation without errors.
+      41 instructions 1300 bytes.
+MPRINT(_DETECTSYMBOLS):   proc printto log=work.detect.note.log new;
+MPRINT(_DETECTSYMBOLS):   run;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_DETECTSYMBOLS):   filename _detect catalog "work.detect.note.log";
+MPRINT(_DETECTSYMBOLS):   data _null_;
+MPRINT(_DETECTSYMBOLS):   infile _detect truncover;
+MPRINT(_DETECTSYMBOLS):   input line $char256.;
+MPRINT(_DETECTSYMBOLS):   call symput ("g_note", scan(line, 1, ':'));
+MPRINT(_DETECTSYMBOLS):   stop;
+MPRINT(_DETECTSYMBOLS):   run;
+ 
+NOTE: The infile _DETECT is:
+      Catalog Name=WORK.DETECT.NOTE.LOG,
+      Catalog Page Size=4096,
+      Number of Catalog Pages=4,
+3                                                                                                                        The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+      Created=Sonntag, 18. Juni 2017 11:42:12,
+      Last Modified=Sonntag, 18. Juni 2017 11:42:12,
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\detect.sas7bcat,
+      Release Created=9.0401M2,Host Created=X64_7PRO
+ 
+NOTE: 1 record was read from the infile _DETECT.
+      The minimum record length was 50.
+      The maximum record length was 50.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_DETECTSYMBOLS):   filename _detect;
+NOTE: Fileref _DETECT has been deassigned.
+MPRINT(_DETECTSYMBOLS):   proc datasets lib=work nolist;
+MPRINT(_DETECTSYMBOLS):   delete detect / memtype=catalog;
+MPRINT(_DETECTSYMBOLS):   quit;
+ 
+NOTE: Deleting WORK.DETECT (memtype=CATALOG).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+ 
+ 
+MPRINT(_LOADENVIRONMENT):  ;
+MPRINT(_LOADENVIRONMENT):   LIBNAME testout "C:\projects\sasunit\example\doc\sasunit\en/tst";
+NOTE: Libref TESTOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst
+MPRINT(_LOADENVIRONMENT):   FILENAME testout "C:\projects\sasunit\example\doc\sasunit\en/tst";
+MPRINT(_LOADENVIRONMENT):   LIBNAME testdata "C:/projects/sasunit/example/dat";
+NOTE: Libref TESTDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\dat
+MPRINT(_LOADENVIRONMENT):   FILENAME testdata "C:/projects/sasunit/example/dat";
+MPRINT(_LOADENVIRONMENT):   LIBNAME refdata "C:/projects/sasunit/example/dat";
+NOTE: Libref REFDATA refers to the same physical library as TESTDATA.
+NOTE: Libref REFDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\dat
+MPRINT(_LOADENVIRONMENT):   FILENAME refdata "C:/projects/sasunit/example/dat";
+MPRINT(_LOADENVIRONMENT):   OPTIONS MAUTOSOURCE SASAUTOS=(SASAUTOS "C:/projects/sasunit/saspgm/sasunit" "C:/projects/sasunit/saspgm/sasunit/windows" "C:/projects/sasunit/example/saspgm" );
+NOTE: The macro _OSCMDS completed compilation without errors.
+      85 instructions 3352 bytes.
+MPRINT(_OSCMDS):   * retrieve dateformat from WINDOWS registry *;
+MPRINT(_OSCMDS):   * Set default if anything goes wrong *;
+MPRINT(_OSCMDS):   options noxwait xsync xmin;
+MPRINT(_OSCMDS):   options XWAIT XSYNC NOXMIN;
+MPRINT(_OSCMDS):   data _null_;
+MPRINT(_OSCMDS):   length g_dateformat $40 dateformat $80;
+MPRINT(_OSCMDS):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\retrive_dateformat.txt";
+MPRINT(_OSCMDS):   input;
+4                                                                                                                        The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(_OSCMDS):   if index (upcase (_INFILE_), "REG_SZ") then do;
+MPRINT(_OSCMDS):   dateformat = lowcase (scan (_INFILE_,3," "));
+MPRINT(_OSCMDS):   * Building SAS-format name from WIN-Dateformat *;
+MPRINT(_OSCMDS):   * Set default for dateformat *;
+MPRINT(_OSCMDS):   g_dateformat = "nldate.";
+MPRINT(_OSCMDS):   * Check if monthname is displayed *;
+MPRINT(_OSCMDS):   if (index (dateformat,"mmm")=0) then do;
+MPRINT(_OSCMDS):   * Check order of day month year *;
+MPRINT(_OSCMDS):   index_d=index (dateformat,"d");
+MPRINT(_OSCMDS):   index_m=index (dateformat,"m");
+MPRINT(_OSCMDS):   index_y=index (dateformat,"y");
+MPRINT(_OSCMDS):   if (index_y &lt; index_m) then do;
+MPRINT(_OSCMDS):   if (index_d &lt; index_m) then do;
+MPRINT(_OSCMDS):   g_dateformat = "yyddmm10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   g_dateformat = "yymmdd10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   if (index_d &gt; index_m) then do;
+MPRINT(_OSCMDS):   g_dateformat = "mmddyy10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   else do;
+MPRINT(_OSCMDS):   g_dateformat = "ddmmyy10.";
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   call symputx ("G_DATEFORMAT", trim (g_dateformat));
+MPRINT(_OSCMDS):   end;
+MPRINT(_OSCMDS):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\retrive_dateformat.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\retrive_dateformat.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=91,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 4 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\retrive_dateformat.txt".
+      The minimum record length was 0.
+      The maximum record length was 45.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_LOADENVIRONMENT):  ;
+GLOBAL G_AUTOEXEC
+GLOBAL G_COPYDIR xcopy /E /I /Y
+GLOBAL G_CROSSREF 1
+GLOBAL G_CROSSREFSASUNIT 1
+GLOBAL G_DATEFORMAT ddmmyy10.
+GLOBAL G_DOC
+5                                                                                                                        The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+GLOBAL G_ENDCOMMAND
+GLOBAL G_ERROR ERROR
+GLOBAL G_ERROR_CODE
+GLOBAL G_ERROR_MACRO
+GLOBAL G_ERROR_MSG
+GLOBAL G_INFILE_OPTIONS IGNOREDOSEOF
+GLOBAL G_LOG C:\projects\sasunit\example\doc\sasunit\en/log
+GLOBAL G_LOGFILE
+GLOBAL G_MAKEDIR md
+GLOBAL G_NOTE NOTE
+GLOBAL G_PRINTFILE
+GLOBAL G_PROJECT SASUnit Examples
+GLOBAL G_REFDATA C:\projects\sasunit\example\dat
+GLOBAL G_REMOVEDIR rd /S /Q
+GLOBAL G_REMOVEFILE del /S /Q
+GLOBAL G_REP_ENCODING UTF8
+GLOBAL G_ROOT C:\projects\sasunit\example
+GLOBAL G_SASAUTOS C:/projects/sasunit/example/saspgm
+GLOBAL G_SASAUTOS0 C:/projects/sasunit/example/saspgm
+GLOBAL G_SASAUTOS1
+GLOBAL G_SASAUTOS2
+GLOBAL G_SASAUTOS3
+GLOBAL G_SASAUTOS4
+GLOBAL G_SASAUTOS5
+GLOBAL G_SASAUTOS6
+GLOBAL G_SASAUTOS7
+GLOBAL G_SASAUTOS8
+GLOBAL G_SASAUTOS9
+GLOBAL G_SASCFG C:/projects/sasunit/example/bin/sasunit.9.4.windows.en.cfg
+GLOBAL G_SASSTART "C:\Program Files\SASHome2\SASFoundation\9.4/sas.exe"
+GLOBAL G_SASUNIT C:/projects/sasunit/saspgm/sasunit
+GLOBAL G_SASUNITROOT C:/projects/sasunit
+GLOBAL G_SASUNIT_OS C:/projects/sasunit/saspgm/sasunit/windows
+GLOBAL G_SASUSER
+GLOBAL G_SPLASH -nosplash
+GLOBAL G_TARGET C:\projects\sasunit\example\doc\sasunit\en
+GLOBAL G_TESTCOVERAGE 1
+GLOBAL G_TESTDATA C:\projects\sasunit\example\dat
+GLOBAL G_TESTOUT C:\projects\sasunit\example\doc\sasunit\en/tst
+GLOBAL G_VERBOSE 1
+GLOBAL G_WARNING WARNING
+GLOBAL G_WORK C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_
+1          /**
+2             \file
+3             \ingroup    SASUNIT_EXAMPLES_TEST
+4
+5             \brief      Tests for buidling a database
+6
+7                      Example for a test scenario with the following features:
+8                      - Creating three tables for bulding up a sample database.
+9                      - These are the created tables:
+10                        - Customer\n Table containing 5 customers.\n Variables are CustomerNumber and CustomerName.\n
+11                          Primary key ist CustomerNumber.
+6                                                                                                                        The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+12                        - Contracts\n Table containing 8 contracts.\n Variales are ContractNumer and ContractType.\n
+13                          Primary key is ContractNumber. ContractType should range from 1 to 3.
+14                        - CustomerContracts\n Table mapping contracts to customers.\n Variables are CustomerNumber and ContractNumber.\n
+15                          Primary key ist ContractNumber and CustomerNumber.
+16                     - All foreign key relations are checked
+17                     - A combined dataset is created
+18                        - Combined datasets should containg 8 rows.\n Primary key is ContractNumber and CustomerNumber.
+19                        - Checking if there are customers without contracts and vice versa.
+20
+21            \version    \$Revision: 451 $
+22            \author     \$Author: klandwich $
+23            \date       \$Date: 2015-09-07 08:49:43 +0200 (Mo, 07 Sep 2015) $
+24
+25            \sa         For further information please refer to https://sourceforge.net/p/sasunit/wiki/User%27s%20Guide/
+26                        Here you can find the SASUnit documentation, release notes and license information.
+27            \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/trunk/example/saspgm/database_test.sas $
+28            \copyright  This file is part of SASUnit, the Unit testing framework for SAS(R) programs.
+29                        For copyright information and terms of usage under the GPL license see included file readme.txt
+30                        or https://sourceforge.net/p/sasunit/wiki/readme/.
+31
+32         */ /** \cond */
+33
+34         /*-- Creation of base datasets -----------------------------------------*/
+35         %initTestcase(i_object=basedatasets.sas, i_desc=Creation of base datasets)
+NOTE: The macro INITTESTCASE completed compilation without errors.
+      153 instructions 4480 bytes.
+NOTE: The macro LOWCASE completed compilation without errors.
+      29 instructions 504 bytes.
+NOTE: The macro _GETAUTOCALLNUMBER completed compilation without errors.
+      68 instructions 1332 bytes.
+NOTE: The macro CMPRES completed compilation without errors.
+      43 instructions 816 bytes.
+NOTE: The macro LEFT completed compilation without errors.
+      43 instructions 772 bytes.
+NOTE: The macro QTRIM completed compilation without errors.
+      42 instructions 800 bytes.
+NOTE: The macro VERIFY completed compilation without errors.
+      65 instructions 1332 bytes.
+NOTE: The macro _STDPATH completed compilation without errors.
+      77 instructions 1820 bytes.
+MPRINT(INITTESTCASE):   PROC SQL NOPRINT;
+MPRINT(INITTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 007;
+MPRINT(INITTESTCASE):   SELECT exa_id INTO :l_exaid FROM target.exa WHERE lowcase (exa_pgm) = "basedatasets.sas" and exa_auton=2;
+MPRINT(INITTESTCASE):   INSERT INTO target.cas VALUES ( 007 ,1 ,140 ,"basedatasets.sas" ,"Creation of base datasets" ,
+MPRINT(INITTESTCASE):  "" ,1813405331.928 ,. ,. );
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+MPRINT(INITTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+7                                                                                                                        The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+========================== test case 1 ======================================================
+MPRINT(INITTESTCASE):   PROC PRINTTO NEW LOG="C:\projects\sasunit\example\doc\sasunit\en/log/007_001.log" PRINT="C:\projects\sasunit\example\doc\sasunit\en/tst/007_001.lst" ;
+MPRINT(INITTESTCASE):   RUN;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   UPDATE target.cas SET cas_end = 1813405331.99 WHERE cas_scnid = 007 AND cas_id = 1;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   DATA _null_;
+MPRINT(ENDTESTCALL):   INFILE "C:\projects\sasunit\example\doc\sasunit\en/tst/007_001.lst";
+MPRINT(ENDTESTCALL):   INPUT;
+MPRINT(ENDTESTCALL):   CALL symput ('l_filled','1');
+MPRINT(ENDTESTCALL):   STOP;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+NOTE: The infile "C:\projects\sasunit\example\doc\sasunit\en/tst/007_001.lst" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\007_001.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+9                                                                                                                        The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+NOTE: 0 records were read from the infile "C:\projects\sasunit\example\doc\sasunit\en/tst/007_001.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _DELFILE completed compilation without errors.
+      26 instructions 552 bytes.
+MPRINT(ENDTESTCALL):   ODS _ALL_ CLOSE;
+38
+39         %assertTableExists (i_libref =work
+NOTE: The macro ASSERTTABLEEXISTS completed compilation without errors.
+      172 instructions 4580 bytes.
+40                            ,i_memname=Customer
+41                            ,i_desc   =Table was successfuly created?
+42                            )
+NOTE(SASUNIT): DATA work.Customer exists.
+MPRINT(ASSERTTABLEEXISTS):   data _null_ ;
+MPRINT(ASSERTTABLEEXISTS):   length _crdate _modate $20;
+MPRINT(ASSERTTABLEEXISTS):   dsid=open("work.Customer") ;
+MPRINT(ASSERTTABLEEXISTS):   _crdate = attrn(dsid,'CRDTE');
+MPRINT(ASSERTTABLEEXISTS):   _modate = attrn(dsid,'MODTE');
+MPRINT(ASSERTTABLEEXISTS):   dsid=close(dsid) ;
+MPRINT(ASSERTTABLEEXISTS):   call symput('l_date',catt("#",_crdate,"#",_modate));
+MPRINT(ASSERTTABLEEXISTS):   run ;
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      42:107   42:147
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTTABLEEXISTS):  ;
+NOTE: The macro _ASSERTS completed compilation without errors.
+      161 instructions 4560 bytes.
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertTableExists: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,1 ,"assertTableExists" ,"Table was successfuly created? " ,"DATA:work.Customer:0 " ,"1#      1813405331.943#      1813405331.943 " ,0 ,"assertTableExists: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.1 (assertTableExists) =====================================
+43         %assertRecordCount (i_libref    =work
+10                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+NOTE: The macro ASSERTRECORDCOUNT completed compilation without errors.
+      150 instructions 4184 bytes.
+44                            ,i_memname   =Customer
+45                            ,i_recordsExp=5
+46                            ,i_desc      =Does table contain all expected Rows?
+47                            )
+MPRINT(ASSERTRECORDCOUNT):   DATA _NULL_;
+MPRINT(ASSERTRECORDCOUNT):   IF (INPUT(5, 32.) =.) then call symput('l_actual',"-3");
+MPRINT(ASSERTRECORDCOUNT):   ELSE IF (5 &lt; 0) then call symput('l_actual',"-4");
+MPRINT(ASSERTRECORDCOUNT):  ;
+MPRINT(ASSERTRECORDCOUNT):   RUN;
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      47:1
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   DATA _NULL_;
+MPRINT(ASSERTRECORDCOUNT):   IF NOT("EQ" IN ("EQ", "NE", "GT", "LT", "GE", "LE", "=", "&lt;", "&gt;", "&gt;=", "&lt;=", "~=")) THEN call symput('l_actual',"-5");
+MPRINT(ASSERTRECORDCOUNT):   RUN;
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   PROC SQL noprint;
+MPRINT(ASSERTRECORDCOUNT):   select count(*) into :l_actual from work.Customer where 1 ;
+MPRINT(ASSERTRECORDCOUNT):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   *** update result in test database ***;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertRecordCount: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,2 ,"assertRecordCount" ,"Does table contain all expected Rows? " ,"EQ 5 " ,"       5 " ,0 ,"assertRecordCount: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.2 (assertRecordCount) =====================================
+11                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+48         %assertPrimaryKey (i_library  =work
+NOTE: The macro ASSERTPRIMARYKEY completed compilation without errors.
+      434 instructions 11816 bytes.
+49                           ,i_dataset  =Customer
+50                           ,i_variables=CustomerNumber
+51                           ,i_desc     =Is the generated key unique?
+52                           )
+NOTE: The macro TRIM completed compilation without errors.
+      42 instructions 800 bytes.
+MPRINT(ASSERTPRIMARYKEY):   PROC CONTENTS data=work.Customer out=work._Variables NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   RUN;
+ 
+NOTE: The data set WORK._VARIABLES has 2 observations and 41 variables.
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+MPRINT(ASSERTPRIMARYKEY):   PROC SQL NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   select count (*) into :l_anzahlObs from work._Variables where upcase(name) in ("CUSTOMERNUMBER");
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _GETSCENARIOTESTID completed compilation without errors.
+      138 instructions 3708 bytes.
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 007;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 007 AND tst_casid= 1;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):  ;
+NOTE: The macro _CREATETESTSUBFOLDER completed compilation without errors.
+      68 instructions 1896 bytes.
+NOTE: The macro _GETTESTSUBFOLDER completed compilation without errors.
+      112 instructions 2920 bytes.
+MPRINT(_CREATETESTSUBFOLDER):  ;
+12                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+NOTE: The macro _MKDIR completed compilation without errors.
+      60 instructions 1648 bytes.
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_001_003_assertprimarykey" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTPRIMARYKEY):  ;
+MPRINT(ASSERTPRIMARYKEY):   libname _apk "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_001_003_assertprimarykey";
+NOTE: Libref _APK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst\_007_001_003_assertprimarykey
+MPRINT(ASSERTPRIMARYKEY):   proc sort data=work.Customer out=work._sorted;
+MPRINT(ASSERTPRIMARYKEY):   by CustomerNumber;
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 5 observations read from the data set WORK.CUSTOMER.
+NOTE: The data set WORK._SORTED has 5 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data work._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   set work._sorted;
+MPRINT(ASSERTPRIMARYKEY):   by CustomerNumber;
+MPRINT(ASSERTPRIMARYKEY):   if not (first.CustomerNumber AND last.CustomerNumber);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 5 observations read from the data set WORK._SORTED.
+NOTE: The data set WORK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+13                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   PROC SQL NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   select count (*) into :l_anzahlObs from work._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data _apk._sorted;
+MPRINT(ASSERTPRIMARYKEY):   set work._sorted (OBS=MAX);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 5 observations read from the data set WORK._SORTED.
+NOTE: The data set _APK._SORTED has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data _apk._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   set work._notUnique (OBS=MAX);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 0 observations read from the data set WORK._NOTUNIQUE.
+NOTE: The data set _APK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertPrimaryKey: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,3 ,"assertPrimaryKey" ,"Is the generated key unique? " ,"1 " ,"1 " ,0 ,"assertPrimaryKey: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.3 (assertPrimaryKey) =====================================
+53
+54         %assertTableExists (i_libref =work
+55                            ,i_memname=Contracts
+56                            ,i_desc   =Table was successfuly created?
+14                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+57                            )
+NOTE(SASUNIT): DATA work.Contracts exists.
+MPRINT(ASSERTTABLEEXISTS):   data _null_ ;
+MPRINT(ASSERTTABLEEXISTS):   length _crdate _modate $20;
+MPRINT(ASSERTTABLEEXISTS):   dsid=open("work.Contracts") ;
+MPRINT(ASSERTTABLEEXISTS):   _crdate = attrn(dsid,'CRDTE');
+MPRINT(ASSERTTABLEEXISTS):   _modate = attrn(dsid,'MODTE');
+MPRINT(ASSERTTABLEEXISTS):   dsid=close(dsid) ;
+MPRINT(ASSERTTABLEEXISTS):   call symput('l_date',catt("#",_crdate,"#",_modate));
+MPRINT(ASSERTTABLEEXISTS):   run ;
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      57:107   57:147
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTTABLEEXISTS):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertTableExists: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,4 ,"assertTableExists" ,"Table was successfuly created? " ,"DATA:work.Contracts:0 " ,"1#      1813405331.959#      1813405331.959 " ,0 ,"assertTableExists: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.4 (assertTableExists) =====================================
+58         %assertRecordCount (i_libref    =work
+59                            ,i_memname   =Contracts
+60                            ,i_recordsExp=8
+61                            ,i_desc      =Does table contain all expected Rows?
+62                            )
+MPRINT(ASSERTRECORDCOUNT):   DATA _NULL_;
+MPRINT(ASSERTRECORDCOUNT):   IF (INPUT(8, 32.) =.) then call symput('l_actual',"-3");
+MPRINT(ASSERTRECORDCOUNT):   ELSE IF (8 &lt; 0) then call symput('l_actual',"-4");
+MPRINT(ASSERTRECORDCOUNT):  ;
+MPRINT(ASSERTRECORDCOUNT):   RUN;
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      62:1
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+15                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(ASSERTRECORDCOUNT):   DATA _NULL_;
+MPRINT(ASSERTRECORDCOUNT):   IF NOT("EQ" IN ("EQ", "NE", "GT", "LT", "GE", "LE", "=", "&lt;", "&gt;", "&gt;=", "&lt;=", "~=")) THEN call symput('l_actual',"-5");
+MPRINT(ASSERTRECORDCOUNT):   RUN;
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   PROC SQL noprint;
+MPRINT(ASSERTRECORDCOUNT):   select count(*) into :l_actual from work.Contracts where 1 ;
+MPRINT(ASSERTRECORDCOUNT):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   *** update result in test database ***;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertRecordCount: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,5 ,"assertRecordCount" ,"Does table contain all expected Rows? " ,"EQ 8 " ,"       8 " ,0 ,"assertRecordCount: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.5 (assertRecordCount) =====================================
+63         %assertPrimaryKey (i_library  =work
+64                           ,i_dataset  =Contracts
+65                           ,i_variables=ContractNumber)
+MPRINT(ASSERTPRIMARYKEY):   PROC CONTENTS data=work.Contracts out=work._Variables NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   RUN;
+ 
+NOTE: The data set WORK._VARIABLES has 2 observations and 41 variables.
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+MPRINT(ASSERTPRIMARYKEY):   PROC SQL NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   select count (*) into :l_anzahlObs from work._Variables where upcase(name) in ("CONTRACTNUMBER");
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+16                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 007;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 007 AND tst_casid= 1;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_001_006_assertprimarykey" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTPRIMARYKEY):  ;
+MPRINT(ASSERTPRIMARYKEY):   libname _apk "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_001_006_assertprimarykey";
+NOTE: Libref _APK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst\_007_001_006_assertprimarykey
+MPRINT(ASSERTPRIMARYKEY):   proc sort data=work.Contracts out=work._sorted;
+17                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(ASSERTPRIMARYKEY):   by ContractNumber;
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK.CONTRACTS.
+NOTE: The data set WORK._SORTED has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data work._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   set work._sorted;
+MPRINT(ASSERTPRIMARYKEY):   by ContractNumber;
+MPRINT(ASSERTPRIMARYKEY):   if not (first.ContractNumber AND last.ContractNumber);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set WORK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   PROC SQL NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   select count (*) into :l_anzahlObs from work._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data _apk._sorted;
+MPRINT(ASSERTPRIMARYKEY):   set work._sorted (OBS=MAX);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set _APK._SORTED has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data _apk._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   set work._notUnique (OBS=MAX);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 0 observations read from the data set WORK._NOTUNIQUE.
+NOTE: The data set _APK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+18                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertPrimaryKey: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,6 ,"assertPrimaryKey" ,"Check for primary key " ,"1 " ,"1 " ,0 ,"assertPrimaryKey: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.6 (assertPrimaryKey) =====================================
+66
+67         %assertRecordExists (i_dataset  =work.Contracts
+NOTE: The macro ASSERTRECORDEXISTS completed compilation without errors.
+      107 instructions 2736 bytes.
+68                             ,i_whereExpr=%str(ContractType=1)
+69                             ,i_desc     =Do we have at least one record per contract type 1?
+70                             );
+MPRINT(ASSERTRECORDEXISTS):   PROC SQL NOPRINT;
+MPRINT(ASSERTRECORDEXISTS):   SELECT COUNT(*) FORMAT=best12. INTO :l_countMatches FROM work.Contracts(WHERE=(ContractType=1)) ;
+MPRINT(ASSERTRECORDEXISTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertRecordExists: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,7 ,"assertRecordExists" ,"Do we have at least one record per contract type 1? " ,"&gt; 0 " ,"2 " ,0 ,"assertRecordExists: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.7 (assertRecordExists) =====================================
+MPRINT(ASSERTRECORDEXISTS):  ;
+71         %assertRecordExists (i_dataset  =work.Contracts
+72                             ,i_whereExpr=%str(ContractType=2)
+73                             ,i_desc     =Do we have at least one record per contract type 2?
+74                             );
+MPRINT(ASSERTRECORDEXISTS):   PROC SQL NOPRINT;
+19                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(ASSERTRECORDEXISTS):   SELECT COUNT(*) FORMAT=best12. INTO :l_countMatches FROM work.Contracts(WHERE=(ContractType=2)) ;
+MPRINT(ASSERTRECORDEXISTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertRecordExists: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,8 ,"assertRecordExists" ,"Do we have at least one record per contract type 2? " ,"&gt; 0 " ,"3 " ,0 ,"assertRecordExists: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.8 (assertRecordExists) =====================================
+MPRINT(ASSERTRECORDEXISTS):  ;
+75         %assertRecordExists (i_dataset  =work.Contracts
+76                             ,i_whereExpr=%str(ContractType=3)
+77                             ,i_desc     =Do we have at least one record per contract type 3?
+78                             );
+MPRINT(ASSERTRECORDEXISTS):   PROC SQL NOPRINT;
+MPRINT(ASSERTRECORDEXISTS):   SELECT COUNT(*) FORMAT=best12. INTO :l_countMatches FROM work.Contracts(WHERE=(ContractType=3)) ;
+MPRINT(ASSERTRECORDEXISTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertRecordExists: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,9 ,"assertRecordExists" ,"Do we have at least one record per contract type 3? " ,"&gt; 0 " ,"3 " ,0 ,"assertRecordExists: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.9 (assertRecordExists) =====================================
+MPRINT(ASSERTRECORDEXISTS):  ;
+20                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+79
+80         %assertTableExists (i_libref =work
+81                            ,i_memname=CustomerContracts
+82                            ,i_desc   =Table was successfuly created?
+83                            )
+NOTE(SASUNIT): DATA work.CustomerContracts exists.
+MPRINT(ASSERTTABLEEXISTS):   data _null_ ;
+MPRINT(ASSERTTABLEEXISTS):   length _crdate _modate $20;
+MPRINT(ASSERTTABLEEXISTS):   dsid=open("work.CustomerContracts") ;
+MPRINT(ASSERTTABLEEXISTS):   _crdate = attrn(dsid,'CRDTE');
+MPRINT(ASSERTTABLEEXISTS):   _modate = attrn(dsid,'MODTE');
+MPRINT(ASSERTTABLEEXISTS):   dsid=close(dsid) ;
+MPRINT(ASSERTTABLEEXISTS):   call symput('l_date',catt("#",_crdate,"#",_modate));
+MPRINT(ASSERTTABLEEXISTS):   run ;
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      83:107   83:147
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTTABLEEXISTS):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertTableExists: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,10 ,"assertTableExists" ,"Table was successfuly created? " ,"DATA:work.CustomerContracts:0 " ,"1#      1813405331.959#      1813405331.959 " ,0 ,"assertTableExists: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.10 (assertTableExists) =====================================
+84         %assertRecordCount (i_libref    =work
+85                            ,i_memname   =CustomerContracts
+86                            ,i_recordsExp=8
+87                            ,i_desc      =Does table contain all expected Rows?
+88                            )
+MPRINT(ASSERTRECORDCOUNT):   DATA _NULL_;
+MPRINT(ASSERTRECORDCOUNT):   IF (INPUT(8, 32.) =.) then call symput('l_actual',"-3");
+MPRINT(ASSERTRECORDCOUNT):   ELSE IF (8 &lt; 0) then call symput('l_actual',"-4");
+MPRINT(ASSERTRECORDCOUNT):  ;
+MPRINT(ASSERTRECORDCOUNT):   RUN;
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      88:1
+NOTE: DATA statement used (Total process time):
+21                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   DATA _NULL_;
+MPRINT(ASSERTRECORDCOUNT):   IF NOT("EQ" IN ("EQ", "NE", "GT", "LT", "GE", "LE", "=", "&lt;", "&gt;", "&gt;=", "&lt;=", "~=")) THEN call symput('l_actual',"-5");
+MPRINT(ASSERTRECORDCOUNT):   RUN;
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   PROC SQL noprint;
+MPRINT(ASSERTRECORDCOUNT):   select count(*) into :l_actual from work.CustomerContracts where 1 ;
+MPRINT(ASSERTRECORDCOUNT):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   *** update result in test database ***;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertRecordCount: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,11 ,"assertRecordCount" ,"Does table contain all expected Rows? " ,"EQ 8 " ,"       8 " ,0 ,"assertRecordCount: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.11 (assertRecordCount) =====================================
+89         %assertPrimaryKey (i_library  =work
+90                           ,i_dataset  =CustomerContracts
+91                           ,i_variables=ContractNumber CustomerNumber)
+MPRINT(ASSERTPRIMARYKEY):   PROC CONTENTS data=work.CustomerContracts out=work._Variables NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   RUN;
+ 
+NOTE: The data set WORK._VARIABLES has 2 observations and 41 variables.
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+MPRINT(ASSERTPRIMARYKEY):   PROC SQL NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   select count (*) into :l_anzahlObs from work._Variables where upcase(name) in ("CONTRACTNUMBER" "CUSTOMERNUMBER");
+22                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 007;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 007 AND tst_casid= 1;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_001_012_assertprimarykey" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTPRIMARYKEY):  ;
+MPRINT(ASSERTPRIMARYKEY):   libname _apk "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_001_012_assertprimarykey";
+23                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+NOTE: Libref _APK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst\_007_001_012_assertprimarykey
+MPRINT(ASSERTPRIMARYKEY):   proc sort data=work.CustomerContracts out=work._sorted;
+MPRINT(ASSERTPRIMARYKEY):   by ContractNumber CustomerNumber;
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK.CUSTOMERCONTRACTS.
+NOTE: The data set WORK._SORTED has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data work._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   set work._sorted;
+MPRINT(ASSERTPRIMARYKEY):   by ContractNumber CustomerNumber;
+MPRINT(ASSERTPRIMARYKEY):   if not (first.CustomerNumber AND last.CustomerNumber);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set WORK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   PROC SQL NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   select count (*) into :l_anzahlObs from work._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data _apk._sorted;
+MPRINT(ASSERTPRIMARYKEY):   set work._sorted (OBS=MAX);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set _APK._SORTED has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data _apk._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   set work._notUnique (OBS=MAX);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 0 observations read from the data set WORK._NOTUNIQUE.
+NOTE: The data set _APK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+24                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertPrimaryKey: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,12 ,"assertPrimaryKey" ,"Check for primary key " ,"1 " ,"1 " ,0 ,"assertPrimaryKey: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.12 (assertPrimaryKey) =====================================
+92
+93         %assertForeignKey (i_mstrLib  =work
+NOTE: The macro ASSERTFOREIGNKEY completed compilation without errors.
+      656 instructions 17872 bytes.
+94                           ,i_mstMem   =CustomerContracts
+95                           ,i_mstKey   =ContractNumber
+96                           ,i_lookupLib=work
+97                           ,i_lookupMem=Contracts
+98                           ,i_lookupKey=ContractNumber
+99                           ,i_desc     =Check ContractNumber
+100                          );
+MPRINT(ASSERTFOREIGNKEY):   data mstrCopy;
+MPRINT(ASSERTFOREIGNKEY):   set work.CustomerContracts;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK.CUSTOMERCONTRACTS.
+NOTE: The data set WORK.MSTRCOPY has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   PROC SQL;
+MPRINT(ASSERTFOREIGNKEY):   create table master_missing as select * from mstrCopy where ContractNumber = .;
+NOTE: Table WORK.MASTER_MISSING created, with 0 rows and 2 columns.
+ 
+MPRINT(ASSERTFOREIGNKEY):   ;
+MPRINT(ASSERTFOREIGNKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+25                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(ASSERTFOREIGNKEY):   PROC SQL noprint;
+MPRINT(ASSERTFOREIGNKEY):   create table distKeysLookUp as SELECT distinct ContractNumber FROM work.Contracts ;
+NOTE: Table WORK.DISTKEYSLOOKUP created, with 8 rows and 1 columns.
+ 
+MPRINT(ASSERTFOREIGNKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   PROC SQL noprint;
+MPRINT(ASSERTFOREIGNKEY):   SELECT count(*) into :l_cnt1 FROM work.Contracts ;
+MPRINT(ASSERTFOREIGNKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   PROC SQL noprint;
+MPRINT(ASSERTFOREIGNKEY):   SELECT count(*) into: l_cnt2 FROM work.distKeysLookUp ;
+MPRINT(ASSERTFOREIGNKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   proc sort data = mstrCopy out = mstrSorted;
+MPRINT(ASSERTFOREIGNKEY):   by ContractNumber;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK.MSTRCOPY.
+NOTE: The data set WORK.MSTRSORTED has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   data keyNotFndMstr keyNotFndLookUp;
+MPRINT(ASSERTFOREIGNKEY):   merge mstrSorted(in=fndMstr) distKeysLookUp(in=fndLookUp rename=(ContractNumber=ContractNumber));
+MPRINT(ASSERTFOREIGNKEY):   by ContractNumber;
+MPRINT(ASSERTFOREIGNKEY):   if fndLookUp AND not fndMstr then output keyNotFndMstr;
+MPRINT(ASSERTFOREIGNKEY):   If not fndLookUp AND fndMstr then output keyNotFndLookUp;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK.MSTRSORTED.
+NOTE: There were 8 observations read from the data set WORK.DISTKEYSLOOKUP.
+NOTE: The data set WORK.KEYNOTFNDMSTR has 0 observations and 2 variables.
+NOTE: The data set WORK.KEYNOTFNDLOOKUP has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.01 seconds
+ 
+ 
+26                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 007;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 007 AND tst_casid= 1;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_001_013_assertforeignkey" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTFOREIGNKEY):  ;
+MPRINT(ASSERTFOREIGNKEY):   libname tar_afk "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_001_013_assertforeignkey";
+NOTE: Libref TAR_AFK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst\_007_001_013_assertforeignkey
+MPRINT(ASSERTFOREIGNKEY):   data keyNotFndLookUp;
+MPRINT(ASSERTFOREIGNKEY):   set keyNotFndLookUp(OBS=MAX);
+MPRINT(ASSERTFOREIGNKEY):   keep ContractNumber;
+27                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDLOOKUP.
+NOTE: The data set WORK.KEYNOTFNDLOOKUP has 0 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   proc copy in = work out = tar_afk;
+MPRINT(ASSERTFOREIGNKEY):   select keyNotFndLookUp;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: Copying WORK.KEYNOTFNDLOOKUP to TAR_AFK.KEYNOTFNDLOOKUP (memtype=DATA).
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDLOOKUP.
+NOTE: The data set TAR_AFK.KEYNOTFNDLOOKUP has 0 observations and 1 variables.
+NOTE: PROCEDURE COPY used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   data keyNotFndMstr;
+MPRINT(ASSERTFOREIGNKEY):   set keyNotFndMstr(OBS=MAX);
+MPRINT(ASSERTFOREIGNKEY):   keep ContractNumber;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDMSTR.
+NOTE: The data set WORK.KEYNOTFNDMSTR has 0 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   proc copy in = work out = tar_afk;
+MPRINT(ASSERTFOREIGNKEY):   select keyNotFndMstr;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: Copying WORK.KEYNOTFNDMSTR to TAR_AFK.KEYNOTFNDMSTR (memtype=DATA).
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDMSTR.
+NOTE: The data set TAR_AFK.KEYNOTFNDMSTR has 0 observations and 1 variables.
+NOTE: PROCEDURE COPY used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertForeignKey: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,13 ,"assertForeignKey" ,"Check ContractNumber " ,"TRUE " ,"0 " ,0 ,"assertForeignKey: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+28                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.13 (assertForeignKey) =====================================
+101
+102        %assertForeignKey (i_mstrLib  =work
+103                          ,i_mstMem   =CustomerContracts
+104                          ,i_mstKey   =CustomerNumber
+105                          ,i_lookupLib=work
+106                          ,i_lookupMem=Customer
+107                          ,i_lookupKey=CustomerNumber
+108                          ,i_desc     =Check CustomerNumber
+109                          );
+MPRINT(ASSERTFOREIGNKEY):   data mstrCopy;
+MPRINT(ASSERTFOREIGNKEY):   set work.CustomerContracts;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK.CUSTOMERCONTRACTS.
+NOTE: The data set WORK.MSTRCOPY has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   PROC SQL;
+MPRINT(ASSERTFOREIGNKEY):   create table master_missing as select * from mstrCopy where CustomerNumber = .;
+NOTE: Table WORK.MASTER_MISSING created, with 0 rows and 2 columns.
+ 
+MPRINT(ASSERTFOREIGNKEY):   ;
+MPRINT(ASSERTFOREIGNKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   PROC SQL noprint;
+MPRINT(ASSERTFOREIGNKEY):   create table distKeysLookUp as SELECT distinct CustomerNumber FROM work.Customer ;
+NOTE: Table WORK.DISTKEYSLOOKUP created, with 5 rows and 1 columns.
+ 
+MPRINT(ASSERTFOREIGNKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   PROC SQL noprint;
+MPRINT(ASSERTFOREIGNKEY):   SELECT count(*) into :l_cnt1 FROM work.Customer ;
+MPRINT(ASSERTFOREIGNKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+29                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   PROC SQL noprint;
+MPRINT(ASSERTFOREIGNKEY):   SELECT count(*) into: l_cnt2 FROM work.distKeysLookUp ;
+MPRINT(ASSERTFOREIGNKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   proc sort data = mstrCopy out = mstrSorted;
+MPRINT(ASSERTFOREIGNKEY):   by CustomerNumber;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK.MSTRCOPY.
+NOTE: The data set WORK.MSTRSORTED has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   data keyNotFndMstr keyNotFndLookUp;
+MPRINT(ASSERTFOREIGNKEY):   merge mstrSorted(in=fndMstr) distKeysLookUp(in=fndLookUp rename=(CustomerNumber=CustomerNumber));
+MPRINT(ASSERTFOREIGNKEY):   by CustomerNumber;
+MPRINT(ASSERTFOREIGNKEY):   if fndLookUp AND not fndMstr then output keyNotFndMstr;
+MPRINT(ASSERTFOREIGNKEY):   If not fndLookUp AND fndMstr then output keyNotFndLookUp;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK.MSTRSORTED.
+NOTE: There were 5 observations read from the data set WORK.DISTKEYSLOOKUP.
+NOTE: The data set WORK.KEYNOTFNDMSTR has 0 observations and 2 variables.
+NOTE: The data set WORK.KEYNOTFNDLOOKUP has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 007;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 007 AND tst_casid= 1;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+30                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_001_014_assertforeignkey" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTFOREIGNKEY):  ;
+MPRINT(ASSERTFOREIGNKEY):   libname tar_afk "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_001_014_assertforeignkey";
+NOTE: Libref TAR_AFK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst\_007_001_014_assertforeignkey
+MPRINT(ASSERTFOREIGNKEY):   data keyNotFndLookUp;
+MPRINT(ASSERTFOREIGNKEY):   set keyNotFndLookUp(OBS=MAX);
+MPRINT(ASSERTFOREIGNKEY):   keep CustomerNumber;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDLOOKUP.
+NOTE: The data set WORK.KEYNOTFNDLOOKUP has 0 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   proc copy in = work out = tar_afk;
+MPRINT(ASSERTFOREIGNKEY):   select keyNotFndLookUp;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: Copying WORK.KEYNOTFNDLOOKUP to TAR_AFK.KEYNOTFNDLOOKUP (memtype=DATA).
+31                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDLOOKUP.
+NOTE: The data set TAR_AFK.KEYNOTFNDLOOKUP has 0 observations and 1 variables.
+NOTE: PROCEDURE COPY used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   data keyNotFndMstr;
+MPRINT(ASSERTFOREIGNKEY):   set keyNotFndMstr(OBS=MAX);
+MPRINT(ASSERTFOREIGNKEY):   keep CustomerNumber;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDMSTR.
+NOTE: The data set WORK.KEYNOTFNDMSTR has 0 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTFOREIGNKEY):   proc copy in = work out = tar_afk;
+MPRINT(ASSERTFOREIGNKEY):   select keyNotFndMstr;
+MPRINT(ASSERTFOREIGNKEY):   run;
+ 
+NOTE: Copying WORK.KEYNOTFNDMSTR to TAR_AFK.KEYNOTFNDMSTR (memtype=DATA).
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDMSTR.
+NOTE: The data set TAR_AFK.KEYNOTFNDMSTR has 0 observations and 1 variables.
+NOTE: PROCEDURE COPY used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertForeignKey: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,14 ,"assertForeignKey" ,"Check CustomerNumber " ,"TRUE " ,"0 " ,0 ,"assertForeignKey: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.14 (assertForeignKey) =====================================
+110
+111        %assertLog (i_errors=0, i_warnings=0)
+NOTE: The macro ASSERTLOG completed compilation without errors.
+      75 instructions 2484 bytes.
+MPRINT(ASSERTLOG):   PROC SQL NOPRINT;
+MPRINT(ASSERTLOG):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 007;
+32                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(ASSERTLOG):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _CHECKLOG completed compilation without errors.
+      34 instructions 1896 bytes.
+MPRINT(_CHECKLOG):   DATA _null_;
+MPRINT(_CHECKLOG):   INFILE "C:\projects\sasunit\example\doc\sasunit\en/log/007_001.log" TRUNCOVER end=eof IGNOREDOSEOF;
+MPRINT(_CHECKLOG):   INPUT logline $char255.;
+MPRINT(_CHECKLOG):   ATTRIB _errorPatternId LENGTH = 8 _ignoreErrPatternId LENGTH = 8 _warningPatternId LENGTH = 8 _errcount LENGTH = 8 _warncount LENGTH = 8 ;
+MPRINT(_CHECKLOG):   RETAIN _errorPatternId 0 _ignoreErrPatternId 0 _warningPatternId 0 _errcount 0 _warncount 0 ;
+MPRINT(_CHECKLOG):   IF _n_=1 THEN DO;
+MPRINT(_CHECKLOG):   _errorPatternId = prxparse("/^ERROR[: ]/");
+MPRINT(_CHECKLOG):   _warningPatternId = prxparse("/^WARNING[: ]/");
+MPRINT(_CHECKLOG):   _ignoreErrPatternId = prxparse("/^ERROR: Errors printed on page/");
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   IF prxmatch (_errorPatternId, logline) AND (NOT prxmatch (_ignoreErrPatternId, logline)) THEN DO;
+MPRINT(_CHECKLOG):   _errcount = _errcount+1;
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   ELSE IF prxmatch (_warningPatternId, logline) THEN DO;
+MPRINT(_CHECKLOG):   _warncount = _warncount+1;
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   IF eof THEN DO;
+MPRINT(_CHECKLOG):   CALL symputx ("l_error_count" , put(_errcount,8.));
+MPRINT(_CHECKLOG):   CALL symputx ("l_warning_count", put(_warncount,8.));
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   RUN;
+ 
+NOTE: The infile "C:\projects\sasunit\example\doc\sasunit\en/log/007_001.log" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\log\007_001.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=2328,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 61 records were read from the infile "C:\projects\sasunit\example\doc\sasunit\en/log/007_001.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertLog: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 1 ,15 ,"assertLog" ,"Scan log for errors " ,"0#0 " ,"0#0 " ,0 ,"assertLog: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+33                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.15 (assertLog) =====================================
+112        %endTestCase()
+NOTE: The macro ENDTESTCASE completed compilation without errors.
+      76 instructions 2128 bytes.
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(ENDTESTCASE):   SELECT count(*) INTO :l_assertLog FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 1 AND tst_type='assertLog';
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max (tst_res) INTO :l_result FROM target.tst WHERE tst_scnid=007 AND tst_casid=1;
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   UPDATE target.cas SET cas_res = 0 WHERE cas_scnid = 007 AND cas_id = 1;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+113
+114        /*-- Creation of combined table --------------------------------------------*/
+115        %initTestcase(i_object=combineddataset.sas, i_desc=Creating combined dataset)
+MPRINT(INITTESTCASE):   PROC SQL NOPRINT;
+MPRINT(INITTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 007;
+MPRINT(INITTESTCASE):   SELECT exa_id INTO :l_exaid FROM target.exa WHERE lowcase (exa_pgm) = "combineddataset.sas" and exa_auton=2;
+MPRINT(INITTESTCASE):   INSERT INTO target.cas VALUES ( 007 ,2 ,143 ,"combineddataset.sas" ,"Creating combined dataset" ,
+MPRINT(INITTESTCASE):  "" ,1813405333.176 ,. ,. );
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+MPRINT(INITTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+34                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+========================== test case 2 ======================================================
+MPRINT(INITTESTCASE):   PROC PRINTTO NEW LOG="C:\projects\sasunit\example\doc\sasunit\en/log/007_002.log" PRINT="C:\projects\sasunit\example\doc\sasunit\en/tst/007_002.lst" ;
+MPRINT(INITTESTCASE):   RUN;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   UPDATE target.cas SET cas_end = 1813405333.254 WHERE cas_scnid = 007 AND cas_id = 2;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+35                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   DATA _null_;
+MPRINT(ENDTESTCALL):   INFILE "C:\projects\sasunit\example\doc\sasunit\en/tst/007_002.lst";
+MPRINT(ENDTESTCALL):   INPUT;
+MPRINT(ENDTESTCALL):   CALL symput ('l_filled','1');
+MPRINT(ENDTESTCALL):   STOP;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+NOTE: The infile "C:\projects\sasunit\example\doc\sasunit\en/tst/007_002.lst" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\tst\007_002.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\projects\sasunit\example\doc\sasunit\en/tst/007_002.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   ODS _ALL_ CLOSE;
+118
+119        %assertTableExists (i_libref =work
+120                           ,i_memname=CombinedDataset
+121                           ,i_desc   =Table was successfuly created?
+122                           )
+NOTE(SASUNIT): DATA work.CombinedDataset exists.
+MPRINT(ASSERTTABLEEXISTS):   data _null_ ;
+MPRINT(ASSERTTABLEEXISTS):   length _crdate _modate $20;
+MPRINT(ASSERTTABLEEXISTS):   dsid=open("work.CombinedDataset") ;
+MPRINT(ASSERTTABLEEXISTS):   _crdate = attrn(dsid,'CRDTE');
+MPRINT(ASSERTTABLEEXISTS):   _modate = attrn(dsid,'MODTE');
+MPRINT(ASSERTTABLEEXISTS):   dsid=close(dsid) ;
+MPRINT(ASSERTTABLEEXISTS):   call symput('l_date',catt("#",_crdate,"#",_modate));
+MPRINT(ASSERTTABLEEXISTS):   run ;
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      122:107   122:147
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTTABLEEXISTS):  ;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertTableExists: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 2 ;
+36                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 2 ,1 ,"assertTableExists" ,"Table was successfuly created? " ,"DATA:work.CombinedDataset:0 " ,"1#      1813405333.207#      1813405333.207 " ,0 ,"assertTableExists: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.1 (assertTableExists) =====================================
+123        %assertRecordCount (i_libref    =work
+124                           ,i_memname   =CombinedDataset
+125                           ,i_recordsExp=8
+126                           ,i_desc      =Does table contain all expected Rows?
+127                           )
+MPRINT(ASSERTRECORDCOUNT):   DATA _NULL_;
+MPRINT(ASSERTRECORDCOUNT):   IF (INPUT(8, 32.) =.) then call symput('l_actual',"-3");
+MPRINT(ASSERTRECORDCOUNT):   ELSE IF (8 &lt; 0) then call symput('l_actual',"-4");
+MPRINT(ASSERTRECORDCOUNT):  ;
+MPRINT(ASSERTRECORDCOUNT):   RUN;
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      127:1
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   DATA _NULL_;
+MPRINT(ASSERTRECORDCOUNT):   IF NOT("EQ" IN ("EQ", "NE", "GT", "LT", "GE", "LE", "=", "&lt;", "&gt;", "&gt;=", "&lt;=", "~=")) THEN call symput('l_actual',"-5");
+MPRINT(ASSERTRECORDCOUNT):   RUN;
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   PROC SQL noprint;
+MPRINT(ASSERTRECORDCOUNT):   select count(*) into :l_actual from work.CombinedDataset where 1 ;
+MPRINT(ASSERTRECORDCOUNT):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTRECORDCOUNT):   *** update result in test database ***;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertRecordCount: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 2 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 2 ,2 ,"assertRecordCount" ,"Does table contain all expected Rows? " ,"EQ 8 " ,"       8 " ,0 ,"assertRecordCount: assert passed." );
+37                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.2 (assertRecordCount) =====================================
+128        %assertPrimaryKey (i_library  =work
+129                          ,i_dataset  =CombinedDataset
+130                          ,i_variables=ContractNumber CustomerNumber)
+MPRINT(ASSERTPRIMARYKEY):   PROC CONTENTS data=work.CombinedDataset out=work._Variables NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   RUN;
+ 
+NOTE: The data set WORK._VARIABLES has 4 observations and 41 variables.
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+MPRINT(ASSERTPRIMARYKEY):   PROC SQL NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   select count (*) into :l_anzahlObs from work._Variables where upcase(name) in ("CONTRACTNUMBER" "CUSTOMERNUMBER");
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 007;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 007 AND tst_casid= 2;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+38                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_002_003_assertprimarykey" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTPRIMARYKEY):  ;
+MPRINT(ASSERTPRIMARYKEY):   libname _apk "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_002_003_assertprimarykey";
+NOTE: Libref _APK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst\_007_002_003_assertprimarykey
+MPRINT(ASSERTPRIMARYKEY):   proc sort data=work.CombinedDataset out=work._sorted;
+MPRINT(ASSERTPRIMARYKEY):   by ContractNumber CustomerNumber;
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK.COMBINEDDATASET.
+NOTE: The data set WORK._SORTED has 8 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data work._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   set work._sorted;
+MPRINT(ASSERTPRIMARYKEY):   by ContractNumber CustomerNumber;
+MPRINT(ASSERTPRIMARYKEY):   if not (first.CustomerNumber AND last.CustomerNumber);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set WORK._NOTUNIQUE has 0 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   PROC SQL NOPRINT;
+MPRINT(ASSERTPRIMARYKEY):   select count (*) into :l_anzahlObs from work._notUnique;
+39                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(ASSERTPRIMARYKEY):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data _apk._sorted;
+MPRINT(ASSERTPRIMARYKEY):   set work._sorted (OBS=MAX);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set _APK._SORTED has 8 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTPRIMARYKEY):   data _apk._notUnique;
+MPRINT(ASSERTPRIMARYKEY):   set work._notUnique (OBS=MAX);
+MPRINT(ASSERTPRIMARYKEY):   run;
+ 
+NOTE: There were 0 observations read from the data set WORK._NOTUNIQUE.
+NOTE: The data set _APK._NOTUNIQUE has 0 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertPrimaryKey: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 2 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 2 ,3 ,"assertPrimaryKey" ,"Check for primary key " ,"1 " ,"1 " ,0 ,"assertPrimaryKey: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        2.3 (assertPrimaryKey) =====================================
+131
+132        %assertRowExpression(i_libref  =work
+NOTE: The macro ASSERTROWEXPRESSION completed compilation without errors.
+      200 instructions 5744 bytes.
+133                            ,i_memname =CustomerContracts
+134                            ,i_where   =%str(not missing %(ContractNumber%))
+135                            ,i_desc    =There should be no customers without contracts
+136                            );
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+40                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 007;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 007 AND tst_casid= 2;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTROWEXPRESSION):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_002_004_assertrowexpression" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTROWEXPRESSION):  ;
+MPRINT(ASSERTROWEXPRESSION):   libname _areLib "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_002_004_assertrowexpression";
+NOTE: Libref _ARELIB was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst\_007_002_004_assertrowexpression
+MPRINT(ASSERTROWEXPRESSION):   PROC SQL NOPRINT;
+MPRINT(ASSERTROWEXPRESSION):   select count (*) into :l_actual from work.CustomerContracts where not missing (ContractNumber);
+MPRINT(ASSERTROWEXPRESSION):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+41                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTROWEXPRESSION):   options obs=MAX;
+MPRINT(ASSERTROWEXPRESSION):   data _areLib.ViolatingObservations;
+MPRINT(ASSERTROWEXPRESSION):   set work.CustomerContracts (where=(not (not missing (ContractNumber))));
+MPRINT(ASSERTROWEXPRESSION):   run;
+ 
+NOTE: There were 0 observations read from the data set WORK.CUSTOMERCONTRACTS.
+      WHERE not (not MISSING(ContractNumber));
+NOTE: The data set _ARELIB.VIOLATINGOBSERVATIONS has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTROWEXPRESSION):   options obs=MAX;
+MPRINT(ASSERTROWEXPRESSION):   libname _areLib clear;
+NOTE: Libref _ARELIB has been deassigned.
+MPRINT(ASSERTROWEXPRESSION):   *** update result in test database ***;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertRowExpression: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 2 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 2 ,4 ,"assertRowExpression" ,"There should be no customers without contracts " ,"8 " ,"8 " ,0 ,"assertRowExpression: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.4 (assertRowExpression) =====================================
+137
+138        %assertRowExpression(i_libref  =work
+139                            ,i_memname =CustomerContracts
+140                            ,i_where   =%str(not missing %(CustomerNumber%))
+141                            ,i_desc    =There should be no contracts without customer
+142                            );
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(cas_id) INTO :l_casid_gti FROM target.cas WHERE cas_scnid = 007;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_GETSCENARIOTESTID):   PROC SQL NOPRINT;
+42                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(_GETSCENARIOTESTID):   *** determine number of the current test case ****;
+MPRINT(_GETSCENARIOTESTID):   SELECT max(tst_id) INTO :l_tstid_gti FROM target.tst WHERE tst_scnid = 007 AND tst_casid= 2;
+MPRINT(_GETSCENARIOTESTID):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTROWEXPRESSION):  ;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_002_005_assertrowexpression" &gt; "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt" is:
+      Filename=C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD8964_HD1PCMS0125_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_CREATETESTSUBFOLDER):  ;
+MPRINT(ASSERTROWEXPRESSION):  ;
+MPRINT(ASSERTROWEXPRESSION):   libname _areLib "C:/projects/sasunit/example/doc/sasunit/en/tst/_007_002_005_assertrowexpression";
+NOTE: Libref _ARELIB was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\projects\sasunit\example\doc\sasunit\en\tst\_007_002_005_assertrowexpression
+MPRINT(ASSERTROWEXPRESSION):   PROC SQL NOPRINT;
+MPRINT(ASSERTROWEXPRESSION):   select count (*) into :l_actual from work.CustomerContracts where not missing (CustomerNumber);
+MPRINT(ASSERTROWEXPRESSION):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTROWEXPRESSION):   options obs=MAX;
+MPRINT(ASSERTROWEXPRESSION):   data _areLib.ViolatingObservations;
+MPRINT(ASSERTROWEXPRESSION):   set work.CustomerContracts (where=(not (not missing (CustomerNumber))));
+MPRINT(ASSERTROWEXPRESSION):   run;
+ 
+43                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+NOTE: There were 0 observations read from the data set WORK.CUSTOMERCONTRACTS.
+      WHERE not (not MISSING(CustomerNumber));
+NOTE: The data set _ARELIB.VIOLATINGOBSERVATIONS has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTROWEXPRESSION):   options obs=MAX;
+MPRINT(ASSERTROWEXPRESSION):   libname _areLib clear;
+NOTE: Libref _ARELIB has been deassigned.
+MPRINT(ASSERTROWEXPRESSION):   *** update result in test database ***;
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertRowExpression: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 2 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 2 ,5 ,"assertRowExpression" ,"There should be no contracts without customer " ,"8 " ,"8 " ,0 ,"assertRowExpression: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        2.5 (assertRowExpression) =====================================
+143
+144        %assertLog (i_errors=0, i_warnings=0)
+MPRINT(ASSERTLOG):   PROC SQL NOPRINT;
+MPRINT(ASSERTLOG):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 007;
+MPRINT(ASSERTLOG):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_CHECKLOG):   DATA _null_;
+MPRINT(_CHECKLOG):   INFILE "C:\projects\sasunit\example\doc\sasunit\en/log/007_002.log" TRUNCOVER end=eof IGNOREDOSEOF;
+MPRINT(_CHECKLOG):   INPUT logline $char255.;
+MPRINT(_CHECKLOG):   ATTRIB _errorPatternId LENGTH = 8 _ignoreErrPatternId LENGTH = 8 _warningPatternId LENGTH = 8 _errcount LENGTH = 8 _warncount LENGTH = 8 ;
+MPRINT(_CHECKLOG):   RETAIN _errorPatternId 0 _ignoreErrPatternId 0 _warningPatternId 0 _errcount 0 _warncount 0 ;
+MPRINT(_CHECKLOG):   IF _n_=1 THEN DO;
+MPRINT(_CHECKLOG):   _errorPatternId = prxparse("/^ERROR[: ]/");
+MPRINT(_CHECKLOG):   _warningPatternId = prxparse("/^WARNING[: ]/");
+MPRINT(_CHECKLOG):   _ignoreErrPatternId = prxparse("/^ERROR: Errors printed on page/");
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   IF prxmatch (_errorPatternId, logline) AND (NOT prxmatch (_ignoreErrPatternId, logline)) THEN DO;
+MPRINT(_CHECKLOG):   _errcount = _errcount+1;
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   ELSE IF prxmatch (_warningPatternId, logline) THEN DO;
+MPRINT(_CHECKLOG):   _warncount = _warncount+1;
+44                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   IF eof THEN DO;
+MPRINT(_CHECKLOG):   CALL symputx ("l_error_count" , put(_errcount,8.));
+MPRINT(_CHECKLOG):   CALL symputx ("l_warning_count", put(_warncount,8.));
+MPRINT(_CHECKLOG):   END;
+MPRINT(_CHECKLOG):   RUN;
+ 
+NOTE: The infile "C:\projects\sasunit\example\doc\sasunit\en/log/007_002.log" is:
+      Filename=C:\projects\sasunit\example\doc\sasunit\en\log\007_002.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=1033,
+      Last Modified=18. Juni 2017 11.42 Uhr,
+      Create Time=18. Juni 2017 11.42 Uhr
+ 
+NOTE: 23 records were read from the infile "C:\projects\sasunit\example\doc\sasunit\en/log/007_002.log".
+      The minimum record length was 0.
+      The maximum record length was 204.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+--------------------------------------------------------------------------------
+NOTE(SASUNIT): assertLog: assert passed.
+--------------------------------------------------------------------------------
+MPRINT(_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 2 ;
+MPRINT(_ASSERTS):   INSERT INTO target.tst VALUES ( 007 , 2 ,6 ,"assertLog" ,"Scan log for errors " ,"0#0 " ,"0#0 " ,0 ,"assertLog: assert passed." );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.6 (assertLog) =====================================
+145        %endTestCase()
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=007;
+MPRINT(ENDTESTCASE):   SELECT count(*) INTO :l_assertLog FROM target.tst WHERE tst_scnid = 007 AND tst_casid = 2 AND tst_type='assertLog';
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max (tst_res) INTO :l_result FROM target.tst WHERE tst_scnid=007 AND tst_casid=2;
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+45                                                                                                                       The SAS System                                                                                              11:42 Sunday, June 18, 20
+ 
+ 
+ 
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   UPDATE target.cas SET cas_res = 0 WHERE cas_scnid = 007 AND cas_id = 2;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+146        /** \endcond */
+ 
+NOTE: The macro _TERMSCENARIO completed compilation without errors.
+      27 instructions 536 bytes.
+ 
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           3.08 seconds
+      cpu time            1.46 seconds
+ 
+</pre>
+</body>
+</html>
