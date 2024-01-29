@@ -18,7 +18,7 @@ SASUnit is a unit testing framework for SAS(TM)-programs. It can be used for the
 December 2022
 
 * [Release Notes Version 2.1](Release%20Notes%20Version%202.1)
-* [Example for SASUnit output](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/HMS-Analytical-Software/SASUnit/v21/rep/index.html)
+* [Example for SASUnit output](http://sasunit.sourceforge.net/v21/rep/index.html)
 
 
 #### Version 2.0.2
