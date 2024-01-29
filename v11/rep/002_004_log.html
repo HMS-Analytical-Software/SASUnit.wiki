@@ -1,0 +1,89 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 004 in test scenario 002 (generate.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 2 
+==>
+<a href="#error001">1</a>
+<a href="#error002">2</a>
+<br>
+Warnings: 2 
+==>
+<a href="#warning001">1</a>
+<a href="#warning002">2</a>
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+93         proc datasets lib=test1 nolist kill;
+NOTE: Deleting TEST1.CLASS1 (memtype=DATA).
+94         quit;
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+95         proc datasets lib=test2 nolist kill;
+NOTE: Deleting TEST2.CLASS1 (memtype=DATA).
+96         quit;
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.01 seconds
+39                                         The SAS System             15:47 Sunday, October 10, 2010
+ 
+      cpu time            0.01 seconds
+ 
+ 
+97         %generate(data=sashelp.classXXX, by=sex, out=test1.class)
+MPRINT(GENERATE):   data;
+MPRINT(GENERATE):   run;
+ 
+NOTE: The data set WORK.DATA7 has 1 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(GENERATE):   data;
+MPRINT(GENERATE):   run;
+ 
+NOTE: The data set WORK.DATA8 has 1 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+<span style="color:#FF0000"><a name="error001">ERROR: File SASHELP.CLASSXXX.DATA does not exist.</a></span>
+MPRINT(GENERATE):   proc sort data=sashelp.classXXX out=WORK.DATA7;
+MPRINT(GENERATE):   by sex;
+MPRINT(GENERATE):   run;
+ 
+NOTE: The SAS System stopped processing this step because of errors.
+<span style="color:#FF8040"><a name="warning001">WARNING: The data set WORK.DATA7 may be incomplete.  When this step was stopped there were 0</a></span>
+         observations and 0 variables.
+<span style="color:#FF8040"><a name="warning002">WARNING: Data set WORK.DATA7 was not replaced because this step was stopped.</a></span>
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+ 
+<span style="color:#FF0000"><a name="error002">ERROR: Macro Generate: data= or by= specified incorrectly</a></span>
+98         %endTestcall()
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG="c:\projects\sasunit\example\doc\sasunit/log/002.log"
+PRINT="c:\projects\sasunit\example\doc\sasunit/tst/002.lst" ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>

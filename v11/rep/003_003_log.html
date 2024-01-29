@@ -1,0 +1,43 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 003 in test scenario 003 (getvars.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+33         options validvarname=any;
+34         data test;
+35            'a b c'n=1;
+36            '$6789'n=2;
+37            ';6789'n=2;
+38         run;
+ 
+NOTE: The data set WORK.TEST has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+39         %let vars="%getvars(test,dlm=%str(","))";
+40         %assertEquals(i_actual=&vars, i_expected=%str("a b c","$6789",";6789"), i_desc=check
+40       ! variables)
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG="c:\projects\sasunit\example\doc\sasunit/log/003.log"
+PRINT="c:\projects\sasunit\example\doc\sasunit/tst/003.lst" ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>

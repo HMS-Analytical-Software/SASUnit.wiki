@@ -1,0 +1,105 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 001 in test scenario 005 (regression.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+32
+33         libname testdata excel "&g_testdata/regression.xls";
+NOTE: Libref TESTDATA was successfully assigned as follows:
+      Engine:        EXCEL
+      Physical Name: c:/projects/sasunit/example/dat/regression.xls
+34         data refdata (rename=(yhat=est)) testdata(drop=yhat);
+35            set testdata.data;
+36         run;
+ 
+NOTE: There were 10 observations read from the data set TESTDATA.data.
+NOTE: The data set WORK.REFDATA has 10 observations and 3 variables.
+NOTE: The data set WORK.TESTDATA has 10 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+ 
+ 
+37         data refparm;
+38            set testdata.parameters;
+39         run;
+ 
+NOTE: There were 5 observations read from the data set TESTDATA.parameters.
+NOTE: The data set WORK.REFPARM has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+40         libname testdata;
+NOTE: Libref TESTDATA has been deassigned.
+41
+42         %regression(data=testdata, x=x, y=y, out=aus, yhat=est, parms=parameters,
+42       ! report=&g_work\report1.rtf)
+NOTE: The macro REGRESSION completed compilation without errors.
+      11 instructions 592 bytes.
+MPRINT(REGRESSION):   ods _all_ close;
+6                                          The SAS System             15:47 Sunday, October 10, 2010
+ 
+MPRINT(REGRESSION):   ods rtf file="C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary
+Files\_TD3408\report1.rtf";
+NOTE: Writing RTF Body file: C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary
+      Files\_TD3408\report1.rtf
+MPRINT(REGRESSION):   goptions ftext=Swiss;
+MPRINT(REGRESSION):   proc reg data=testdata outest=parameters;
+MPRINT(REGRESSION):   model y = x;
+MPRINT(REGRESSION):   output out=aus(keep=x y est) p=est;
+MPRINT(REGRESSION):   plot y * x;
+MPRINT(REGRESSION):   run;
+ 
+NOTE:  7 records written to C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary Files\_TD3408\#LN00026
+MPRINT(REGRESSION):   quit;
+NOTE: The data set WORK.PARAMETERS has 1 observations and 7 variables.
+NOTE: The data set WORK.AUS has 10 observations and 3 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.34 seconds
+      cpu time            0.20 seconds
+ 
+ 
+MPRINT(REGRESSION):   ods rtf close;
+43
+44         proc sql noprint;
+45            select intercept into :intercept_sas from parameters;
+46            select x into :slope_sas from parameters;
+47            select f1 into :slope_xls from refparm;
+48            select f2 into :intercept_xls from refparm;
+49         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+50
+51         %assertReport(i_actual=&g_work/report1.rtf, i_expected=&g_testdata/regression.xls,
+NOTE: The macro ASSERTREPORT completed compilation without errors.
+      47 instructions 2216 bytes.
+52                       i_desc=please compare SAS chart with Excel chart)
+NOTE: The macro ENDTESTCALL completed compilation without errors.
+      30 instructions 1416 bytes.
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG="c:\projects\sasunit\example\doc\sasunit/log/005.log"
+PRINT="c:\projects\sasunit\example\doc\sasunit/tst/005.lst" ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>

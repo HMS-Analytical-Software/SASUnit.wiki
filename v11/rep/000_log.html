@@ -1,0 +1,199 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log from initSASUnit</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+1                                         Das SAS System            15:46 Sunday, October 10, 2010
+ 
+NOTE: Copyright (c) 2002-2008 by SAS Institute Inc., Cary, NC, USA.
+NOTE: SAS (r) Proprietary Software 9.2 (TS2M2)
+      Lizenziert für HMS ANALYTICAL SOFTWARE GMBH WNT, Site 50200607.
+NOTE: Diese Sitzung wird ausgeführt auf Plattform XP_PRO .
+ 
+ 
+ 
+NOTE: SAS-Initialisierung benötigte:
+      Echtzeit           0.48 Sekunden
+      CPU-Zeit            0.31 Sekunden
+ 
+NOTE: Das Makro _SASUNIT_SCENARIO hat die Kompilierung ohne Fehler abgeschlossen.
+      37 Anweisungen 1444 Byte.
+MPRINT(_SASUNIT_SCENARIO):  =100;
+NOTE: Das Makro _SASUNIT_INITERRORHANDLER hat die Kompilierung ohne Fehler abgeschlossen.
+      11 Anweisungen 236 Byte.
+MPRINT(_SASUNIT_SCENARIO):  ;
+NOTE: Das Makro _SASUNIT_HANDLEERROR hat die Kompilierung ohne Fehler abgeschlossen.
+      30 Anweisungen 1064 Byte.
+NOTE: Das Makro _SASUNIT_EXISTDIR hat die Kompilierung ohne Fehler abgeschlossen.
+      18 Anweisungen 472 Byte.
+MPRINT(_SASUNIT_SCENARIO):   LIBNAME target "c:\projects\sasunit\example\doc\sasunit";
+NOTE: Libref TARGET wurde wie folgt zugewiesen:
+      Engine:        V9
+      Physischer Name: c:\projects\sasunit\example\doc\sasunit
+NOTE: Das Makro _SASUNIT_LOADENVIRONMENT hat die Kompilierung ohne Fehler abgeschlossen.
+      83 Anweisungen 3996 Byte.
+NOTE: Das Makro _SASUNIT_NOBS hat die Kompilierung ohne Fehler abgeschlossen.
+      15 Anweisungen 368 Byte.
+MPRINT(_SASUNIT_LOADENVIRONMENT):   DATA _null_;
+MPRINT(_SASUNIT_LOADENVIRONMENT):   SET target.tsu;
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_project' , tsu_project);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_root' , tsu_root);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_sasunit' , tsu_sasunit);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_sasautos' , tsu_sasautos);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos1", tsu_sasautos1);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos2", tsu_sasautos2);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos3", tsu_sasautos3);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos4", tsu_sasautos4);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos5", tsu_sasautos5);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos6", tsu_sasautos6);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos7", tsu_sasautos7);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos8", tsu_sasautos8);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos9", tsu_sasautos9);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_autoexec' , tsu_autoexec);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_sascfg' , tsu_sascfg);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_sasuser' , tsu_sasuser);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_testdata' , tsu_testdata);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_refdata' , tsu_refdata);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_doc' , tsu_doc);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   RUN;
+ 
+NOTE: Es wurden 1 Beobachtungen gelesen aus Datei TARGET.TSU.
+2                                          Das SAS System             15:46 Sunday, October 10, 2010
+ 
+NOTE:  Verwendet wurde: DATA-Anweisung - (Gesamtverarbeitungszeit):
+      Echtzeit           0.01 Sekunden
+      CPU-Zeit            0.01 Sekunden
+ 
+ 
+NOTE: Das Makro _SASUNIT_ABSPATH hat die Kompilierung ohne Fehler abgeschlossen.
+      24 Anweisungen 744 Byte.
+NOTE: Das Makro _SASUNIT_DETECTSYMBOLS hat die Kompilierung ohne Fehler abgeschlossen.
+      17 Anweisungen 868 Byte.
+MPRINT(_SASUNIT_DETECTSYMBOLS):   proc printto log=work.detect.note.log new;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   run;
+ 
+NOTE:  Verwendet wurde: PROZEDUR PRINTTO - (Gesamtverarbeitungszeit):
+      Echtzeit           0.01 Sekunden
+      CPU-Zeit            0.00 Sekunden
+ 
+ 
+MPRINT(_SASUNIT_DETECTSYMBOLS):   filename _detect catalog "work.detect.note.log";
+MPRINT(_SASUNIT_DETECTSYMBOLS):   data _null_;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   infile _detect truncover;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   input line $char256.;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   call symput ("note_symbol", scan(line, 1, ':'));
+MPRINT(_SASUNIT_DETECTSYMBOLS):   stop;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   run;
+ 
+NOTE: Die Eingabedatei _DETECT ist:
+      Catalog Name=WORK.DETECT.NOTE.LOG,
+      Katalogseitengröße=4096,
+      Anzahl der Katalogseiten=4,
+      Erstellt=Sonntag, 10. Oktober 2010 15.46 Uhr,
+      Zuletzt geändert=Sonntag, 10. Oktober 2010 15.46 Uhr,
+      Dateiname=C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary Files\_TD5424\detect.sas7bcat,
+      Erstellt mit Release=9.0202M2,
+      Erstellt mit Betriebssystem=XP_PRO
+ 
+NOTE: 1 Datensatz wurde aus der Eingabedatei _DETECT gelesen.
+      Die minimale Datensatzlänge betrug 69.
+      Die maximale Datensatzlänge betrug 69.
+NOTE:  Verwendet wurde: DATA-Anweisung - (Gesamtverarbeitungszeit):
+      Echtzeit           0.01 Sekunden
+      CPU-Zeit            0.00 Sekunden
+ 
+ 
+MPRINT(_SASUNIT_DETECTSYMBOLS):   filename _detect;
+NOTE: Fileref-Zuweisung _DETECT wurde aufgehoben.
+3                                          Das SAS System             15:46 Sunday, October 10, 2010
+ 
+MPRINT(_SASUNIT_DETECTSYMBOLS):   proc datasets lib=work nolist;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   delete detect / memtype=catalog;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   quit;
+ 
+NOTE: WORK.DETECT wird gelöscht (Memtype=CATALOG).
+NOTE:  Verwendet wurde: PROZEDUR DATASETS - (Gesamtverarbeitungszeit):
+      Echtzeit           0.03 Sekunden
+      CPU-Zeit            0.01 Sekunden
+ 
+ 
+MPRINT(_SASUNIT_LOADENVIRONMENT):   LIBNAME testout "c:\projects\sasunit\example\doc\sasunit/tst";
+NOTE: Libref TESTOUT wurde wie folgt zugewiesen:
+      Engine:        V9
+      Physischer Name: c:\projects\sasunit\example\doc\sasunit\tst
+MPRINT(_SASUNIT_LOADENVIRONMENT):   FILENAME testout "c:\projects\sasunit\example\doc\sasunit/tst";
+MPRINT(_SASUNIT_LOADENVIRONMENT):   LIBNAME testdata "c:/projects/sasunit/example/dat";
+NOTE: Libref TESTDATA wurde wie folgt zugewiesen:
+      Engine:        V9
+      Physischer Name: c:\projects\sasunit\example\dat
+MPRINT(_SASUNIT_LOADENVIRONMENT):   FILENAME testdata "c:/projects/sasunit/example/dat";
+MPRINT(_SASUNIT_LOADENVIRONMENT):   LIBNAME refdata "c:/projects/sasunit/example/dat";
+NOTE: Libname REFDATA bezieht sich auf dieselbe physische Bibliothek wie TESTDATA.
+NOTE: Libref REFDATA wurde wie folgt zugewiesen:
+      Engine:        V9
+      Physischer Name: c:\projects\sasunit\example\dat
+MPRINT(_SASUNIT_LOADENVIRONMENT):   FILENAME refdata "c:/projects/sasunit/example/dat";
+GLOBAL G_SASUSER
+GLOBAL G_TESTDATA c:projectssasunit/exampledat
+GLOBAL G_AUTOEXEC
+GLOBAL G_REVISION 23
+GLOBAL G_DOC
+GLOBAL G_ERROR ERROR
+GLOBAL G_ERROR_CODE
+GLOBAL G_ERROR_MSG
+GLOBAL G_ERROR_MACRO
+GLOBAL G_ROOT c:/projects/sasunit
+GLOBAL G_TESTOUT c:\projects\sasunit\example\doc\sasunit/tst
+GLOBAL G_LOG c:\projects\sasunit\example\doc\sasunit/log
+GLOBAL G_VERSION 1.001
+GLOBAL G_SASCFG
+GLOBAL G_SASAUTOS c:projectssasunit/examplesaspgm
+GLOBAL G_SASAUTOS1
+GLOBAL G_SASAUTOS2
+GLOBAL G_SASAUTOS3
+GLOBAL G_SASAUTOS4
+GLOBAL G_SASAUTOS5
+GLOBAL G_SASAUTOS6
+GLOBAL G_SASAUTOS7
+GLOBAL G_SASAUTOS8
+GLOBAL G_SASAUTOS9
+GLOBAL G_REFDATA c:projectssasunit/exampledat
+GLOBAL G_TARGET c:\projects\sasunit\example\doc\sasunit
+GLOBAL G_WARNING WARNING
+4                                          Das SAS System             15:46 Sunday, October 10, 2010
+ 
+GLOBAL G_PROJECT SASUnit Examples
+GLOBAL G_SASUNIT c:projectssasunit/saspgmsasunit
+GLOBAL G_WORK C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary Files\_TD5424
+MPRINT(_SASUNIT_SCENARIO):   OPTIONS MAUTOSOURCE SASAUTOS=(SASAUTOS
+"c:/projects/sasunit/saspgm/sasunit" "c:/projects/sasunit/example/saspgm" );
+1          LIBNAME awork "C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary Files\_TD6108";
+NOTE: Libref AWORK wurde wie folgt zugewiesen:
+      Engine:        V9
+      Physischer Name: C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary Files\_TD6108
+2          DATA awork.check; RUN;
+ 
+NOTE: Die Datei AWORK.CHECK weist 1 Beobachtungen und 0 Variablen auf.
+NOTE:  Verwendet wurde: DATA-Anweisung - (Gesamtverarbeitungszeit):
+      Echtzeit           0.00 Sekunden
+      CPU-Zeit            0.00 Sekunden
+ 
+ 
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: Das SAS System benötigte:
+      Echtzeit           0.63 Sekunden
+      CPU-Zeit            0.40 Sekunden
+ 
+</pre>
+</body>
+</html>

@@ -1,0 +1,718 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test scenario 005 (regression.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: Log file opened at So, 10. Okt 2010 15:47:42.959
+1                                         The SAS System            15:47 Sunday, October 10, 2010
+ 
+NOTE: Copyright (c) 2002-2008 by SAS Institute Inc., Cary, NC, USA.
+NOTE: SAS (r) Proprietary Software 9.2 (TS2M2)
+      Licensed to HMS ANALYTICAL SOFTWARE GMBH WNT, Site 50200607.
+NOTE: This session is executing on the XP_PRO  platform.
+ 
+ 
+ 
+NOTE: SAS initialization used:
+      real time           30.38 seconds
+      cpu time            0.34 seconds
+ 
+NOTE: The macro _SASUNIT_SCENARIO completed compilation without errors.
+      37 instructions 1444 bytes.
+MPRINT(_SASUNIT_SCENARIO):  =100;
+NOTE: The macro _SASUNIT_INITERRORHANDLER completed compilation without errors.
+      11 instructions 236 bytes.
+MPRINT(_SASUNIT_SCENARIO):  ;
+NOTE: The macro _SASUNIT_HANDLEERROR completed compilation without errors.
+      30 instructions 1064 bytes.
+NOTE: The macro _SASUNIT_EXISTDIR completed compilation without errors.
+      18 instructions 472 bytes.
+MPRINT(_SASUNIT_SCENARIO):   LIBNAME target "c:\projects\sasunit\example\doc\sasunit";
+NOTE: Libref TARGET was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: c:\projects\sasunit\example\doc\sasunit
+NOTE: The macro _SASUNIT_LOADENVIRONMENT completed compilation without errors.
+      83 instructions 3996 bytes.
+NOTE: The macro _SASUNIT_NOBS completed compilation without errors.
+      15 instructions 368 bytes.
+MPRINT(_SASUNIT_LOADENVIRONMENT):   DATA _null_;
+MPRINT(_SASUNIT_LOADENVIRONMENT):   SET target.tsu;
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_project' , tsu_project);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_root' , tsu_root);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_sasunit' , tsu_sasunit);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_sasautos' , tsu_sasautos);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos1", tsu_sasautos1);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos2", tsu_sasautos2);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos3", tsu_sasautos3);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos4", tsu_sasautos4);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos5", tsu_sasautos5);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos6", tsu_sasautos6);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos7", tsu_sasautos7);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos8", tsu_sasautos8);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ("g_sasautos9", tsu_sasautos9);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_autoexec' , tsu_autoexec);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_sascfg' , tsu_sascfg);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_sasuser' , tsu_sasuser);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_testdata' , tsu_testdata);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_refdata' , tsu_refdata);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   call symput ('g_doc' , tsu_doc);
+MPRINT(_SASUNIT_LOADENVIRONMENT):   RUN;
+ 
+NOTE: There were 1 observations read from the data set TARGET.TSU.
+2                                          The SAS System             15:47 Sunday, October 10, 2010
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: The macro _SASUNIT_ABSPATH completed compilation without errors.
+      24 instructions 744 bytes.
+NOTE: The macro _SASUNIT_DETECTSYMBOLS completed compilation without errors.
+      17 instructions 868 bytes.
+MPRINT(_SASUNIT_DETECTSYMBOLS):   proc printto log=work.detect.note.log new;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   run;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_SASUNIT_DETECTSYMBOLS):   filename _detect catalog "work.detect.note.log";
+MPRINT(_SASUNIT_DETECTSYMBOLS):   data _null_;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   infile _detect truncover;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   input line $char256.;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   call symput ("note_symbol", scan(line, 1, ':'));
+MPRINT(_SASUNIT_DETECTSYMBOLS):   stop;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   run;
+ 
+NOTE: The infile _DETECT is:
+      Catalog Name=WORK.DETECT.NOTE.LOG,
+      Catalog Page Size=4096,
+      Number of Catalog Pages=4,
+      Created=Sonntag, 10. Oktober 2010 15.48 Uhr,
+      Last Modified=Sonntag, 10. Oktober 2010 15.48 Uhr,
+      Filename=C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary Files\_TD3408\detect.sas7bcat,
+      Release Created=9.0202M2,Host Created=XP_PRO
+ 
+NOTE: 1 record was read from the infile _DETECT.
+      The minimum record length was 50.
+      The maximum record length was 50.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_SASUNIT_DETECTSYMBOLS):   filename _detect;
+NOTE: Fileref _DETECT has been deassigned.
+MPRINT(_SASUNIT_DETECTSYMBOLS):   proc datasets lib=work nolist;
+3                                          The SAS System             15:47 Sunday, October 10, 2010
+ 
+MPRINT(_SASUNIT_DETECTSYMBOLS):   delete detect / memtype=catalog;
+MPRINT(_SASUNIT_DETECTSYMBOLS):   quit;
+ 
+NOTE: Deleting WORK.DETECT (memtype=CATALOG).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(_SASUNIT_LOADENVIRONMENT):   LIBNAME testout "c:\projects\sasunit\example\doc\sasunit/tst";
+NOTE: Libref TESTOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: c:\projects\sasunit\example\doc\sasunit\tst
+MPRINT(_SASUNIT_LOADENVIRONMENT):   FILENAME testout "c:\projects\sasunit\example\doc\sasunit/tst";
+MPRINT(_SASUNIT_LOADENVIRONMENT):   LIBNAME testdata "c:/projects/sasunit/example/dat";
+NOTE: Libref TESTDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: c:\projects\sasunit\example\dat
+MPRINT(_SASUNIT_LOADENVIRONMENT):   FILENAME testdata "c:/projects/sasunit/example/dat";
+MPRINT(_SASUNIT_LOADENVIRONMENT):   LIBNAME refdata "c:/projects/sasunit/example/dat";
+NOTE: Libname REFDATA refers to the same physical library as TESTDATA.
+NOTE: Libref REFDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: c:\projects\sasunit\example\dat
+MPRINT(_SASUNIT_LOADENVIRONMENT):   FILENAME refdata "c:/projects/sasunit/example/dat";
+GLOBAL G_SASUSER
+GLOBAL G_TESTDATA c:projectssasunit/exampledat
+GLOBAL G_AUTOEXEC
+GLOBAL G_REVISION 23
+GLOBAL G_DOC
+GLOBAL G_ERROR ERROR
+GLOBAL G_ERROR_CODE
+GLOBAL G_ERROR_MSG
+GLOBAL G_ERROR_MACRO
+GLOBAL G_ROOT c:/projects/sasunit
+GLOBAL G_TESTOUT c:\projects\sasunit\example\doc\sasunit/tst
+GLOBAL G_LOG c:\projects\sasunit\example\doc\sasunit/log
+GLOBAL G_VERSION 1.001
+GLOBAL G_SASCFG
+GLOBAL G_SASAUTOS c:projectssasunit/examplesaspgm
+GLOBAL G_SASAUTOS1
+GLOBAL G_SASAUTOS2
+GLOBAL G_SASAUTOS3
+GLOBAL G_SASAUTOS4
+GLOBAL G_SASAUTOS5
+GLOBAL G_SASAUTOS6
+GLOBAL G_SASAUTOS7
+GLOBAL G_SASAUTOS8
+GLOBAL G_SASAUTOS9
+GLOBAL G_REFDATA c:projectssasunit/exampledat
+GLOBAL G_TARGET c:\projects\sasunit\example\doc\sasunit
+GLOBAL G_WARNING WARNING
+GLOBAL G_PROJECT SASUnit Examples
+4                                          The SAS System             15:47 Sunday, October 10, 2010
+ 
+GLOBAL G_SASUNIT c:projectssasunit/saspgmsasunit
+GLOBAL G_WORK C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary Files\_TD3408
+MPRINT(_SASUNIT_SCENARIO):   OPTIONS MAUTOSOURCE SASAUTOS=(SASAUTOS
+"c:/projects/sasunit/saspgm/sasunit" "c:/projects/sasunit/example/saspgm" );
+1          /**
+2          \file
+3          \ingroup    SASUNIT_EXAMPLES_TEST
+4
+5          \brief      Tests for regression.sas (Windows only)
+6
+7                      Example for a test scenario with the following features:
+8                      - check reports manually agains reference standard
+9                      - compare results from Microsoft Excel with assertColumns.sas, using fuzz
+9        ! because of rounding errors
+10                     - use test data in library testdata
+11
+12                     This example test scenario runs only with SAS under SAS Microsoft Windows.
+13
+14         \version    \$Revision: 22 $
+15         \author     \$Author: amangold $
+16         \date       \$Date: 2010-10-10 13:54:35 +0200 (So, 10 Okt 2010) $
+17         \sa         \$HeadURL:
+17       ! https://sasunit.svn.sourceforge.net/svnroot/sasunit/trunk/example/saspgm/regression_test.
+17       ! sas $
+18         */ /** \cond */
+19
+20         /*-- Compare linear regression between Excel and SAS -------------------------*/
+21
+22         %macro onlywin;
+23         %if &sysscp ne WIN %then %do;
+24            %initTestcase(i_object=regression.sas, i_desc=This test scenario will only run under
+24       ! SAS for Windows)
+25            endsas;
+26         %end;
+27         %else %do;
+28            %initTestcase(i_object=regression.sas, i_desc=Compare linear regression between Excel
+28       ! and SAS)
+29         %end;
+30         %mend onlywin;
+NOTE: The macro ONLYWIN completed compilation without errors.
+      6 instructions 296 bytes.
+31         %onlywin;
+NOTE: The macro INITTESTCASE completed compilation without errors.
+      38 instructions 1684 bytes.
+NOTE: The macro _SASUNIT_GETAUTOCALLNUMBER completed compilation without errors.
+      20 instructions 460 bytes.
+MPRINT(INITTESTCASE):   PROC SQL NOPRINT;
+MPRINT(INITTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 5;
+MPRINT(INITTESTCASE):   INSERT INTO target.cas VALUES ( 5 ,1 ,0 ,"regression.sas" ,"Compare linear
+regression between Excel and SAS" ,
+MPRINT(INITTESTCASE):  "" ,1602344893.444 ,. ,. );
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+5                                          The SAS System             15:47 Sunday, October 10, 2010
+ 
+MPRINT(INITTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== test case 1 ======================================================
+MPRINT(INITTESTCASE):   PROC PRINTTO NEW
+LOG="c:\projects\sasunit\example\doc\sasunit/log/005_001.log"
+PRINT="c:\projects\sasunit\example\doc\sasunit/tst/005_001.lst" ;
+MPRINT(INITTESTCASE):   RUN;
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=5;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+7                                          The SAS System             15:47 Sunday, October 10, 2010
+ 
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   UPDATE target.cas SET cas_end = 1602344894.85 WHERE cas_scnid = 5 AND cas_id
+= 1;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCALL):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=5;
+MPRINT(ENDTESTCALL):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCALL):   DATA _null_;
+MPRINT(ENDTESTCALL):   INFILE "c:\projects\sasunit\example\doc\sasunit/tst/005_001.lst";
+MPRINT(ENDTESTCALL):   INPUT;
+MPRINT(ENDTESTCALL):   CALL symput ('l_filled','1');
+MPRINT(ENDTESTCALL):   STOP;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+NOTE: The infile "c:\projects\sasunit\example\doc\sasunit/tst/005_001.lst" is:
+      Filename=c:\projects\sasunit\example\doc\sasunit\tst\005_001.lst,
+      RECFM=V,LRECL=256,File Size (bytes)=0,
+      Last Modified=10. Oktober 2010 15.48 Uhr,
+      Create Time=10. Oktober 2010 15.48 Uhr
+ 
+NOTE: 0 records were read from the infile "c:\projects\sasunit\example\doc\sasunit/tst/005_001.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _SASUNIT_DELFILE completed compilation without errors.
+      13 instructions 340 bytes.
+MPRINT(ENDTESTCALL):   ODS _ALL_ CLOSE;
+MPRINT(ASSERTREPORT):  ;
+NOTE: The macro _SASUNIT_TEMPFILENAME completed compilation without errors.
+      14 instructions 448 bytes.
+MPRINT(_SASUNIT_TEMPFILENAME):   DATA;
+MPRINT(_SASUNIT_TEMPFILENAME):  STOP;
+MPRINT(_SASUNIT_TEMPFILENAME):  RUN;
+ 
+NOTE: The data set WORK.DATA1 has 0 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+8                                          The SAS System             15:47 Sunday, October 10, 2010
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+Temporary dataset &d_dir is WORK.DATA1
+MPRINT(_SASUNIT_TEMPFILENAME):   PROC SQL NOPRINT;
+MPRINT(_SASUNIT_TEMPFILENAME):   DROP TABLE WORK.DATA1;
+NOTE: Table WORK.DATA1 has been dropped.
+MPRINT(_SASUNIT_TEMPFILENAME):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _SASUNIT_DIR completed compilation without errors.
+      65 instructions 3612 bytes.
+MPRINT(_SASUNIT_DIR):   proc sql noprint;
+MPRINT(_SASUNIT_DIR):   create table WORK.DATA1 (filename char(255));
+NOTE: Table WORK.DATA1 created, with 0 rows and 1 columns.
+MPRINT(_SASUNIT_DIR):   quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(_SASUNIT_DIR):   options noxwait xsync xmin;
+MPRINT(_SASUNIT_DIR):   filename _dirfile "C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary
+Files\_TD3408\___dir.txt" encoding=pcoem850;
+MPRINT(_SASUNIT_DIR):   options XWAIT XSYNC NOXMIN;
+MPRINT(_SASUNIT_DIR):   data WORK.DATA1 (keep=filename changed);
+MPRINT(_SASUNIT_DIR):   length dir filename $255 language $2;
+MPRINT(_SASUNIT_DIR):   retain dir language;
+MPRINT(_SASUNIT_DIR):   infile _dirfile truncover;
+MPRINT(_SASUNIT_DIR):   input line $char255. @;
+MPRINT(_SASUNIT_DIR):   if index (line, "Directory of") or index (line, "Verzeichnis von") then do;
+MPRINT(_SASUNIT_DIR):   if index (line, "Directory of") then do;
+MPRINT(_SASUNIT_DIR):   language='EN';
+MPRINT(_SASUNIT_DIR):   put language=;
+MPRINT(_SASUNIT_DIR):   dir = substr(line, index (line, "Directory of")+length("Directory of")+1);
+MPRINT(_SASUNIT_DIR):   end;
+MPRINT(_SASUNIT_DIR):   else do;
+MPRINT(_SASUNIT_DIR):   language='DE';
+MPRINT(_SASUNIT_DIR):   put language=;
+MPRINT(_SASUNIT_DIR):   dir = substr(line, index (line, "Verzeichnis von")+length("Verzeichnis
+von")+1);
+MPRINT(_SASUNIT_DIR):   end;
+MPRINT(_SASUNIT_DIR):   end;
+MPRINT(_SASUNIT_DIR):   if substr(line,1,1) ne ' ' then do;
+MPRINT(_SASUNIT_DIR):   if language='DE' then do;
+MPRINT(_SASUNIT_DIR):   input @1 d ddmmyy10. +2 t time5. ;
+MPRINT(_SASUNIT_DIR):   end;
+MPRINT(_SASUNIT_DIR):   else do;
+MPRINT(_SASUNIT_DIR):   input @1 d mmddyy10. +2 t time6. ;
+9                                          The SAS System             15:47 Sunday, October 10, 2010
+ 
+MPRINT(_SASUNIT_DIR):   end;
+MPRINT(_SASUNIT_DIR):   changed = dhms (d, hour(t), minute(t), 0);
+MPRINT(_SASUNIT_DIR):   format changed datetime20.;
+MPRINT(_SASUNIT_DIR):   filename = translate(trim(dir) !! '/' !! substr(line,37),'/','\');
+MPRINT(_SASUNIT_DIR):   output;
+MPRINT(_SASUNIT_DIR):   end;
+MPRINT(_SASUNIT_DIR):   run;
+ 
+NOTE: The infile _DIRFILE is:
+      Filename=C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary Files\_TD3408\___dir.txt,
+      RECFM=V,LRECL=256,File Size (bytes)=315,
+      Last Modified=10. Oktober 2010 15.48 Uhr,
+      Create Time=10. Oktober 2010 15.48 Uhr
+ 
+language=DE
+NOTE: 8 records were read from the infile _DIRFILE.
+      The minimum record length was 0.
+      The maximum record length was 78.
+NOTE: The data set WORK.DATA1 has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_SASUNIT_DIR):   filename _dirfile;
+NOTE: Fileref _DIRFILE has been deassigned.
+MPRINT(ASSERTREPORT):   data _null_;
+MPRINT(ASSERTREPORT):   set WORK.DATA1 nobs=nobs;
+MPRINT(ASSERTREPORT):   if nobs ne 1 then stop;
+MPRINT(ASSERTREPORT):   if changed &lt; dhms (today(), hour (input ("15:47",time5.)), minute (input
+("15:47",time5.)), 0) then stop;
+MPRINT(ASSERTREPORT):   call symput ('l_result', '2');
+MPRINT(ASSERTREPORT):   stop;
+MPRINT(ASSERTREPORT):   run;
+ 
+NOTE: There were 1 observations read from the data set WORK.DATA1.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTREPORT):   proc sql;
+MPRINT(ASSERTREPORT):   drop table WORK.DATA1;
+NOTE: Table WORK.DATA1 has been dropped.
+MPRINT(ASSERTREPORT):   quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _SASUNIT_GETEXTENSION completed compilation without errors.
+      13 instructions 296 bytes.
+NOTE: The macro _SASUNIT_ASSERTS completed compilation without errors.
+10                                         The SAS System             15:47 Sunday, October 10, 2010
+ 
+      37 instructions 1664 bytes.
+MPRINT(_SASUNIT_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_SASUNIT_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=5;
+MPRINT(_SASUNIT_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 5
+AND tst_casid = 1 ;
+MPRINT(_SASUNIT_ASSERTS):   INSERT INTO target.tst VALUES ( 5 , 1 ,1 ,"assertReport" ,"please
+compare SAS chart with Excel chart " ,".xls " ,".rtf " ,2 );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_SASUNIT_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.1 (assertReport) =====================================
+NOTE: The macro _SASUNIT_COPYFILE completed compilation without errors.
+      5 instructions 324 bytes.
+MPRINT(_SASUNIT_COPYFILE):   DATA _null_;
+MPRINT(_SASUNIT_COPYFILE):   INFILE "C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary
+Files\_TD3408/report1.rtf" RECFM=N LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_SASUNIT_COPYFILE):   FILE
+"c:\projects\sasunit\example\doc\sasunit/tst/_005_001_001_man_act.rtf" RECFM=N LRECL=32768
+BLKSIZE=1048576;
+MPRINT(_SASUNIT_COPYFILE):   INPUT line $char32767.;
+MPRINT(_SASUNIT_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_SASUNIT_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary Files\_TD3408/report1.rtf" is:
+      Filename=C:\DOKUME~1\mangold\LOKALE~1\Temp\SAS Temporary Files\_TD3408\report1.rtf,
+      RECFM=N,LRECL=1048576,File Size (bytes)=71909,
+      Last Modified=10. Oktober 2010 15.48 Uhr,
+      Create Time=10. Oktober 2010 15.48 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "c:\projects\sasunit\example\doc\sasunit/tst/_005_001_001_man_act.rtf" is:
+      Filename=c:\projects\sasunit\example\doc\sasunit\tst\_005_001_001_man_act.rtf,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=10. Oktober 2010 15.48 Uhr,
+      Create Time=10. Oktober 2010 15.48 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTREPORT):  ;
+MPRINT(_SASUNIT_COPYFILE):   DATA _null_;
+MPRINT(_SASUNIT_COPYFILE):   INFILE "c:/projects/sasunit/example/dat/regression.xls" RECFM=N
+LRECL=1048576 LENGTH=l SHAREBUFFERS BLKSIZE=32768;
+MPRINT(_SASUNIT_COPYFILE):   FILE
+"c:\projects\sasunit\example\doc\sasunit/tst/_005_001_001_man_exp.xls" RECFM=N LRECL=32768
+11                                         The SAS System             15:47 Sunday, October 10, 2010
+ 
+BLKSIZE=1048576;
+MPRINT(_SASUNIT_COPYFILE):   INPUT line $char32767.;
+MPRINT(_SASUNIT_COPYFILE):   PUT line $varying32767. l;
+MPRINT(_SASUNIT_COPYFILE):   RUN;
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "c:/projects/sasunit/example/dat/regression.xls" is:
+      Filename=c:\projects\sasunit\example\dat\regression.xls,
+      RECFM=N,LRECL=1048576,File Size (bytes)=22016,
+      Last Modified=11. Juni 2010 17.03 Uhr,
+      Create Time=11. Juni 2010 17.03 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "c:\projects\sasunit\example\doc\sasunit/tst/_005_001_001_man_exp.xls" is:
+      Filename=c:\projects\sasunit\example\doc\sasunit\tst\_005_001_001_man_exp.xls,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=10. Oktober 2010 15.48 Uhr,
+      Create Time=10. Oktober 2010 15.48 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTREPORT):  ;
+53
+54         %assertColumns(i_actual=aus, i_expected=refdata, i_desc=compare estimated values,
+54       ! i_fuzz=1E-10)
+NOTE: The macro ASSERTCOLUMNS completed compilation without errors.
+      113 instructions 4932 bytes.
+MPRINT(_SASUNIT_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_SASUNIT_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=5;
+MPRINT(_SASUNIT_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 5
+AND tst_casid = 1 ;
+MPRINT(_SASUNIT_ASSERTS):   INSERT INTO target.tst VALUES ( 5 , 1 ,2 ,"assertColumns" ,"compare
+estimated values " ,"DSLABEL LABEL COMPVAR " ," " ,. );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_SASUNIT_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.2 (assertColumns) =====================================
+MPRINT(ASSERTCOLUMNS):   OPTIONS FORMCHAR="|----|+|---+=|-/\&lt;&gt;*";
+MPRINT(ASSERTCOLUMNS):   ODS DOCUMENT NAME=testout._005_001_002_columns_rep(WRITE);
+MPRINT(ASSERTCOLUMNS):   TITLE;
+MPRINT(ASSERTCOLUMNS):   FOOTNOTE;
+MPRINT(ASSERTCOLUMNS):   PROC COMPARE BASE=refdata COMPARE=aus CRITERION=1E-10 METHOD=ABSOLUTE ;
+MPRINT(ASSERTCOLUMNS):   RUN;
+ 
+NOTE: There were 10 observations read from the data set WORK.REFDATA.
+12                                         The SAS System             15:47 Sunday, October 10, 2010
+ 
+NOTE: There were 10 observations read from the data set WORK.AUS.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+ 
+ 
+sysinfo = 32
+MPRINT(ASSERTCOLUMNS):   ODS DOCUMENT CLOSE;
+MPRINT(ASSERTCOLUMNS):   OPTIONS FORMCHAR="‚ƒ„…†‡ˆ‰Š‹Œ+=|-/\&lt;&gt;*";
+MPRINT(ASSERTCOLUMNS):   PROC SQL NOPRINT;
+MPRINT(ASSERTCOLUMNS):   UPDATE target.tst SET tst_res = 0 ,tst_act = "LABEL" WHERE tst_scnid = 5
+AND tst_casid = 001 AND tst_id = 002 ;
+NOTE: 1 row was updated in TARGET.TST.
+ 
+MPRINT(ASSERTCOLUMNS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ASSERTCOLUMNS):   DATA testout._005_001_002_columns_exp;
+MPRINT(ASSERTCOLUMNS):   SET refdata (obs=max);
+MPRINT(ASSERTCOLUMNS):   RUN;
+ 
+NOTE: There were 10 observations read from the data set WORK.REFDATA.
+NOTE: The data set TESTOUT._005_001_002_COLUMNS_EXP has 10 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTCOLUMNS):   DATA testout._005_001_002_columns_act;
+MPRINT(ASSERTCOLUMNS):   SET aus (obs=max);
+MPRINT(ASSERTCOLUMNS):   RUN;
+ 
+NOTE: There were 10 observations read from the data set WORK.AUS.
+NOTE: The data set TESTOUT._005_001_002_COLUMNS_ACT has 10 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+55
+56         %assertEquals(i_actual=&intercept_xls, i_expected=&intercept_sas, i_desc=compare
+56       ! intercept parameter)
+NOTE: The macro ASSERTEQUALS completed compilation without errors.
+      39 instructions 1444 bytes.
+MPRINT(_SASUNIT_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_SASUNIT_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=5;
+MPRINT(_SASUNIT_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 5
+AND tst_casid = 1 ;
+MPRINT(_SASUNIT_ASSERTS):   INSERT INTO target.tst VALUES ( 5 , 1 ,3 ,"assertEquals" ,"compare
+intercept parameter " ,"2 " ,"2 " ,0 );
+13                                         The SAS System             15:47 Sunday, October 10, 2010
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_SASUNIT_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.3 (assertEquals) =====================================
+57         %assertEquals(i_actual=&slope_xls, i_expected=&slope_sas, i_desc=compare slope parameter)
+MPRINT(_SASUNIT_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_SASUNIT_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=5;
+MPRINT(_SASUNIT_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 5
+AND tst_casid = 1 ;
+MPRINT(_SASUNIT_ASSERTS):   INSERT INTO target.tst VALUES ( 5 , 1 ,4 ,"assertEquals" ,"compare
+slope parameter " ,"0.545455 " ,"0.545455 " ,0 );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_SASUNIT_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.4 (assertEquals) =====================================
+58
+59         /** \endcond */
+ 
+NOTE: The macro _SASUNIT_TERMSCENARIO completed compilation without errors.
+      11 instructions 276 bytes.
+NOTE: The macro ENDTESTCASE completed compilation without errors.
+      45 instructions 1924 bytes.
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=5;
+MPRINT(ENDTESTCASE):   SELECT count(*) INTO :l_assertLog FROM target.tst WHERE tst_scnid = 5 AND
+tst_casid = 1 AND tst_type='assertLog';
+NOTE: The macro ASSERTLOG completed compilation without errors.
+      26 instructions 1368 bytes.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(ASSERTLOG):   PROC SQL NOPRINT;
+MPRINT(ASSERTLOG):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid = 5;
+MPRINT(ASSERTLOG):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _SASUNIT_CHECKLOG completed compilation without errors.
+      13 instructions 736 bytes.
+14                                         The SAS System             15:47 Sunday, October 10, 2010
+ 
+MPRINT(_SASUNIT_CHECKLOG):   DATA _null_;
+MPRINT(_SASUNIT_CHECKLOG):   INFILE "c:\projects\sasunit\example\doc\sasunit/log/005_001.log"
+TRUNCOVER end=eof;
+MPRINT(_SASUNIT_CHECKLOG):   INPUT logline $char255.;
+MPRINT(_SASUNIT_CHECKLOG):   IF index (logline, "ERROR") = 1 THEN error_count+1;
+MPRINT(_SASUNIT_CHECKLOG):   IF index (logline, "WARNING") = 1 THEN warning_count+1;
+MPRINT(_SASUNIT_CHECKLOG):   IF eof THEN DO;
+MPRINT(_SASUNIT_CHECKLOG):   CALL symput ("l_error_count" , compress(put(error_count,8.)));
+MPRINT(_SASUNIT_CHECKLOG):   CALL symput ("l_warning_count", compress(put(warning_count,8.)));
+MPRINT(_SASUNIT_CHECKLOG):   END;
+MPRINT(_SASUNIT_CHECKLOG):   RUN;
+ 
+NOTE: The infile "c:\projects\sasunit\example\doc\sasunit/log/005_001.log" is:
+      Filename=c:\projects\sasunit\example\doc\sasunit\log\005_001.log,
+      RECFM=V,LRECL=256,File Size (bytes)=3637,
+      Last Modified=10. Oktober 2010 15.48 Uhr,
+      Create Time=10. Oktober 2010 15.48 Uhr
+ 
+NOTE: 87 records were read from the infile
+      "c:\projects\sasunit\example\doc\sasunit/log/005_001.log".
+      The minimum record length was 0.
+      The maximum record length was 101.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(_SASUNIT_ASSERTS):   PROC SQL NOPRINT;
+MPRINT(_SASUNIT_ASSERTS):   SELECT max(cas_id) INTO :l_casid FROM target.cas WHERE cas_scnid=5;
+MPRINT(_SASUNIT_ASSERTS):   SELECT max(tst_id) INTO :l_tstid FROM target.tst WHERE tst_scnid = 5
+AND tst_casid = 1 ;
+MPRINT(_SASUNIT_ASSERTS):   INSERT INTO target.tst VALUES ( 5 , 1 ,5 ,"assertLog" ," " ,"0#0 "
+,"0#0 " ,0 );
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+MPRINT(_SASUNIT_ASSERTS):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.5 (assertLog) =====================================
+MPRINT(ENDTESTCASE):   QUIT;
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   SELECT count(*) INTO :l_result0 FROM target.tst WHERE tst_scnid=5 AND
+tst_casid=1 AND tst_res=0;
+MPRINT(ENDTESTCASE):   SELECT count(*) INTO :l_result1 FROM target.tst WHERE tst_scnid=5 AND
+tst_casid=1 AND tst_res=1;
+MPRINT(ENDTESTCASE):   SELECT count(*) INTO :l_result2 FROM target.tst WHERE tst_scnid=5 AND
+tst_casid=1 AND tst_res=2;
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+15                                         The SAS System             15:47 Sunday, October 10, 2010
+ 
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(ENDTESTCASE):   PROC SQL NOPRINT;
+MPRINT(ENDTESTCASE):   UPDATE target.cas SET cas_res = 2 WHERE cas_scnid = 5 AND cas_id = 1;
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+MPRINT(ENDTESTCASE):   QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(_SASUNIT_TERMSCENARIO):  ;
+ 
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           32.63 seconds
+      cpu time            1.10 seconds
+ 
+ 
+ 
+</pre>
+</body>
+</html>

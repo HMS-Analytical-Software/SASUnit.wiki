@@ -1,0 +1,39 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 001 in test scenario 003 (getvars.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+5                                          The SAS System             15:47 Sunday, October 10, 2010
+ 
+ 
+21         %let vars=%getvars(sashelp.class);
+NOTE: The macro GETVARS completed compilation without errors.
+      24 instructions 668 bytes.
+22         /* %endTestcall() can be omitted, will called implicitly by the first assert */
+23         %assertEquals(i_actual=&vars, i_expected=Name Sex Age Height Weight, i_desc=Variablen
+23       ! prüfen)
+NOTE: The macro ASSERTEQUALS completed compilation without errors.
+      39 instructions 1444 bytes.
+NOTE: The macro ENDTESTCALL completed compilation without errors.
+      30 instructions 1416 bytes.
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG="c:\projects\sasunit\example\doc\sasunit/log/003.log"
+PRINT="c:\projects\sasunit\example\doc\sasunit/tst/003.lst" ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>

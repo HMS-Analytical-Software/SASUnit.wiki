@@ -1,0 +1,47 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 018 in test scenario 001 (boxplot.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 1 
+==>
+<a href="#error001">1</a>
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+185        %boxplot(data=testdata.blood_pressure, x=visit, y=sbp, group=medXXX,
+185      ! report=&g_work\report18.pdf)
+MPRINT(BOXPLOT):   proc sql noprint;
+MPRINT(BOXPLOT):   select distinct visit into :xvalues separated by '" "' from
+testdata.blood_pressure;
+MPRINT(BOXPLOT):   select distinct visit into :xvalues2 separated by ' ' from
+testdata.blood_pressure;
+MPRINT(BOXPLOT):   quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+104                                        The SAS System             15:46 Sunday, October 10, 2010
+ 
+ 
+<span style="color:#FF0000"><a name="error001">ERROR: boxplot: Variable medXXX does not exist in data set testdata.blood_pressure</a></span>
+186        %assertLogMsg(i_logMsg=ERROR: boxplot: Variable medXXX does not exist in data set
+186      ! testdata.blood_pressure)
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG="c:\projects\sasunit\example\doc\sasunit/log/001.log"
+PRINT="c:\projects\sasunit\example\doc\sasunit/tst/001.lst" ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>
