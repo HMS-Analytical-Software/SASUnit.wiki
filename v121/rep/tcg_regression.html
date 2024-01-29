@@ -1,0 +1,81 @@
+
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<link href="sasunit.css" rel="stylesheet" type="text/css">
+<title>Test Coverage of regression.sas</title>
+</head>
+<body>
+<h1>Unit under Test: regression.sas</h1>
+<h2>Test Coverage: 100%</h2>
+<h3>Color Legend:</h3>
+<ul>
+  <li><span style="color:#00BE00">Covered code</span></li>
+  <li><span style="color:#FF8020">Non covered code</span></li>
+  <li><span style="color:#828282">Comments</span></li>
+  <li><span style="color:#8020FF">Code marked as non contributing by option mcoverage</span></li>
+</ul>
+<hr /><pre><code>
+<span style="color:#828282">000001  /** </span>
+<span style="color:#828282">000002  \file </span>
+<span style="color:#828282">000003  \ingroup    SASUNIT_EXAMPLES_PGM </span>
+<span style="color:#828282">000004 </span>
+<span style="color:#828282">000005  \brief      Linear regression analysis - example for SASUnit </span>
+<span style="color:#828282">000006 </span>
+<span style="color:#828282">000007              Calculate a simple linear regression with intercept for the two variables specified and </span>
+<span style="color:#828282">000008              - write input data and estimated values to the output dataset &out </span>
+<span style="color:#828282">000009              - write regression parameters to output dataset &parms </span>
+<span style="color:#828282">000010              - generate a report in RTF format containing a plot of predicted and observed values </span>
+<span style="color:#828282">000011 </span>
+<span style="color:#828282">000012              This example contains no validation of macro parameters </span>
+<span style="color:#828282">000013 </span>
+<span style="color:#828282">000014  \version    \$Revision: 106 $ </span>
+<span style="color:#828282">000015  \author     \$Author: b-braun $ </span>
+<span style="color:#828282">000016  \date       \$Date: 2013-01-10 14:59:21 +0100 (Do, 10 Jan 2013) $ </span>
+<span style="color:#828282">000017  \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/trunk/example/saspgm/regression.sas $ </span>
+<span style="color:#828282">000018  \copyright  Copyright 2010, 2012 HMS Analytical Software GmbH. </span>
+<span style="color:#828282">000019              This file is part of SASUnit, the Unit testing framework for SAS(R) programs. </span>
+<span style="color:#828282">000020              For terms of usage under the GPL license see included file readme.txt </span>
+<span style="color:#828282">000021              or https://sourceforge.net/p/sasunit/wiki/readme.v1.2/. </span>
+<span style="color:#828282">000022 </span>
+<span style="color:#828282">000023  \param      data    input dataset </span>
+<span style="color:#828282">000024  \param      x       variable for x axis, must be numeric </span>
+<span style="color:#828282">000025  \param      y       variable for y axis, must be numeric </span>
+<span style="color:#828282">000026  \param      out     output dataset, contains variables &x, &y and &yhat </span>
+<span style="color:#828282">000027  \param      yhat    name of the variable with estimated values </span>
+<span style="color:#828282">000028  \param      parms   output dataset with regression parameters </span>
+<span style="color:#828282">000029  \param      report  report file (file extension must be .rtf) </span>
+<span style="color:#828282">000030  */ /** \cond */ </span>
+<span style="color:#828282">000031 </span>
+<span style="color:#00BE00">000032  %MACRO regression( </span>
+<span style="color:#00BE00">000033     data   = </span>
+<span style="color:#00BE00">000034    ,x      = </span>
+<span style="color:#00BE00">000035    ,y      = </span>
+<span style="color:#00BE00">000036    ,out    = </span>
+<span style="color:#00BE00">000037    ,yhat   = </span>
+<span style="color:#00BE00">000038    ,parms  = </span>
+
+<span style="color:#00BE00">000039    ,report = </span>
+<span style="color:#8020FF">000040  ); </span>
+<span style="color:#828282">000041 </span>
+<span style="color:#00BE00">000042  %local dsid; </span>
+<span style="color:#828282">000043 </span>
+<span style="color:#00BE00">000044  ods _all_ close; </span>
+<span style="color:#00BE00">000045  ods rtf file="&report"; </span>
+<span style="color:#828282">000046 </span>
+<span style="color:#828282">000047  /*-- Compute regression analysis ---------------------------------------------*/ </span>
+<span style="color:#00BE00">000048  proc reg data=&data outest=&parms; </span>
+<span style="color:#00BE00">000049     model &y = &x; </span>
+<span style="color:#00BE00">000050     output out=&out(keep=&x &y &yhat) p=&yhat; </span>
+<span style="color:#00BE00">000051     plot &y * &x; </span>
+<span style="color:#00BE00">000052  run; quit; </span>
+<span style="color:#828282">000053 </span>
+<span style="color:#00BE00">000054  ods rtf close; </span>
+<span style="color:#828282">000055 </span>
+<span style="color:#00BE00">000056  %MEND regression; </span>
+<span style="color:#828282">000057 </span>
+<span style="color:#828282">000058  /** \endcond */ </span>
+</code></pre>
+</body>
+</html>

@@ -1,0 +1,124 @@
+
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<link href="sasunit.css" rel="stylesheet" type="text/css">
+<title>Test Coverage of generate.sas</title>
+</head>
+<body>
+<h1>Unit under Test: generate.sas</h1>
+<h2>Test Coverage: 100%</h2>
+<h3>Color Legend:</h3>
+<ul>
+  <li><span style="color:#00BE00">Covered code</span></li>
+  <li><span style="color:#FF8020">Non covered code</span></li>
+  <li><span style="color:#828282">Comments</span></li>
+  <li><span style="color:#8020FF">Code marked as non contributing by option mcoverage</span></li>
+</ul>
+<hr /><pre><code>
+<span style="color:#828282">000001  /** </span>
+<span style="color:#828282">000002  \file </span>
+<span style="color:#828282">000003  \ingroup    SASUNIT_EXAMPLES_PGM </span>
+<span style="color:#828282">000004 </span>
+<span style="color:#828282">000005  \brief      partition a SAS dataset by groups, one data set per group </span>
+<span style="color:#828282">000006 </span>
+<span style="color:#828282">000007              By values and number of observations are written to data set labels </span>
+<span style="color:#828282">000008 </span>
+<span style="color:#828282">000009              Example for the application of assertLibrary.sas, see generate_test.sas. </span>
+<span style="color:#828282">000010 </span>
+<span style="color:#828282">000011  \version    \$Revision: 106 $ </span>
+<span style="color:#828282">000012  \author     \$Author: b-braun $ </span>
+<span style="color:#828282">000013  \date       \$Date: 2013-01-10 14:59:21 +0100 (Do, 10 Jan 2013) $ </span>
+<span style="color:#828282">000014  \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/trunk/example/saspgm/generate.sas $ </span>
+<span style="color:#828282">000015  \copyright  Copyright 2010, 2012 HMS Analytical Software GmbH. </span>
+<span style="color:#828282">000016              This file is part of SASUnit, the Unit testing framework for SAS(R) programs. </span>
+<span style="color:#828282">000017              For terms of usage under the GPL license see included file readme.txt </span>
+<span style="color:#828282">000018              or https://sourceforge.net/p/sasunit/wiki/readme.v1.2/. </span>
+<span style="color:#828282">000019 </span>
+<span style="color:#828282">000020  \param      data   input data set </span>
+<span style="color:#828282">000021  \param      by     by variable(s) for partitioning </span>
+<span style="color:#828282">000022  \param      out    prefix for putput data sets, mubers will be appended </span>
+<span style="color:#828282">000023  */ /** \cond */ </span>
+<span style="color:#828282">000024 </span>
+<span style="color:#828282">000025  /* Änderungshistorie </span>
+<span style="color:#828282">000026     05.02.2008 AM Neuerstellung </span>
+<span style="color:#828282">000027  */ </span>
+<span style="color:#828282">000028 </span>
+<span style="color:#00BE00">000029  %MACRO generate( </span>
+<span style="color:#00BE00">000030     data   = </span>
+<span style="color:#00BE00">000031    ,by     = </span>
+<span style="color:#00BE00">000032    ,out    = </span>
+<span style="color:#8020FF">000033  ); </span>
+<span style="color:#828282">000034 </span>
+<span style="color:#828282">000035  /*-- create local data sets and symbols --------------------------------------*/ </span>
+<span style="color:#00BE00">000036  %local d_temp1 d_temp2; </span>
+<span style="color:#00BE00">000037  data; run; %let d_temp1=&syslast; </span>
+<span style="color:#00BE00">000038  data; run; %let d_temp2=&syslast; </span>
+
+<span style="color:#00BE00">000039  %local i count bycount; </span>
+<span style="color:#828282">000040 </span>
+<span style="color:#828282">000041  /*-- sort input data set and check parameters --------------------------------*/ </span>
+<span style="color:#00BE00">000042  proc sort data=&data out=&d_temp1; </span>
+<span style="color:#00BE00">000043     by &by; </span>
+<span style="color:#00BE00">000044  run; </span>
+<span style="color:#00BE00">000045  %if &syserr %then %do; </span>
+<span style="color:#00BE00">000046     %put ERROR: Macro Generate: data= or by= specified incorrectly; </span>
+<span style="color:#00BE00">000047     %return; </span>
+<span style="color:#00BE00">000048  %end; </span>
+<span style="color:#828282">000049 </span>
+<span style="color:#828282">000050  /*-- determine groups --------------------------------------------------------*/ </span>
+<span style="color:#00BE00">000051  proc means noprint data=&d_temp1(keep=&by); </span>
+<span style="color:#00BE00">000052     by &by; </span>
+<span style="color:#00BE00">000053     output out=&d_temp2; </span>
+<span style="color:#00BE00">000054  run; </span>
+<span style="color:#828282">000055 </span>
+<span style="color:#00BE00">000056  data _null_; </span>
+<span style="color:#00BE00">000057     set &d_temp2 nobs=count; </span>
+<span style="color:#00BE00">000058     call symput ("count", compress(put(count,8.))); </span>
+<span style="color:#00BE00">000059     stop; </span>
+<span style="color:#00BE00">000060  run; </span>
+<span style="color:#00BE00">000061  %do i=1 %to &count; </span>
+<span style="color:#00BE00">000062     %local label&i; </span>
+<span style="color:#00BE00">000063  %end; </span>
+<span style="color:#828282">000064 </span>
+<span style="color:#828282">000065  /*-- create data set labels --------------------------------------------------*/ </span>
+<span style="color:#00BE00">000066  data _null_; </span>
+<span style="color:#00BE00">000067     set &d_temp2 end=eof; </span>
+<span style="color:#00BE00">000068     array t(1) $ 200 _temporary_; </span>
+<span style="color:#00BE00">000069     t(1) = 'Dataset for'; </span>
+<span style="color:#00BE00">000070  %let i=1; </span>
+<span style="color:#00BE00">000071  %do %while(%scan(&by,&i) ne %str()); </span>
+<span style="color:#00BE00">000072     %if &i>1 %then %do; </span>
+<span style="color:#00BE00">000073     t(1) = trim(t(1)) !! ','; </span>
+<span style="color:#00BE00">000074     %end; </span>
+<span style="color:#00BE00">000075     t(1) = trim(t(1)) !! " %scan(&by,&i)=" !! trim(left(vvalue(%scan(&by,&i)))); </span>
+<span style="color:#00BE00">000076     %let i = %eval(&i+1); </span>
+<span style="color:#00BE00">000077  %end; </span>
+<span style="color:#00BE00">000078  %let bycount=%eval(&i-1); </span>
+<span style="color:#00BE00">000079     t(1) = trim(t(1)) !! ' (' !! compress(put(_freq_,8.)) !! ' observations)'; </span>
+<span style="color:#00BE00">000080     call symput ('label' !! compress(put(_n_,8.)), trim(t(1))); </span>
+<span style="color:#00BE00">000081  run; </span>
+<span style="color:#828282">000082 </span>
+<span style="color:#828282">000083  /*-- create output data sets -------------------------------------------------*/ </span>
+<span style="color:#00BE00">000084  data %do i=1 %to &count; &out&i (label="&&label&i") %end; ; </span>
+<span style="color:#00BE00">000085     set &d_temp1; </span>
+<span style="color:#00BE00">000086     by &by; </span>
+<span style="color:#00BE00">000087     array t(1) _temporary_; </span>
+<span style="color:#00BE00">000088     if first.%scan(&by,&bycount) then t(1)+1; </span>
+<span style="color:#00BE00">000089     select(t(1)); </span>
+<span style="color:#00BE00">000090  %do i=1 %to &count; </span>
+<span style="color:#00BE00">000091        when(&i) output &out&i; </span>
+<span style="color:#00BE00">000092  %end; </span>
+<span style="color:#00BE00">000093     end; </span>
+<span style="color:#00BE00">000094  run; </span>
+
+<span style="color:#828282">000095 </span>
+<span style="color:#00BE00">000096  proc datasets lib=work nolist; </span>
+<span style="color:#00BE00">000097     delete %scan(&d_temp1,2,.) %scan(&d_temp2,2,.); </span>
+<span style="color:#00BE00">000098  quit; </span>
+<span style="color:#00BE00">000099  %MEND generate; </span>
+<span style="color:#828282">000100  /** \endcond */ </span>
+</code></pre>
+</body>
+</html>

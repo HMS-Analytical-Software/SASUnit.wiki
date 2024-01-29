@@ -1,0 +1,31 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 011 in test scenario 001 (boxplot.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 1 
+==>
+<a href="#error001">1</a>
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+ 
+ 
+125        %boxplot(data=testdata.blood_pressure, x=, y=sbp, group=med, report=&g_work\report11.pdf)
+<span style="color:#FF0000"><a name="error001">ERROR: boxplot: X variable not specified</a></span>
+126        %assertLogMsg(i_logMsg=ERROR: boxplot: X variable not specified)
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG="C:\projects\sasunit\example\doc\sasunit\en/log/001.log" PRINT="C:\projects\sasunit\example\doc\sasunit\en/tst/001.lst" ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>

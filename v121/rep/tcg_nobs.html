@@ -1,0 +1,60 @@
+
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<link href="sasunit.css" rel="stylesheet" type="text/css">
+<title>Test Coverage of nobs.sas</title>
+</head>
+<body>
+<h1>Unit under Test: nobs.sas</h1>
+<h2>Test Coverage: 100%</h2>
+<h3>Color Legend:</h3>
+<ul>
+  <li><span style="color:#00BE00">Covered code</span></li>
+  <li><span style="color:#FF8020">Non covered code</span></li>
+  <li><span style="color:#828282">Comments</span></li>
+  <li><span style="color:#8020FF">Code marked as non contributing by option mcoverage</span></li>
+</ul>
+<hr /><pre><code>
+<span style="color:#828282">000001  /** </span>
+<span style="color:#828282">000002  \file </span>
+<span style="color:#828282">000003  \ingroup    SASUNIT_EXAMPLES_PGM </span>
+<span style="color:#828282">000004 </span>
+<span style="color:#828282">000005  \brief      Return number of observations in a SAS dataset. </span>
+<span style="color:#828282">000006 </span>
+<span style="color:#828282">000007              Return number of logical observations (deleted obeservations are not counted) in a SAS dataset. </span>
+<span style="color:#828282">000008              In case of an invalid dataset specification, a blank will be returned. </span>
+<span style="color:#828282">000009 </span>
+<span style="color:#828282">000010              Example: \%put \%nobs(dataset); </span>
+<span style="color:#828282">000011 </span>
+<span style="color:#828282">000012  \version    \$Revision: 106 $ </span>
+<span style="color:#828282">000013  \author     \$Author: b-braun $ </span>
+<span style="color:#828282">000014  \date       \$Date: 2013-01-10 14:59:21 +0100 (Do, 10 Jan 2013) $ </span>
+<span style="color:#828282">000015  \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/trunk/example/saspgm/nobs.sas $ </span>
+<span style="color:#828282">000016  \copyright  Copyright 2010, 2012 HMS Analytical Software GmbH. </span>
+<span style="color:#828282">000017              This file is part of SASUnit, the Unit testing framework for SAS(R) programs. </span>
+<span style="color:#828282">000018              For terms of usage under the GPL license see included file readme.txt </span>
+<span style="color:#828282">000019              or https://sourceforge.net/p/sasunit/wiki/readme.v1.2/. </span>
+<span style="color:#828282">000020 </span>
+<span style="color:#828282">000021  \param      data SAS dataset to count observations from </span>
+<span style="color:#828282">000022  \return     number of observations in input dataset </span>
+<span style="color:#828282">000023  */ /** \cond */ </span>
+<span style="color:#828282">000024 </span>
+<span style="color:#00BE00">000025  %MACRO nobs( </span>
+<span style="color:#00BE00">000026     data </span>
+<span style="color:#00BE00">000027  ); </span>
+<span style="color:#00BE00">000028  %local dsid nobs; </span>
+<span style="color:#00BE00">000029  %let nobs=; </span>
+<span style="color:#00BE00">000030  %let dsid=%sysfunc(open(&data)); </span>
+<span style="color:#00BE00">000031  %if &dsid>0 %then %do; </span>
+<span style="color:#00BE00">000032     %let nobs=%sysfunc(attrn(&dsid,nlobs)); </span>
+<span style="color:#00BE00">000033     %let dsid=%sysfunc(close(&dsid)); </span>
+<span style="color:#00BE00">000034  %end; </span>
+<span style="color:#00BE00">000035  &nobs </span>
+<span style="color:#00BE00">000036  %MEND nobs; </span>
+<span style="color:#828282">000037  /** \endcond */ </span>
+</code></pre>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<link href="sasunit.css" rel="stylesheet" type="text/css">
+<title>Test Coverage of getvars.sas</title>
+</head>
+<body>
+<h1>Unit under Test: getvars.sas</h1>
+<h2>Test Coverage: 100%</h2>
+<h3>Color Legend:</h3>
+<ul>
+  <li><span style="color:#00BE00">Covered code</span></li>
+  <li><span style="color:#FF8020">Non covered code</span></li>
+  <li><span style="color:#828282">Comments</span></li>
+  <li><span style="color:#8020FF">Code marked as non contributing by option mcoverage</span></li>
+</ul>
+<hr /><pre><code>
+<span style="color:#828282">000001  /** </span>
+<span style="color:#828282">000002  \file </span>
+<span style="color:#828282">000003  \ingroup    SASUNIT_EXAMPLES_PGM </span>
+<span style="color:#828282">000004 </span>
+<span style="color:#828282">000005  \brief      return variable names for a SAS dataset </span>
+<span style="color:#828282">000006 </span>
+<span style="color:#828282">000007              Example: \%put \%getvars(dataset); </span>
+<span style="color:#828282">000008 </span>
+<span style="color:#828282">000009  \version    \$Revision: 106 $ </span>
+<span style="color:#828282">000010  \author     \$Author: b-braun $ </span>
+<span style="color:#828282">000011  \date       \$Date: 2013-01-10 14:59:21 +0100 (Do, 10 Jan 2013) $ </span>
+<span style="color:#828282">000012  \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/trunk/example/saspgm/getvars.sas $ </span>
+<span style="color:#828282">000013  \copyright  Copyright 2010, 2012 HMS Analytical Software GmbH. </span>
+<span style="color:#828282">000014              This file is part of SASUnit, the Unit testing framework for SAS(R) programs. </span>
+<span style="color:#828282">000015              For terms of usage under the GPL license see included file readme.txt </span>
+<span style="color:#828282">000016              or https://sourceforge.net/p/sasunit/wiki/readme.v1.2/. </span>
+<span style="color:#828282">000017 </span>
+<span style="color:#828282">000018  \param      data SAS dataset to return variable names from </span>
+<span style="color:#828282">000019  \param      dlm  delimiter, default is a blank </span>
+<span style="color:#828282">000020  \return     list of variable names from input dataset, separated by specified delimiter </span>
+<span style="color:#828282">000021  */ /** \cond */ </span>
+<span style="color:#828282">000022 </span>
+<span style="color:#00BE00">000023  %MACRO getvars( </span>
+<span style="color:#00BE00">000024     data </span>
+<span style="color:#00BE00">000025    ,dlm= </span>
+<span style="color:#8020FF">000026  ); </span>
+<span style="color:#00BE00">000027  %local varlist dsid i; </span>
+<span style="color:#00BE00">000028  %if "&dlm"="" %then %let dlm=%str( ); </span>
+<span style="color:#00BE00">000029  %let dsid = %sysfunc(open(&data)); </span>
+<span style="color:#00BE00">000030  %if &dsid %then %do ; </span>
+<span style="color:#00BE00">000031     %do i=1 %to %sysfunc(attrn(&dsid,NVARS)); </span>
+<span style="color:#00BE00">000032        %if &i=1 %then </span>
+<span style="color:#00BE00">000033           %let varlist = %sysfunc(varname(&dsid,&i)); </span>
+<span style="color:#8020FF">000034        %else </span>
+<span style="color:#00BE00">000035           %let varlist = &varlist.&dlm.%sysfunc(varname(&dsid,&i)); </span>
+<span style="color:#00BE00">000036     %end; </span>
+<span style="color:#00BE00">000037     %let dsid = %sysfunc(close(&dsid)); </span>
+<span style="color:#00BE00">000038  %end; </span>
+
+<span style="color:#00BE00">000039  &varlist </span>
+<span style="color:#00BE00">000040  %MEND getvars; </span>
+<span style="color:#828282">000041  /** \endcond */ </span>
+</code></pre>
+</body>
+</html>

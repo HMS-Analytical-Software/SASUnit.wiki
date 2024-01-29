@@ -1,0 +1,236 @@
+
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<link href="sasunit.css" rel="stylesheet" type="text/css">
+<title>Test Coverage of boxplot.sas</title>
+</head>
+<body>
+<h1>Unit under Test: boxplot.sas</h1>
+<h2>Test Coverage: 97%</h2>
+<h3>Color Legend:</h3>
+<ul>
+  <li><span style="color:#00BE00">Covered code</span></li>
+  <li><span style="color:#FF8020">Non covered code</span></li>
+  <li><span style="color:#828282">Comments</span></li>
+  <li><span style="color:#8020FF">Code marked as non contributing by option mcoverage</span></li>
+</ul>
+<hr /><pre><code>
+<span style="color:#828282">000001  /** </span>
+<span style="color:#828282">000002  \file </span>
+<span style="color:#828282">000003  \ingroup    SASUNIT_EXAMPLES_PGM </span>
+<span style="color:#828282">000004 </span>
+<span style="color:#828282">000005  \brief      Create boxplot for two groups </span>
+<span style="color:#828282">000006 </span>
+<span style="color:#828282">000007              Specification for chart: </span>
+<span style="color:#828282">000008              - two overlayed boxplots, one per group, the two plots shall be </span>
+<span style="color:#828282">000009                slightly offset for readability. </span>
+<span style="color:#828282">000010              - boxplot for the smaller value of &group has gray color with dashed median line </span>
+<span style="color:#828282">000011              - boxplot for the greater value of &group has black color with continuous median line </span>
+<span style="color:#828282">000012              - lower border of boxes are at 25th percentile, higher border at 75th percentile </span>
+<span style="color:#828282">000013              - whiskers shall be drawn from maximum and minimum value </span>
+<span style="color:#828282">000014              - labels for variables &x und &y shall be written to the axes </span>
+<span style="color:#828282">000015              - there shall be a legend for the group variable </span>
+<span style="color:#828282">000016              - report format ist PDF </span>
+<span style="color:#828282">000017 </span>
+<span style="color:#828282">000018  \version    \$Revision: 153 $ </span>
+<span style="color:#828282">000019  \author     \$Author: klandwich $ </span>
+<span style="color:#828282">000020  \date       \$Date: 2013-02-22 13:16:29 +0100 (Fr, 22 Feb 2013) $ </span>
+<span style="color:#828282">000021  \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/trunk/example/saspgm/boxplot.sas $ </span>
+<span style="color:#828282">000022  \copyright  Copyright 2010, 2012 HMS Analytical Software GmbH. </span>
+<span style="color:#828282">000023              This file is part of SASUnit, the Unit testing framework for SAS(R) programs. </span>
+<span style="color:#828282">000024              For terms of usage under the GPL license see included file readme.txt </span>
+<span style="color:#828282">000025              or https://sourceforge.net/p/sasunit/wiki/readme.v1.2/. </span>
+<span style="color:#828282">000026 </span>
+<span style="color:#828282">000027  \param      data    input data sets </span>
+<span style="color:#828282">000028  \param      x       variable for x axis, must be numeric and equidistant und must have at least two values, </span>
+<span style="color:#828282">000029                      missing values are not allowed </span>
+<span style="color:#828282">000030  \param      y       variable for y axis, must be numeric </span>
+<span style="color:#828282">000031  \param      group   variable for grouping, must be dichotomous, </span>
+<span style="color:#828282">000032                      missing values are not allowed </span>
+<span style="color:#828282">000033  \param      report  output report file (file name extension must be pdf) </span>
+<span style="color:#828282">000034  */ /** \cond */ </span>
+<span style="color:#828282">000035 </span>
+<span style="color:#828282">000036  /* History </span>
+<span style="color:#828282">000037     05.10.2010 AM  Changed output format to pdf in order to be able to run on linux </span>
+<span style="color:#828282">000038  */ </span>
+
+<span style="color:#828282">000039 </span>
+<span style="color:#00BE00">000040  %MACRO boxplot( </span>
+<span style="color:#00BE00">000041     data   = </span>
+<span style="color:#00BE00">000042    ,x      = </span>
+<span style="color:#00BE00">000043    ,y      = </span>
+<span style="color:#00BE00">000044    ,group  = </span>
+<span style="color:#00BE00">000045    ,report = </span>
+<span style="color:#8020FF">000046  ); </span>
+<span style="color:#828282">000047 </span>
+<span style="color:#00BE00">000048  %local dsid grouptype xvalues xvalues2; </span>
+<span style="color:#828282">000049 </span>
+<span style="color:#828282">000050  /*-- check input data set ----------------------------------------------------*/ </span>
+<span style="color:#00BE00">000051  %let dsid=%sysfunc(open(&data)); </span>
+<span style="color:#00BE00">000052  %if &dsid=0 %then %do; </span>
+<span style="color:#00BE00">000053     %put ERROR: boxplot: Data set &data does not exist; </span>
+<span style="color:#00BE00">000054     %return; </span>
+<span style="color:#00BE00">000055  %end; </span>
+<span style="color:#828282">000056  /*-- check whether x variable has been specified -----------------------------*/ </span>
+<span style="color:#00BE00">000057  %if "&x"="" %then %do; </span>
+<span style="color:#00BE00">000058     %put ERROR: boxplot: X variable not specified; </span>
+<span style="color:#00BE00">000059     %let dsid=%sysfunc(close(&dsid)); </span>
+<span style="color:#00BE00">000060     %return; </span>
+<span style="color:#00BE00">000061  %end; </span>
+<span style="color:#828282">000062  /*-- check for existence of x variable ---------------------------------------*/ </span>
+<span style="color:#00BE00">000063  %if %sysfunc(varnum(&dsid,&x))=0 %then %do; </span>
+<span style="color:#00BE00">000064     %put ERROR: boxplot: Variable &x does not exist in data set &data ; </span>
+<span style="color:#00BE00">000065     %let dsid=%sysfunc(close(&dsid)); </span>
+<span style="color:#00BE00">000066     %return; </span>
+<span style="color:#00BE00">000067  %end; </span>
+<span style="color:#828282">000068 </span>
+<span style="color:#828282">000069  /*-- check whether x variable is numeric -------------------------------------*/ </span>
+<span style="color:#00BE00">000070  %if %sysfunc(vartype(&dsid,%sysfunc(varnum(&dsid,&x)))) NE N %then %do; </span>
+<span style="color:#00BE00">000071     %put ERROR: boxplot: Variable &x in data set &data must be numeric; </span>
+<span style="color:#00BE00">000072     %let dsid=%sysfunc(close(&dsid)); </span>
+<span style="color:#00BE00">000073     %return; </span>
+<span style="color:#00BE00">000074  %end; </span>
+<span style="color:#828282">000075  /*-- determine values of x variable for axis ---------------------------------*/ </span>
+<span style="color:#00BE00">000076  proc sql noprint; </span>
+<span style="color:#00BE00">000077     select distinct &x into :xvalues separated by '" "' from &data; </span>
+<span style="color:#00BE00">000078     select distinct &x into :xvalues2 separated by ' ' from &data; </span>
+<span style="color:#00BE00">000079  quit; </span>
+<span style="color:#828282">000080  /*-- check whether y variable has been specified -----------------------------*/ </span>
+<span style="color:#00BE00">000081  %if "&y"="" %then %do; </span>
+<span style="color:#00BE00">000082     %put ERROR: boxplot: Y variable not specified; </span>
+<span style="color:#00BE00">000083     %let dsid=%sysfunc(close(&dsid)); </span>
+<span style="color:#00BE00">000084     %return; </span>
+<span style="color:#00BE00">000085  %end; </span>
+<span style="color:#828282">000086  /*-- check for existence of y variable ---------------------------------------*/ </span>
+<span style="color:#00BE00">000087  %if %sysfunc(varnum(&dsid,&y))=0 %then %do; </span>
+<span style="color:#00BE00">000088     %put ERROR: boxplot: Variable &y does not exist in data set &data ; </span>
+<span style="color:#00BE00">000089     %let dsid=%sysfunc(close(&dsid)); </span>
+<span style="color:#00BE00">000090     %return; </span>
+<span style="color:#00BE00">000091  %end; </span>
+<span style="color:#828282">000092  /*-- check wheter y variable ist numeric -------------------------------------*/ </span>
+<span style="color:#00BE00">000093  %if %sysfunc(vartype(&dsid,%sysfunc(varnum(&dsid,&y)))) NE N %then %do; </span>
+<span style="color:#00BE00">000094     %put ERROR: boxplot: Variable &y in data set &data must be numeric; </span>
+
+<span style="color:#00BE00">000095     %let dsid=%sysfunc(close(&dsid)); </span>
+<span style="color:#00BE00">000096     %return; </span>
+<span style="color:#00BE00">000097  %end; </span>
+<span style="color:#828282">000098  /*-- check whether group variable has been specified -------------------------*/ </span>
+<span style="color:#00BE00">000099  %if "&group"="" %then %do; </span>
+<span style="color:#00BE00">000100     %put ERROR: boxplot: Group variable must be specified; </span>
+<span style="color:#00BE00">000101     %let dsid=%sysfunc(close(&dsid)); </span>
+<span style="color:#00BE00">000102     %return; </span>
+<span style="color:#00BE00">000103  %end; </span>
+<span style="color:#828282">000104  /*-- check for existence of group variable -----------------------------------*/ </span>
+<span style="color:#00BE00">000105  %if %sysfunc(varnum(&dsid,&group))=0 %then %do; </span>
+<span style="color:#00BE00">000106     %put ERROR: boxplot: Variable &group does not exist in data set &data ; </span>
+<span style="color:#00BE00">000107     %let dsid=%sysfunc(close(&dsid)); </span>
+<span style="color:#00BE00">000108     %return; </span>
+<span style="color:#00BE00">000109  %end; </span>
+<span style="color:#828282">000110  /*-- check for number of groups and determine variable type and group sequence -*/ </span>
+<span style="color:#00BE00">000111  %let grouptype=%sysfunc(vartype(&dsid,%sysfunc(varnum(&dsid,&group)))); </span>
+<span style="color:#00BE00">000112  %local count lower; </span>
+<span style="color:#00BE00">000113  proc sql noprint; </span>
+<span style="color:#00BE00">000114     select count(distinct &group) into :count from &data; </span>
+<span style="color:#00BE00">000115     select min(&group) into :lower from &data; </span>
+<span style="color:#00BE00">000116  quit; </span>
+<span style="color:#00BE00">000117  %if &lower=. %then %do; </span>
+<span style="color:#00BE00">000118     %put ERROR: boxplot: Missing values in group variable are not allowed; </span>
+<span style="color:#00BE00">000119     %return; </span>
+<span style="color:#FF8020">000120     %*** This is code not covered by any testcase and left intetionally here to ***; </span>
+<span style="color:#FF8020">000121     %*** demonstrate the functionality of the test coverage                     ***; </span>
+<span style="color:#FF8020">000122     proc sql noprint; drop table &d_1; quit; </span>
+<span style="color:#00BE00">000123  %end; </span>
+<span style="color:#00BE00">000124  %if &count NE 2 %then %do; </span>
+<span style="color:#00BE00">000125     %put ERROR: boxplot: Variable &group must have exactly two values; </span>
+<span style="color:#00BE00">000126     %return; </span>
+<span style="color:#00BE00">000127  %end; </span>
+<span style="color:#828282">000128 </span>
+<span style="color:#00BE00">000129  %let dsid=%sysfunc(close(&dsid)); </span>
+<span style="color:#828282">000130 </span>
+<span style="color:#828282">000131  /*-- calculate distance between the x values ---------------------------------*/ </span>
+<span style="color:#00BE00">000132  %local d_1; </span>
+<span style="color:#00BE00">000133  DATA; RUN; </span>
+<span style="color:#00BE00">000134  %let d_1=&syslast; </span>
+<span style="color:#828282">000135 </span>
+<span style="color:#00BE00">000136  proc sql noprint; </span>
+<span style="color:#00BE00">000137     create table &d_1 as select distinct &x from &data; </span>
+<span style="color:#00BE00">000138  quit; </span>
+<span style="color:#828282">000139 </span>
+<span style="color:#00BE00">000140  data &d_1; </span>
+<span style="color:#00BE00">000141     set &d_1; </span>
+<span style="color:#00BE00">000142     &x = &x - lag(&x); </span>
+<span style="color:#00BE00">000143     if _n_>1 then output; </span>
+<span style="color:#00BE00">000144  run; </span>
+<span style="color:#828282">000145 </span>
+<span style="color:#00BE00">000146  %local xdiff1 xdiff2 xmin xmax misscount; </span>
+<span style="color:#00BE00">000147  proc sql noprint; </span>
+<span style="color:#00BE00">000148     select mean(&x), min(&x) into :xdiff1, :xdiff2 from &d_1; </span>
+<span style="color:#00BE00">000149     select min(&x), max(&x) into :xmin, :xmax from &data; </span>
+<span style="color:#00BE00">000150  %let misscount=0; </span>
+
+<span style="color:#00BE00">000151     select count(*) into :misscount from &data where &x is missing; </span>
+<span style="color:#00BE00">000152  quit; </span>
+<span style="color:#00BE00">000153  %if &xdiff1=. %then %do; </span>
+<span style="color:#00BE00">000154     %put ERROR: boxplot: x variable must have at least two values; </span>
+<span style="color:#00BE00">000155     proc sql noprint; drop table &d_1; quit; </span>
+<span style="color:#00BE00">000156     %return; </span>
+<span style="color:#00BE00">000157  %end; </span>
+<span style="color:#00BE00">000158  %if &misscount>0 %then %do; </span>
+<span style="color:#00BE00">000159     %put ERROR: boxplot: Missing values in x variable are not allowed; </span>
+<span style="color:#00BE00">000160     proc sql noprint; drop table &d_1; quit; </span>
+<span style="color:#00BE00">000161     %return; </span>
+<span style="color:#00BE00">000162  %end; </span>
+<span style="color:#828282">000163 </span>
+<span style="color:#00BE00">000164  %let xmin=%sysevalf(&xmin-&xdiff1); </span>
+<span style="color:#00BE00">000165  %let xmax=%sysevalf(&xmax+&xdiff1); </span>
+<span style="color:#828282">000166 </span>
+<span style="color:#00BE00">000167  run; </span>
+<span style="color:#00BE00">000168  %if &xdiff1 ne &xdiff2 %then %do; </span>
+<span style="color:#00BE00">000169     %put ERROR: boxplot: Values of x variable are not equidistant; </span>
+<span style="color:#00BE00">000170     proc sql noprint; drop table &d_1; quit; </span>
+<span style="color:#00BE00">000171     %return; </span>
+<span style="color:#00BE00">000172  %end; </span>
+<span style="color:#828282">000173 </span>
+<span style="color:#828282">000174  /*-- calculate offset between the plots of the two groups --------------------*/ </span>
+<span style="color:#00BE00">000175  %local d_plot; </span>
+<span style="color:#00BE00">000176  data; </span>
+<span style="color:#00BE00">000177     SET &data (KEEP=&x &y &group); </span>
+<span style="color:#00BE00">000178     IF &group = %if &grouptype=N %then &lower; %else "&lower"; THEN DO; </span>
+<span style="color:#00BE00">000179        &x = &x - 0.11*&xdiff1; </span>
+<span style="color:#FF8020">000180     END; </span>
+<span style="color:#00BE00">000181     ELSE DO; </span>
+<span style="color:#00BE00">000182        &x = &x + 0.11*&xdiff1; </span>
+<span style="color:#00BE00">000183     END; </span>
+<span style="color:#00BE00">000184  RUN; </span>
+<span style="color:#00BE00">000185  %let d_plot=&syslast; </span>
+<span style="color:#828282">000186 </span>
+<span style="color:#828282">000187  /*-- create chart ------------------------------------------------------------*/ </span>
+<span style="color:#00BE00">000188  GOPTIONS FTEXT="Helvetica" HTEXT=12pt hsize=16cm vsize=16cm; </span>
+<span style="color:#00BE00">000189  SYMBOL1 WIDTH = 3 BWIDTH = 3 COLOR = gray  LINE = 2 VALUE = none INTERPOL = BOXJT00 MODE = include; </span>
+<span style="color:#00BE00">000190  SYMBOL2 WIDTH = 3 BWIDTH = 3 COLOR = black LINE = 1 VALUE = none INTERPOL = BOXJT00 MODE = include; </span>
+<span style="color:#00BE00">000191  AXIS1 LABEL=(ANGLE=90) MINOR=none; </span>
+<span style="color:#00BE00">000192  AXIS2 ORDER=(&xmin &xvalues2 &xmax) VALUE=(" " "&xvalues" " ") MINOR=none; </span>
+<span style="color:#00BE00">000193  LEGEND1 FRAME; </span>
+<span style="color:#828282">000194 </span>
+<span style="color:#00BE00">000195  ODS PDF FILE="&report"; </span>
+<span style="color:#00BE00">000196  ODS LISTING CLOSE; </span>
+<span style="color:#00BE00">000197  PROC GPLOT DATA=&d_plot; </span>
+<span style="color:#00BE00">000198     PLOT &y * &x = &group / VAXIS=Axis1 HAXIS=Axis2 LEGEND=Legend1 NOFRAME; </span>
+<span style="color:#00BE00">000199  RUN; </span>
+<span style="color:#00BE00">000200  QUIT; </span>
+<span style="color:#00BE00">000201  ODS PDF CLOSE; </span>
+<span style="color:#00BE00">000202  ODS LISTING; </span>
+<span style="color:#828282">000203 </span>
+<span style="color:#00BE00">000204  proc sql noprint; </span>
+<span style="color:#00BE00">000205     drop table &d_plot; </span>
+<span style="color:#00BE00">000206     drop table &d_1; </span>
+
+<span style="color:#00BE00">000207  quit; </span>
+<span style="color:#828282">000208 </span>
+<span style="color:#00BE00">000209  %MEND boxplot; </span>
+<span style="color:#828282">000210  /** \endcond */ </span>
+</code></pre>
+</body>
+</html>
