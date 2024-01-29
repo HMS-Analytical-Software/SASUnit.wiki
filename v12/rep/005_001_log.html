@@ -1,0 +1,111 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 001 in test scenario 005 (regression.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+28         %macro SetXLSType;
+29            %if (&sysver=9.1) %then EXCEL; %else XLS;
+30         %mend;
+NOTE: The macro SETXLSTYPE completed compilation without errors.
+      12 instructions 188 bytes.
+31         proc import datafile="&g_testdata/regression.xls" dbms=%SetXLSType out=work.data replace;
+MPRINT(SETXLSTYPE):  XLS
+32            RANGE="data";
+33         run;
+ 
+NOTE: The import data set has 10 observations and 3 variables.
+NOTE: WORK.DATA data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+34         data refdata (rename=(yhat=est)) testdata(drop=yhat);
+35            set work.data;
+36            format _all_;
+37         run;
+ 
+NOTE: There were 10 observations read from the data set WORK.DATA.
+NOTE: The data set WORK.REFDATA has 10 observations and 3 variables.
+NOTE: The data set WORK.TESTDATA has 10 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+38         proc import datafile="&g_testdata/regression.xls" dbms=%SetXLSType out=refparm replace;
+MPRINT(SETXLSTYPE):  XLS
+39            RANGE="parameters";
+40         run;
+ 
+NOTE: The import data set has 5 observations and 2 variables.
+NOTE: WORK.REFPARM data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+41
+6                                                                                                                        The SAS System                                                                                           12:03 Friday, February 1, 20
+ 
+42         %regression(data=testdata, x=x, y=y, out=aus, yhat=est, parms=parameters, report=&g_work/report1.rtf)
+NOTE: The macro REGRESSION completed compilation without errors.
+      22 instructions 748 bytes.
+MPRINT(REGRESSION):   ods _all_ close;
+MPRINT(REGRESSION):   ods rtf file="C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD7452_HD1PCMS0061_/report1.rtf";
+NOTE: Writing RTF Body file: C:\Users\landwich\AppData\Local\Temp\SAS Temporary Files\_TD7452_HD1PCMS0061_/report1.rtf
+MPRINT(REGRESSION):   proc reg data=testdata outest=parameters;
+MPRINT(REGRESSION):   model y = x;
+MPRINT(REGRESSION):   output out=aus(keep=x y est) p=est;
+MPRINT(REGRESSION):   plot y * x;
+MPRINT(REGRESSION):   run;
+ 
+MPRINT(REGRESSION):   quit;
+NOTE: The data set WORK.PARAMETERS has 1 observations and 7 variables.
+NOTE: The data set WORK.AUS has 10 observations and 3 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.45 seconds
+      cpu time            0.10 seconds
+ 
+ 
+MPRINT(REGRESSION):   ods rtf close;
+43
+44         proc sql noprint;
+45            select intercept into :intercept_sas from parameters;
+46            select put (x, best12.) into :slope_sas from parameters;
+47            select put (e, best12.) into :slope_xls from refparm;
+48            select f into :intercept_xls from refparm;
+49         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+50
+51         %assertReport(i_actual=&g_work/report1.rtf, i_expected=&g_testdata/regression.xls,
+NOTE: The macro ASSERTREPORT completed compilation without errors.
+      113 instructions 3272 bytes.
+52                       i_desc=please compare SAS chart with Excel chart)
+NOTE: The macro ENDTESTCALL completed compilation without errors.
+      72 instructions 2136 bytes.
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG="C:\projects\sasunit\example\doc\sasunit\en/log/005.log" PRINT="C:\projects\sasunit\example\doc\sasunit\en/tst/005.lst" ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>
