@@ -14,15 +14,15 @@ Now you can use the new setup script.
 
 ## Why do I see more than one script?
 
-You always have a triplet of files:
-**sasunit.setup.9.4.cmd**: This is the core script file that will create all starting scripts.
-**sasunit.setup.9.4.en.cmd**: Will create script files using english as SASUnit language.
-**sasunit.setup.9.4.de.cmd**: Will create script files using german as SASUnit language.
+You always have a triplet of files:  
+**sasunit.setup.9.4.cmd**: This is the core script file that will create all starting scripts.  
+**sasunit.setup.9.4.en.cmd**: Will create script files using english as SASUnit language.  
+**sasunit.setup.9.4.de.cmd**: Will create script files using german as SASUnit language.  
 This represents the script under WIndows
 
 There is also a triplet with ending **.sh** for Linux environments.
 
-And there still is  a third triplet with **asIs** in the that uses the traditionell folderstructure
+And there still is a third triplet with **asIs** in the name that uses the traditionell folderstructure.  
 The ones mentioned above use the new folder structure we impemented.
 
 
@@ -49,7 +49,7 @@ So there was a need to separate things.
 
 ## What does the script look like?
 
-You can atke a look at the whole file in the repository.
+You can take a look at the whole files in the repository.
 
 Here I will outline the file sasunit.setup.9.4.cmd:
 * Check if a language was given and if not then use 'en' as language
@@ -152,8 +152,9 @@ SET SASUNIT_SAS_VERSION=9.4
 SET SASUNIT_SASPATH=<b>C:\Program Files\SASHome\SASFoundation\%SASUNIT_SAS_VERSION%</b>
 SET SASUNIT_SAS_EXE=%SASUNIT_SASPATH%\sas.exe
 SET SASUNIT_SAS_CFG=%SASUNIT_SASPATH%\nls\%SASUNIT_LANGUAGE%\sasv9.cfg
-
+</pre>
 Then you need to adjust you SASUnit setup (change values in bold):
+<pre>
 REM --------------------------------------------------------------------------------
 REM --- EnvVars for SAS Unit Configuration -----------------------------------------
 SET SASUNIT_ROOT=<b>c:\projects\sasunit</b>
