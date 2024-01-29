@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<testsuites>
+   <testsuite
+     tests     ="2"
+     failures  ="0"
+     id        ="001    "
+     name      ="Test examples for assertExternal.sas"
+     package   ="saspgm/assertexternal_example_test.sas"
+     time      ="2.49900"
+     timestamp ="2017-07-12T10:18:31"
+   >
+      <testcase
+        classname ="assertexternal.sas"
+        name      ="Successful test with one path and one variable"
+        time      ="0.11200"
+        timestamp ="2017-07-12T10:18:32"
+        id        ="001-001"
+       />
+      <testcase
+        classname ="assertexternal.sas"
+        name      ="Tests with with two paths as params und file compare command"
+        time      ="0.10200"
+        timestamp ="2017-07-12T10:18:33"
+        id        ="001-002"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="1"
+     failures  ="0"
+     id        ="002    "
+     name      ="Test examples for assertImage.sas"
+     package   ="saspgm/assertimage_example_test.sas"
+     time      ="5.95100"
+     timestamp ="2017-07-12T10:18:34"
+   >
+      <testcase
+        classname ="assertImage.sas"
+        name      ="Tests with matching and non matching images"
+        time      ="0.03500"
+        timestamp ="2017-07-12T10:18:37"
+        id        ="002-001"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="1"
+     failures  ="0"
+     id        ="003    "
+     name      ="Test examples for assertText.sas"
+     package   ="saspgm/asserttext_example_test.sas"
+     time      ="2.89500"
+     timestamp ="2017-07-12T10:18:40"
+   >
+      <testcase
+        classname ="asserttext.sas"
+        name      ="Specific tests with modifiers for Windows compare tool fc"
+        time      ="0.06400"
+        timestamp ="2017-07-12T10:18:41"
+        id        ="003-001"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="22"
+     failures  ="0"
+     id        ="004    "
+     name      ="Tests for boxplot.sas"
+     package   ="saspgm/boxplot_test.sas"
+     time      ="9.69600"
+     timestamp ="2017-07-12T10:18:43"
+   >
+      <testcase
+        classname ="boxplot.sas"
+        name      ="standard case without reference"
+        time      ="0.47000"
+        timestamp ="2017-07-12T10:18:44"
+        id        ="004-001"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="standard case with reference"
+        time      ="0.55700"
+        timestamp ="2017-07-12T10:18:45"
+        id        ="004-002"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="standard case with reference, missing values for Y"
+        time      ="0.56200"
+        timestamp ="2017-07-12T10:18:46"
+        id        ="004-003"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="different scaling for x and y axis"
+        time      ="0.59800"
+        timestamp ="2017-07-12T10:18:47"
+        id        ="004-004"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="only two visits"
+        time      ="0.39700"
+        timestamp ="2017-07-12T10:18:47"
+        id        ="004-005"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="only one visit"
+        time      ="0.15400"
+        timestamp ="2017-07-12T10:18:48"
+        id        ="004-006"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="18 visits"
+        time      ="0.44200"
+        timestamp ="2017-07-12T10:18:49"
+        id        ="004-007"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="invalid input data set"
+        time      ="0.08200"
+        timestamp ="2017-07-12T10:18:49"
+        id        ="004-008"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="input data set missing"
+        time      ="0.04000"
+        timestamp ="2017-07-12T10:18:50"
+        id        ="004-009"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="invalid x variable"
+        time      ="0.09500"
+        timestamp ="2017-07-12T10:18:50"
+        id        ="004-010"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="x variable missing"
+        time      ="0.06700"
+        timestamp ="2017-07-12T10:18:50"
+        id        ="004-011"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="x variable not numeric"
+        time      ="0.13100"
+        timestamp ="2017-07-12T10:18:50"
+        id        ="004-012"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="x variable values not equidistant"
+        time      ="0.14000"
+        timestamp ="2017-07-12T10:18:50"
+        id        ="004-013"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="x variable has missing values"
+        time      ="0.12200"
+        timestamp ="2017-07-12T10:18:51"
+        id        ="004-014"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="invalid y variable"
+        time      ="0.11900"
+        timestamp ="2017-07-12T10:18:51"
+        id        ="004-015"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="y variable not specified"
+        time      ="0.15200"
+        timestamp ="2017-07-12T10:18:51"
+        id        ="004-016"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="y variable not numeric"
+        time      ="0.14400"
+        timestamp ="2017-07-12T10:18:51"
+        id        ="004-017"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="invalid group variable"
+        time      ="0.14200"
+        timestamp ="2017-07-12T10:18:51"
+        id        ="004-018"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="group variable not specified"
+        time      ="0.07400"
+        timestamp ="2017-07-12T10:18:52"
+        id        ="004-019"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="group variable has only one value"
+        time      ="0.18200"
+        timestamp ="2017-07-12T10:18:52"
+        id        ="004-020"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="group variable has more than two values"
+        time      ="0.14900"
+        timestamp ="2017-07-12T10:18:52"
+        id        ="004-021"
+       />
+      <testcase
+        classname ="boxplot.sas"
+        name      ="group variable has missing values"
+        time      ="0.10100"
+        timestamp ="2017-07-12T10:18:52"
+        id        ="004-022"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="3"
+     failures  ="0"
+     id        ="005    "
+     name      ="Tests for comparison.sas"
+     package   ="saspgm/comparison_test.sas"
+     time      ="8.52300"
+     timestamp ="2017-07-12T10:18:53"
+   >
+      <testcase
+        classname ="comparison.sas"
+        name      ="Tests for comparison of different text files"
+        time      ="0.06000"
+        timestamp ="2017-07-12T10:18:54"
+        id        ="005-001"
+       />
+      <testcase
+        classname ="comparison.sas"
+        name      ="Tests for comparison of different image files"
+        time      ="0.09600"
+        timestamp ="2017-07-12T10:18:55"
+        id        ="005-002"
+       />
+      <testcase
+        classname ="comparison.sas"
+        name      ="Word count example with assertExternal"
+        time      ="0.11700"
+        timestamp ="2017-07-12T10:19:00"
+        id        ="005-003"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="4"
+     failures  ="0"
+     id        ="006    "
+     name      ="Example for cross reference reports"
+     package   ="saspgm/crossreference_test.sas"
+     time      ="1.93600"
+     timestamp ="2017-07-12T10:19:01"
+   >
+      <testcase
+        classname ="CrossReferenceTest1.sas"
+        name      ="example for cross refence reports"
+        time      ="0.14200"
+        timestamp ="2017-07-12T10:19:02"
+        id        ="006-001"
+       />
+      <testcase
+        classname ="CrossReferenceTest2.sas"
+        name      ="example for cross refence reports"
+        time      ="0.08900"
+        timestamp ="2017-07-12T10:19:02"
+        id        ="006-002"
+       />
+      <testcase
+        classname ="CrossReferenceTest3.sas"
+        name      ="example for cross refence reports"
+        time      ="0.08200"
+        timestamp ="2017-07-12T10:19:03"
+        id        ="006-003"
+       />
+      <testcase
+        classname ="CrossReferenceTest4.sas"
+        name      ="example for cross refence reports"
+        time      ="0.07600"
+        timestamp ="2017-07-12T10:19:03"
+        id        ="006-004"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="2"
+     failures  ="0"
+     id        ="007    "
+     name      ="Tests for buidling a database"
+     package   ="saspgm/database_test.sas"
+     time      ="3.65000"
+     timestamp ="2017-07-12T10:19:03"
+   >
+      <testcase
+        classname ="basedatasets.sas"
+        name      ="Creation of base datasets"
+        time      ="0.19000"
+        timestamp ="2017-07-12T10:19:04"
+        id        ="007-001"
+       />
+      <testcase
+        classname ="combineddataset.sas"
+        name      ="Creating combined dataset"
+        time      ="0.07100"
+        timestamp ="2017-07-12T10:19:06"
+        id        ="007-002"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="6"
+     failures  ="0"
+     id        ="008    "
+     name      ="Tests for generate.sas"
+     package   ="saspgm/generate_test.sas"
+     time      ="4.02200"
+     timestamp ="2017-07-12T10:19:07"
+   >
+      <testcase
+        classname ="generate.sas"
+        name      ="example with one by variable"
+        time      ="0.25400"
+        timestamp ="2017-07-12T10:19:08"
+        id        ="008-001"
+       />
+      <testcase
+        classname ="generate.sas"
+        name      ="example with two by variables"
+        time      ="0.23100"
+        timestamp ="2017-07-12T10:19:09"
+        id        ="008-002"
+       />
+      <testcase
+        classname ="generate.sas"
+        name      ="example with one by variable with only one value"
+        time      ="0.17200"
+        timestamp ="2017-07-12T10:19:09"
+        id        ="008-003"
+       />
+      <testcase
+        classname ="generate.sas"
+        name      ="invalid dataset"
+        time      ="0.24200"
+        timestamp ="2017-07-12T10:19:10"
+        id        ="008-004"
+       />
+      <testcase
+        classname ="generate.sas"
+        name      ="invalid by variable"
+        time      ="0.08800"
+        timestamp ="2017-07-12T10:19:10"
+        id        ="008-005"
+       />
+      <testcase
+        classname ="generate.sas"
+        name      ="invalid output library"
+        time      ="0.18700"
+        timestamp ="2017-07-12T10:19:10"
+        id        ="008-006"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="6"
+     failures  ="0"
+     id        ="009    "
+     name      ="Tests for getvars.sas"
+     package   ="saspgm/getvars_test.sas"
+     time      ="2.36100"
+     timestamp ="2017-07-12T10:19:11"
+   >
+      <testcase
+        classname ="getvars.sas"
+        name      ="simple example with sashelp.class"
+        time      ="0.08000"
+        timestamp ="2017-07-12T10:19:12"
+        id        ="009-001"
+       />
+      <testcase
+        classname ="getvars.sas"
+        name      ="simple example with sashelp.class, different delimiter"
+        time      ="0.01900"
+        timestamp ="2017-07-12T10:19:12"
+        id        ="009-002"
+       />
+      <testcase
+        classname ="getvars.sas"
+        name      ="example with variable names containing special characters"
+        time      ="0.20200"
+        timestamp ="2017-07-12T10:19:12"
+        id        ="009-003"
+       />
+      <testcase
+        classname ="getvars.sas"
+        name      ="example with empty dataset"
+        time      ="0.12800"
+        timestamp ="2017-07-12T10:19:13"
+        id        ="009-004"
+       />
+      <testcase
+        classname ="getvars.sas"
+        name      ="example without dataset specified"
+        time      ="0.06500"
+        timestamp ="2017-07-12T10:19:13"
+        id        ="009-005"
+       />
+      <testcase
+        classname ="getvars.sas"
+        name      ="example with invalid dataset"
+        time      ="0.12100"
+        timestamp ="2017-07-12T10:19:13"
+        id        ="009-006"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="6"
+     failures  ="1"
+     id        ="010    "
+     name      ="Tests for nobs.sas - has to fail!"
+     package   ="saspgm/nobs_test.sas"
+     time      ="2.47500"
+     timestamp ="2017-07-12T10:19:13"
+   >
+      <testcase
+        classname ="nobs.sas"
+        name      ="simple example with sashelp.class"
+        time      ="0.06300"
+        timestamp ="2017-07-12T10:19:14"
+        id        ="010-001"
+       />
+      <testcase
+        classname ="nobs.sas"
+        name      ="failed test - must be red!"
+        time      ="0.07100"
+        timestamp ="2017-07-12T10:19:15"
+        id        ="010-002"
+      >
+         <failure
+           message ="assertEquals failed: expected value equals 20, but actual value equals 19"
+           type   = "assertEquals"
+         >assertEquals failed: expected value equals 20, but actual value equals 19</failure>
+      </testcase>
+      <testcase
+        classname ="nobs.sas"
+        name      ="example with big dataset"
+        time      ="0.30900"
+        timestamp ="2017-07-12T10:19:15"
+        id        ="010-003"
+       />
+      <testcase
+        classname ="nobs.sas"
+        name      ="example with empty dataset"
+        time      ="0.13600"
+        timestamp ="2017-07-12T10:19:15"
+        id        ="010-004"
+       />
+      <testcase
+        classname ="nobs.sas"
+        name      ="dataset not specified"
+        time      ="0.07300"
+        timestamp ="2017-07-12T10:19:15"
+        id        ="010-005"
+       />
+      <testcase
+        classname ="nobs.sas"
+        name      ="invalid dataset"
+        time      ="0.08000"
+        timestamp ="2017-07-12T10:19:16"
+        id        ="010-006"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="1"
+     failures  ="0"
+     id        ="011    "
+     name      ="Tests showing program documentation features"
+     package   ="saspgm/programdocumentation_test.sas"
+     time      ="1.49000"
+     timestamp ="2017-07-12T10:19:16"
+   >
+      <testcase
+        classname ="ProgramDocumentationDummy.sas"
+        name      ="Showing program documentation features"
+        time      ="0.06200"
+        timestamp ="2017-07-12T10:19:17"
+        id        ="011-001"
+       />
+   </testsuite>
+   <testsuite
+     tests     ="1"
+     failures  ="0"
+     id        ="012    "
+     name      ="Tests for regression.sas"
+     package   ="saspgm/regression_test.sas"
+     time      ="2.56700"
+     timestamp ="2017-07-12T10:19:17"
+   >
+      <testcase
+        classname ="regression.sas"
+        name      ="compare linear regression between Excel and SAS"
+        time      ="0.46600"
+        timestamp ="2017-07-12T10:19:18"
+        id        ="012-001"
+       />
+   </testsuite>
+</testsuites>

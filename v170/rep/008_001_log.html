@@ -1,0 +1,228 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 001 in test scenario 008 (generate.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+30
+31         /* assign two temporary librefs */
+32         %_mkdir(&g_work/test1)
+NOTE: The macro _MKDIR completed compilation without errors.
+      56 instructions 1584 bytes.
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+7                                                                                                                        The SAS System                                                                                           10:19 Wednesday, July 12, 20
+ 
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_/test1" &gt; "C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\___mkdir.txt" is:
+      Filename=C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=12. Juli 2017 10.19 Uhr,
+      Create Time=12. Juli 2017 10.19 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+33         libname test1 "&g_work/test1";
+NOTE: Libref TEST1 was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\test1
+34         %_mkdir(&g_work/test2)
+MPRINT(_MKDIR):   options noxwait xsync xmin;
+======== OS Command Start ========
+NOTE(SASUNIT): Sysrc : 0 -&gt; SYSEXEC SUCCESSFUL
+NOTE(SASUNIT): SYSEXEC COMMAND IS: md "C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_/test2" &gt; "C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\___mkdir.txt"
+MPRINT(_MKDIR):   data _null_;
+MPRINT(_MKDIR):   infile "C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\___mkdir.txt" truncover lrecl=512;
+MPRINT(_MKDIR):   input line $512.;
+MPRINT(_MKDIR):   putlog line;
+MPRINT(_MKDIR):   run;
+ 
+NOTE: The infile "C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\___mkdir.txt" is:
+      Filename=C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\___mkdir.txt,
+      RECFM=V,LRECL=512,File Size (bytes)=0,
+      Last Modified=12. Juli 2017 10.19 Uhr,
+      Create Time=12. Juli 2017 10.19 Uhr
+ 
+NOTE: 0 records were read from the infile "C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\___mkdir.txt".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+======== OS Command End ========
+MPRINT(_MKDIR):   options XWAIT XSYNC NOXMIN;
+35         libname test2 "&g_work/test2";
+NOTE: Libref TEST2 was successfully assigned as follows:
+8                                                                                                                        The SAS System                                                                                           10:19 Wednesday, July 12, 20
+ 
+      Engine:        V9
+      Physical Name: C:\Users\REDMIN~1\AppData\Local\Temp\SAS Temporary Files\_TD3864_HD1PCMS0104_\test2
+36
+37         proc sort data=sashelp.class out=test2.class1 (label="Dataset for sex=F (9 observations)");
+38            by sex;
+39            where sex='F';
+40         run;
+ 
+NOTE: There were 9 observations read from the data set SASHELP.CLASS.
+      WHERE sex='F';
+NOTE: The data set TEST2.CLASS1 has 9 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+41         proc sort data=sashelp.class out=test2.class2 (label="Dataset for sex=M (10 observations)");
+42            by sex;
+43            where sex='M';
+44         run;
+ 
+NOTE: There were 10 observations read from the data set SASHELP.CLASS.
+      WHERE sex='M';
+NOTE: The data set TEST2.CLASS2 has 10 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+45
+46         %generate(data=sashelp.class, by=sex, out=test1.class)
+NOTE: The macro GENERATE completed compilation without errors.
+      92 instructions 2676 bytes.
+MPRINT(GENERATE):   data;
+MPRINT(GENERATE):   run;
+ 
+NOTE: The data set WORK.DATA1 has 1 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(GENERATE):   data;
+MPRINT(GENERATE):   run;
+ 
+NOTE: The data set WORK.DATA2 has 1 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(GENERATE):   proc sort data=sashelp.class out=WORK.DATA1;
+MPRINT(GENERATE):   by sex;
+MPRINT(GENERATE):   run;
+9                                                                                                                        The SAS System                                                                                           10:19 Wednesday, July 12, 20
+ 
+ 
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.DATA1 has 19 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(GENERATE):   proc means noprint data=WORK.DATA1(keep=sex);
+MPRINT(GENERATE):   by sex;
+MPRINT(GENERATE):   output out=WORK.DATA2;
+MPRINT(GENERATE):   run;
+ 
+NOTE: There were 19 observations read from the data set WORK.DATA1.
+NOTE: The data set WORK.DATA2 has 2 observations and 3 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(GENERATE):   data _null_;
+MPRINT(GENERATE):   set WORK.DATA2 nobs=count;
+MPRINT(GENERATE):   call symput ("count", compress(put(count,8.)));
+MPRINT(GENERATE):   stop;
+MPRINT(GENERATE):   run;
+ 
+NOTE: There were 1 observations read from the data set WORK.DATA2.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(GENERATE):   data _null_;
+MPRINT(GENERATE):   set WORK.DATA2 end=eof;
+MPRINT(GENERATE):   array t(1) $ 200 _temporary_;
+MPRINT(GENERATE):   t(1) = 'Dataset for';
+MPRINT(GENERATE):   t(1) = trim(t(1)) !! " sex=" !! trim(left(vvalue(sex)));
+MPRINT(GENERATE):   t(1) = trim(t(1)) !! ' (' !! compress(put(_freq_,8.)) !! ' observations)';
+MPRINT(GENERATE):   call symput ('label' !! compress(put(_n_,8.)), trim(t(1)));
+MPRINT(GENERATE):   run;
+ 
+NOTE: There were 2 observations read from the data set WORK.DATA2.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(GENERATE):   data test1.class1 (label="Dataset for sex=F (9 observations)") TEST1.CLASS2 (label="Dataset for sex=M (10 observations)") ;
+MPRINT(GENERATE):   set WORK.DATA1;
+MPRINT(GENERATE):   by sex;
+MPRINT(GENERATE):   array t(1) _temporary_;
+MPRINT(GENERATE):   if first.sex then t(1)+1;
+MPRINT(GENERATE):   select(t(1));
+MPRINT(GENERATE):   when(1) output test1.class1;
+10                                                                                                                       The SAS System                                                                                           10:19 Wednesday, July 12, 20
+ 
+MPRINT(GENERATE):   when(2) output test1.class2;
+MPRINT(GENERATE):   end;
+MPRINT(GENERATE):   run;
+ 
+NOTE: There were 19 observations read from the data set WORK.DATA1.
+NOTE: The data set TEST1.CLASS1 has 9 observations and 5 variables.
+NOTE: The data set TEST1.CLASS2 has 10 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(GENERATE):   proc datasets lib=work nolist;
+MPRINT(GENERATE):   delete DATA1 DATA2;
+MPRINT(GENERATE):   quit;
+ 
+NOTE: Deleting WORK.DATA1 (memtype=DATA).
+NOTE: Deleting WORK.DATA2 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+47         %endTestcall()
+NOTE: The macro ENDTESTCALL completed compilation without errors.
+      67 instructions 2108 bytes.
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG=LOG PRINT=PRINT ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>

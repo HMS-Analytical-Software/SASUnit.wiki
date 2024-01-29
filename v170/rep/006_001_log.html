@@ -1,0 +1,118 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 001 in test scenario 006 (CrossReferenceTest1.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+23
+24         ods listing;
+25         %CrossReferenceTest1;
+NOTE: The macro CROSSREFERENCETEST1 completed compilation without errors.
+      18 instructions 576 bytes.
+MPRINT(CROSSREFERENCETEST1):   data test;
+MPRINT(CROSSREFERENCETEST1):   set sashelp.class;
+MPRINT(CROSSREFERENCETEST1):   run;
+ 
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.TEST has 19 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+7                                                                                                                        The SAS System                                                                                           10:19 Wednesday, July 12, 20
+ 
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro CROSSREFERENCETEST2 completed compilation without errors.
+      16 instructions 516 bytes.
+MPRINT(CROSSREFERENCETEST2):   data test2;
+NOTE: The macro CROSSREFERENCETEST4 completed compilation without errors.
+      17 instructions 360 bytes.
+MPRINT(CROSSREFERENCETEST2):   l_calc =
+MPRINT(CROSSREFERENCETEST4):   9;
+MPRINT(CROSSREFERENCETEST2):  ;
+MPRINT(CROSSREFERENCETEST2):   run;
+ 
+NOTE: The data set WORK.TEST2 has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(CROSSREFERENCETEST2):   proc print data=test2 (obs=4);
+MPRINT(CROSSREFERENCETEST2):   title A Test with SASHelp.Class;
+MPRINT(CROSSREFERENCETEST2):   run;
+NOTE: There were 1 observations read from the data set WORK.TEST2.
+NOTE: The PROCEDURE PRINT printed page 1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(CROSSREFERENCETEST2):   title;
+i_nobs=4
+NOTE: The macro CROSSREFERENCETEST3 completed compilation without errors.
+      10 instructions 352 bytes.
+MPRINT(CROSSREFERENCETEST3):   proc freq data=test;
+MPRINT(CROSSREFERENCETEST3):   table sex*age;
+MPRINT(CROSSREFERENCETEST3):   title "A Standard Frequency Output";
+MPRINT(CROSSREFERENCETEST3):   run;
+ 
+NOTE: There were 19 observations read from the data set WORK.TEST.
+NOTE: The PROCEDURE FREQ printed page 2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+MPRINT(CROSSREFERENCETEST3):   Title;
+MPRINT(CROSSREFERENCETEST3):   data var;
+MPRINT(CROSSREFERENCETEST3):   var =
+MPRINT(CROSSREFERENCETEST4):   8;
+MPRINT(CROSSREFERENCETEST3):  ;
+MPRINT(CROSSREFERENCETEST3):   run;
+ 
+NOTE: The data set WORK.VAR has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+8                                                                                                                        The SAS System                                                                                           10:19 Wednesday, July 12, 20
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(CROSSREFERENCETEST2):  ;
+MPRINT(CROSSREFERENCETEST1):  ;
+MPRINT(CROSSREFERENCETEST1):   data _null_;
+MPRINT(CROSSREFERENCETEST1):   calc =
+MPRINT(CROSSREFERENCETEST4):   7;
+MPRINT(CROSSREFERENCETEST1):  ;
+MPRINT(CROSSREFERENCETEST1):   run;
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+26
+27         %endTestcall()
+NOTE: The macro ENDTESTCALL completed compilation without errors.
+      67 instructions 2108 bytes.
+MPRINT(ENDTESTCALL):   PROC PRINTTO LOG=LOG PRINT=PRINT ;
+MPRINT(ENDTESTCALL):   RUN;
+ 
+</pre>
+</body>
+</html>
