@@ -1,5 +1,5 @@
 
-# ![SASUnit](https://sourceforge.net/p/sasunit/icon) SASUnit - Unit testing for SAS(tm)-programs
+# <img src=./images/SASUnit_Logo_small.png/ height="28" alt="SASUnit Logo" style="display: inline; margin: 0px 0px -5px 0px "/> SASUnit - Unit testing for SAS(tm)-programs
 
 
 ## User's Guide
@@ -35,7 +35,7 @@ June 16th 2018
 
 * [Release Notes Version 2.0](Release%20Notes%20Version%202.0)
 * [Example for SASUnit output](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/HMS-Analytical-Software/SASUnit/v200/rep/index.html)
-* Documentation to new Version 2.0 in [English](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/HMS-Analytical-Software/SASUnit/documentation/SASUnit_2.0_eng.pdf) and [German](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/HMS-Analytical-Software/SASUnit/documentation/SASUnit_2.0_ger.pdf)
+* Documentation to new Version 2.0 in [English](https://raw.githubusercontent.com/wiki/HMS-Analytical-Software/SASUnit/documentation/SASUnit_2.0_eng.pdf) and [German](https://raw.githubusercontent.com/wiki/HMS-Analytical-Software/SASUnit/documentation/SASUnit_2.0_ger.pdf)
 
 
 #### Version 1.7
