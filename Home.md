@@ -1,5 +1,5 @@
 
-# ![SASUnit_Logo_small](https://github.com/HMS-Analytical-Software/SASUnit/assets/128387209/4b7affb1-135a-41a9-b6be-95f7385a45f4) SASUnit - Unit testing for SAS(tm)-programs
+# <img src=./images/SASUnit_Logo_small.png/ height="28" alt="SASUnit Logo" style="display: inline; margin: 0px 0px -5px 0px "/> SASUnit - Unit testing for SAS(tm)-programs
 
 SASUnit is a [unit testing](http://en.wikipedia.org/wiki/Unit_testing) framework for SAS(TM)-programs. It can be used for the development, execution and automatic documentation of tests for SAS programs. SASUnit is written purely on the basis of SAS macros and a few shell commands.
 
