@@ -105,7 +105,7 @@ April 27th 2010
 * [Documentation in the Download section of the SASUnit project](/projects/sasunit/files/Documentation/)
 * [Example for SASUnit output](http://sasunit.sourceforge.net/v11/rep/index.html)
 * [Documentation of SASUnit framework macros and example project](https://github.com/HMS-Analytical-Software/SASUnit/wiki/v11/doc/index.html)
-* [Readme file](http://sasunit.sourceforge.net/v11/doc/__sasunit__doc_8sas.html)
+* [Readme file](https://github.com/HMS-Analytical-Software/SASUnit/wiki/v11/doc/__sasunit__doc_8sas.html)
 
 
 #### Support
