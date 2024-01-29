@@ -1,0 +1,3630 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test scenario 004 (boxplot.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+1                                                          The SAS System                           13:55 Tuesday, December 20, 2022
+ 
+NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA.
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M5)
+      Licensed to HMS GMBH STANDARD PACKAGE 64 BIT WINDOWS, Site 70128358.
+NOTE: This session is executing on the X64_10PRO  platform.
+ 
+ 
+ 
+NOTE: Updated analytical products:
+ 
+      SAS/STAT 14.3
+      SAS/ETS 14.3
+      SAS/OR 14.3
+      SAS/IML 14.3
+      SAS/QC 14.3
+ 
+NOTE: Additional host information:
+ 
+ X64_10PRO WIN 10.0.17134  Workstation
+ 
+NOTE: SAS initialization used:
+      real time           0.05 seconds
+      cpu time            0.07 seconds
+ 
+NOTE: The macro _SCENARIO completed compilation without errors.
+      68 instructions 2244 bytes.
+MPRINT(_SCENARIO):   LINESIZE=MAX;
+NOTE: The macro _SETLOG4SASLOGLEVEL completed compilation without errors.
+      59 instructions 1612 bytes.
+NOTE: The macro _ISSUEDEBUGMESSAGE completed compilation without errors.
+      39 instructions 868 bytes.
+MPRINT(_SCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(_SCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(_SCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(_SCENARIO):  ;
+NOTE: The macro _INITERRORHANDLER completed compilation without errors.
+      25 instructions 460 bytes.
+MPRINT(_SCENARIO):  ;
+NOTE: The macro _HANDLEERROR completed compilation without errors.
+      76 instructions 2684 bytes.
+NOTE: The macro _EXISTDIR completed compilation without errors.
+      42 instructions 856 bytes.
+MPRINT(_SCENARIO):   LIBNAME target "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/testdb";
+NOTE: Libref TARGET was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\testdb
+1          /**
+2             \file
+3             \ingroup    SASUNIT_EXAMPLES_TEST
+4
+5             \brief      Tests for boxplot.sas
+6
+7                         Example for a test scenario with the following features:
+8                         - check reports manually with assertReport.sas with / without reference
+2                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+9                         - various test cases with different input data
+10                        - check error handling with assertLogMsg.sas
+11                        - use test data in library testdata
+12
+13            \version    \$Revision: 540 $
+14            \author     \$Author: klandwich $
+15            \date       \$Date: 2017-10-31 10:50:14 +0100 (Di., 31 Okt. 2017) $
+16
+17            \sa         For further information please refer to https://sourceforge.net/p/sasunit/wiki/User%27s%20Guide/
+18                        Here you can find the SASUnit documentation, release notes and license information.
+19            \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/tags/v2.1/example/saspgm/boxplot_test.sas $
+20            \copyright  This file is part of SASUnit, the Unit testing framework for SAS(R) programs.
+21                        For copyright information and terms of usage under the GPL license see included file readme.txt
+22                        or https://sourceforge.net/p/sasunit/wiki/readme/.
+23
+24         */ /** \cond */
+25
+26         %initScenario(i_desc=Tests for boxplot.sas);
+NOTE: The macro INITSCENARIO completed compilation without errors.
+      161 instructions 5820 bytes.
+MPRINT(INITSCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO):  ;
+MPRINT(INITSCENARIO):  ;
+NOTE: The macro _READENVMETADATA completed compilation without errors.
+      242 instructions 5600 bytes.
+MPRINT(INITSCENARIO):  ;
+NOTE: The macro _LOADENVIRONMENT completed compilation without errors.
+      247 instructions 8256 bytes.
+NOTE: The macro _NOBS completed compilation without errors.
+      32 instructions 640 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   DATA _null_;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   SET target.tsu;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   call symputx (catt ("G_", substr (tsu_parameterName,5)), trim(tsu_parameterValue), tsu_parameterScope);
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   RUN;
+ 
+NOTE: There were 63 observations read from the data set TARGET.TSU.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _ABSPATH completed compilation without errors.
+      55 instructions 1240 bytes.
+NOTE: The macro _DETECTSYMBOLS completed compilation without errors.
+      23 instructions 548 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT):  ;
+3                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME testout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc";
+NOTE: Libref TESTOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME testout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME tempout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc";
+NOTE: Libref TEMPOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME tempout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME testdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+NOTE: Libref TESTDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\dat
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME testdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME refdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+NOTE: Libref REFDATA refers to the same physical library as TESTDATA.
+NOTE: Libref REFDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\dat
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME refdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME doc "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/doc/spec";
+NOTE: The macro _INSERTAUTOCALLPATH completed compilation without errors.
+      68 instructions 1840 bytes.
+NOTE: The macro _ISSUETRACEMESSAGE completed compilation without errors.
+      39 instructions 868 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):   options append=(SASAUTOS=("C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/windows"));
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):   options append=(SASAUTOS=("C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm"));
+NOTE: The macro _OSCMDS completed compilation without errors.
+      119 instructions 4444 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * retrieve dateformat from WINDOWS registry *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Set default if anything goes wrong *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   options noxwait xsync xmin;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   options XWAIT XSYNC NOXMIN;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   data _null_;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   length g_dateformat $40 dateformat $80;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\retrive_dateformat.txt";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   input;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if index (upcase (_INFILE_), "REG_SZ") then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   dateformat = lowcase (scan (_INFILE_,3," "));
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Building SAS-format name from WIN-Dateformat *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Set default for dateformat *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "nldate.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Check if monthname is displayed *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index (dateformat,"mmm")=0) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Check order of day month year *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   index_d=index (dateformat,"d");
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   index_m=index (dateformat,"m");
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   index_y=index (dateformat,"y");
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index_y &lt; index_m) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index_d &lt; index_m) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "yyddmm10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   else do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "yymmdd10.";
+4                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   else do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index_d &gt; index_m) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "mmddyy10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   else do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "ddmmyy10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   call symputx ("G_DATEFORMAT", trim (g_dateformat));
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   run;
+ 
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\retrive_dateformat.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\retrive_dateformat.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=91,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 4 records were read from the infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\retrive_dateformat.txt".
+      The minimum record length was 0.
+      The maximum record length was 45.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(INITSCENARIO._LOADENVIRONMENT._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):  ;
+MPRINT(_LOADENVIRONMENT):   OPTIONS SOURCE SOURCE2 NOTES MAUTOSOURCE LINESIZE=MAX NOQUOTELENMAX NOMPRINT NOMLOGIC
+GLOBAL G_ASSERTLOGGER App.Program.SASUnitScenario.Asserts
+GLOBAL G_ASSERTTEXTCOMPRESSBLANKS /W
+GLOBAL G_ASSERTTEXTIGNORECASE /C
+GLOBAL G_AUTOEXEC
+GLOBAL G_CASLOGFILE
+GLOBAL G_COPYDIR xcopy /E /I /Y
+GLOBAL G_CROSSREF 1
+GLOBAL G_CROSSREFSASUNIT 1
+GLOBAL G_CURRENTLOGGER App.Program.SASUnitScenario
+GLOBAL G_CURRENTLOGLEVEL DEBUG
+GLOBAL G_DATEFORMAT ddmmyy10.
+GLOBAL G_DBVERSION 2.1
+GLOBAL G_DIRMACRO _dir
+GLOBAL G_DOC C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/doc/spec
+GLOBAL G_ENDCOMMAND
+GLOBAL G_ERROR ERROR
+GLOBAL G_ERROR_CODE
+GLOBAL G_ERROR_MACRO
+GLOBAL G_ERROR_MSG
+GLOBAL G_INFILE_OPTIONS IGNOREDOSEOF
+GLOBAL G_INSCENARIO 0
+5                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+GLOBAL G_INTESTCALL 0
+GLOBAL G_INTESTCASE 0
+GLOBAL G_LANGUAGE en
+GLOBAL G_LASTINIT 1987163702.461
+GLOBAL G_LOG4SASASSERTLOGGER App.Program.SASUnitScenario.Asserts
+GLOBAL G_LOG4SASASSERTLOGLEVEL INFO
+GLOBAL G_LOG4SASSCENARIOLOGGER App.Program.SASUnitScenario
+GLOBAL G_LOG4SASSCENARIOLOGLEVEL INFO
+GLOBAL G_LOG4SASSUITELOGGER App.Program.SASUnit
+GLOBAL G_LOG4SASSUITELOGLEVEL INFO
+GLOBAL G_LOGFILE
+GLOBAL G_LOGFOLDER C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/logs
+GLOBAL G_MAKEDIR md
+GLOBAL G_NOTE NOTE
+GLOBAL G_OSCMDFILESUFFIX cmd
+GLOBAL G_OSENCODING PCOEM850
+GLOBAL G_OVERWRITE 1
+GLOBAL G_PRINTFILE
+GLOBAL G_PROJECT SASUnit Examples
+GLOBAL G_PROJECT_BIN C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example/bin
+GLOBAL G_REFDATA C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat
+GLOBAL G_REMOVEDIR rd /S /Q
+GLOBAL G_REPORTFOLDER C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc
+GLOBAL G_REP_ENCODING UTF8
+GLOBAL G_RESOURCEFOLDER C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows/resources
+GLOBAL G_ROOT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example
+GLOBAL G_RUNENVIRONMENT SASUNIT_DMS
+GLOBAL G_RUNMODE SASUNIT_BATCH
+GLOBAL G_RUNNINGPROGRAM boxplot_test.sas
+GLOBAL G_RUNNINGPROGRAMFULLNAME C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm/boxplot_test.sas
+GLOBAL G_SASAUTOS C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm
+GLOBAL G_SASAUTOS0 C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm
+GLOBAL G_SASAUTOS1
+GLOBAL G_SASAUTOS10
+GLOBAL G_SASAUTOS11
+GLOBAL G_SASAUTOS12
+GLOBAL G_SASAUTOS13
+GLOBAL G_SASAUTOS14
+GLOBAL G_SASAUTOS15
+GLOBAL G_SASAUTOS16
+GLOBAL G_SASAUTOS17
+GLOBAL G_SASAUTOS18
+GLOBAL G_SASAUTOS19
+GLOBAL G_SASAUTOS2
+GLOBAL G_SASAUTOS20
+GLOBAL G_SASAUTOS21
+GLOBAL G_SASAUTOS22
+GLOBAL G_SASAUTOS23
+GLOBAL G_SASAUTOS24
+GLOBAL G_SASAUTOS25
+GLOBAL G_SASAUTOS26
+GLOBAL G_SASAUTOS27
+GLOBAL G_SASAUTOS28
+GLOBAL G_SASAUTOS29
+GLOBAL G_SASAUTOS3
+GLOBAL G_SASAUTOS4
+GLOBAL G_SASAUTOS5
+GLOBAL G_SASAUTOS6
+6                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+GLOBAL G_SASAUTOS7
+GLOBAL G_SASAUTOS8
+GLOBAL G_SASAUTOS9
+GLOBAL G_SASCFG C:/Program Files/SASHome2/SASFoundation/9.4/nls/en/sasv9.cfg
+GLOBAL G_SASSTART "C:\Program Files\SASHome2\SASFoundation\9.4/sas.exe"
+GLOBAL G_SASUNIT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit
+GLOBAL G_SASUNITROOT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows
+GLOBAL G_SASUNIT_OS C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/windows
+GLOBAL G_SASUSER
+GLOBAL G_SCENARIOLOGGER App.Program.SASUnitScenario
+GLOBAL G_SCNID
+GLOBAL G_SCNLOGFOLDER C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs
+GLOBAL G_SPLASH -nosplash
+GLOBAL G_TARGET C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/testdb
+GLOBAL G_TESTCOVERAGE 1
+GLOBAL G_TESTDATA C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat
+GLOBAL G_TESTOUT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc
+GLOBAL G_VERBOSE 0
+GLOBAL G_WARNING WARNING
+GLOBAL G_WORK C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_
+GLOBAL G_XCMD XCMD
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: Fileref _CUR_SCN has been deassigned.
+NOTE: 1 row was updated in TARGET.SCN.
+ 
+NOTE: No rows were deleted from TARGET.CAS.
+ 
+NOTE: No rows were deleted from TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/_nls.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\_nls.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=24200,
+      Last Modified=20. Dezember 2022 13.52 Uhr,
+      Create Time=20. Dezember 2022 13.52 Uhr
+ 
+NOTE: 748 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/_nls.txt".
+      The minimum record length was 9.
+      The maximum record length was 127.
+NOTE: The data set WORK.NLS has 724 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+7                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: There were 362 observations read from the data set WORK.NLS.
+      WHERE language='EN';
+ 
+NOTE: CALL EXECUTE routine executed successfully, but no SAS statements were generated.
+NOTE: Deleting WORK.NLS (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+ 
+ 
+27
+28         /*-- standard case without reference -----------------------------------------*/
+29         %initTestcase(i_object=boxplot.sas, i_desc=standard case without reference)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+9                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_001.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_001.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_001.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The data set WORK.DATA3 has 0 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA3 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Fileref DIR has been deassigned.
+NOTE: Fileref DIR has been deassigned.
+ 
+NOTE: The data set WORK._ND_DIRECTORIES has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._ND_DIRECTORIES.
+NOTE: The data set WORK._SD_MEMBERS has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: Table WORK._SINGLE_DIR created, with 1 rows and 4 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+10                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: The data set WORK.DATA3 has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Deleting WORK._SD_MEMBERS (memtype=DATA).
+NOTE: Deleting WORK._SINGLE_DIR (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file WORK._ND_MEMBERS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: The file WORK._ND_NEWDIRS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: Deleting WORK._ND_DIRECTORIES (memtype=DATA).
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK.DATA3.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA3 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+11                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_/report1.pdf" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\report1.pdf,
+      RECFM=N,LRECL=1048576,File Size (bytes)=77134,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_004_001_001_assertreport/_man_act.pdf" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_004_001_001_assertreport\_man_act.pdf,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.1 (assertReport) =====================================
+33
+34         /*-- standard case with reference --------------------------------------------*/
+35         %initTestcase(i_object=boxplot.sas, i_desc=standard case with reference)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_001.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_001.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=2924,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 76 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_001.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+12                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.2 (assertLog) =====================================
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+14                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_002.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_002.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_002.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The data set WORK.DATA6 has 0 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA6 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Fileref DIR has been deassigned.
+NOTE: Fileref DIR has been deassigned.
+ 
+NOTE: The data set WORK._ND_DIRECTORIES has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._ND_DIRECTORIES.
+NOTE: The data set WORK._SD_MEMBERS has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+15                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: Table WORK._SINGLE_DIR created, with 1 rows and 4 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: The data set WORK.DATA6 has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Deleting WORK._SD_MEMBERS (memtype=DATA).
+NOTE: Deleting WORK._SINGLE_DIR (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file WORK._ND_MEMBERS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: The file WORK._ND_NEWDIRS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: Deleting WORK._ND_DIRECTORIES (memtype=DATA).
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK.DATA6.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA6 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+16                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_/report2.pdf" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\report2.pdf,
+      RECFM=N,LRECL=1048576,File Size (bytes)=77134,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_004_002_001_assertreport/_man_act.pdf" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_004_002_001_assertreport\_man_act.pdf,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat/boxplot1.pdf" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\dat\boxplot1.pdf,
+      RECFM=N,LRECL=1048576,File Size (bytes)=12427,
+      Last Modified=20. Dezember 2022 13.53 Uhr,
+      Create Time=20. Dezember 2022 13.53 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_004_002_001_assertreport/_man_exp.pdf" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_004_002_001_assertreport\_man_exp.pdf,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+17                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.1 (assertReport) =====================================
+39
+40         /*-- standard case with reference, missing values for Y ----------------------*/
+41         %initTestcase(i_object=boxplot.sas, i_desc=%str(standard case with reference, missing values for Y ))
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_002.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_002.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=2922,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 76 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_002.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.2 (assertLog) =====================================
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+18                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+20                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_003.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_003.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_003.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The data set WORK.DATA9 has 0 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA9 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Fileref DIR has been deassigned.
+NOTE: Fileref DIR has been deassigned.
+ 
+NOTE: The data set WORK._ND_DIRECTORIES has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._ND_DIRECTORIES.
+NOTE: The data set WORK._SD_MEMBERS has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK._SINGLE_DIR created, with 1 rows and 4 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: DATA statement used (Total process time):
+21                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: The data set WORK.DATA9 has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Deleting WORK._SD_MEMBERS (memtype=DATA).
+NOTE: Deleting WORK._SINGLE_DIR (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file WORK._ND_MEMBERS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: The file WORK._ND_NEWDIRS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: Deleting WORK._ND_DIRECTORIES (memtype=DATA).
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK.DATA9.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA9 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+22                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_/report3.pdf" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\report3.pdf,
+      RECFM=N,LRECL=1048576,File Size (bytes)=77134,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_004_003_001_assertreport/_man_act.pdf" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_004_003_001_assertreport\_man_act.pdf,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat/boxplot1.pdf" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\dat\boxplot1.pdf,
+      RECFM=N,LRECL=1048576,File Size (bytes)=12427,
+      Last Modified=20. Dezember 2022 13.53 Uhr,
+      Create Time=20. Dezember 2022 13.53 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_004_003_001_assertreport/_man_exp.pdf" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_004_003_001_assertreport\_man_exp.pdf,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        3.1 (assertReport) =====================================
+51         %assertLogMsg(i_logMsg=%str(NOTE: 240 observation\(s\) contained a MISSING value for the SBP \* Visit = Med request|NOTE: 240 Beobachtung\(en\) in fehlendem Wert enthalten für den Befehl SBP \* Visit = Med)
+52                      ,i_desc=regular expression used to support different languages
+53                      )
+NOTE: PROCEDURE SQL used (Total process time):
+23                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_003.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_003.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=3528,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 91 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_003.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        3.2 (assertLogMsg) =====================================
+54
+55         /*-- different scaling for x and y axis --------------------------------------*/
+56         %initTestcase(i_object=boxplot.sas, i_desc=different scaling for x and y axis)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_003.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_003.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=3528,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 91 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_003.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+24                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        3.3 (assertLog) =====================================
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_004.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_004.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_004.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The data set WORK.DATA12 has 0 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA12 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Fileref DIR has been deassigned.
+NOTE: Fileref DIR has been deassigned.
+27                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: The data set WORK._ND_DIRECTORIES has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._ND_DIRECTORIES.
+NOTE: The data set WORK._SD_MEMBERS has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK._SINGLE_DIR created, with 1 rows and 4 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: The data set WORK.DATA12 has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Deleting WORK._SD_MEMBERS (memtype=DATA).
+NOTE: Deleting WORK._SINGLE_DIR (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file WORK._ND_MEMBERS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: The file WORK._ND_NEWDIRS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: Deleting WORK._ND_DIRECTORIES (memtype=DATA).
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK.DATA12.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+28                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA12 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_/report4.pdf" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\report4.pdf,
+      RECFM=N,LRECL=1048576,File Size (bytes)=77136,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_004_004_001_assertreport/_man_act.pdf" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_004_004_001_assertreport\_man_act.pdf,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        4.1 (assertReport) =====================================
+65
+66         /*-- only two visits ---------------------------------------------------------*/
+67         %initTestcase(i_object=boxplot.sas, i_desc=only two visits)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_004.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_004.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=3641,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 91 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_004.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        4.2 (assertLog) =====================================
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+30                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_005.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_005.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+32                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_005.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The data set WORK.DATA15 has 0 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA15 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Fileref DIR has been deassigned.
+NOTE: Fileref DIR has been deassigned.
+ 
+NOTE: The data set WORK._ND_DIRECTORIES has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._ND_DIRECTORIES.
+NOTE: The data set WORK._SD_MEMBERS has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK._SINGLE_DIR created, with 1 rows and 4 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: The data set WORK.DATA15 has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+33                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Deleting WORK._SD_MEMBERS (memtype=DATA).
+NOTE: Deleting WORK._SINGLE_DIR (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file WORK._ND_MEMBERS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: The file WORK._ND_NEWDIRS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: Deleting WORK._ND_DIRECTORIES (memtype=DATA).
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK.DATA15.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA15 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_/report5.pdf" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\report5.pdf,
+      RECFM=N,LRECL=1048576,File Size (bytes)=76482,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+34                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_004_005_001_assertreport/_man_act.pdf" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_004_005_001_assertreport\_man_act.pdf,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        5.1 (assertReport) =====================================
+75
+76         /*-- Error: only one visit ---------------------------------------------------*/
+77         %initTestcase(i_object=boxplot.sas, i_desc=only one visit)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_005.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_005.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=3383,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 89 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_005.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+35                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        5.2 (assertLog) =====================================
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+37                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_006.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_006.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_006.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_006.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_006.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=2578,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 70 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_006.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        6.1 (assertLogMsg) =====================================
+84         %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report6.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+38                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+========================== Check        6.2 (assertEquals) =====================================
+85         %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+86
+87         /*-- 18 visits ---------------------------------------------------------------*/
+88         %initTestcase(i_object=boxplot.sas, i_desc=18 visits)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_007.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_007.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_007.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The data set WORK.DATA19 has 0 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA19 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Fileref DIR has been deassigned.
+41                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: Fileref DIR has been deassigned.
+ 
+NOTE: The data set WORK._ND_DIRECTORIES has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._ND_DIRECTORIES.
+NOTE: The data set WORK._SD_MEMBERS has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: Table WORK._SINGLE_DIR created, with 1 rows and 4 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK._SINGLE_DIR.
+NOTE: The data set WORK.DATA19 has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Deleting WORK._SD_MEMBERS (memtype=DATA).
+NOTE: Deleting WORK._SINGLE_DIR (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file WORK._ND_MEMBERS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: The file WORK._ND_NEWDIRS (memtype=DATA) was not found, but appears on a DELETE statement.
+NOTE: Deleting WORK._ND_DIRECTORIES (memtype=DATA).
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK.DATA19.
+NOTE: DATA statement used (Total process time):
+42                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA19 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_/report7.pdf" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\report7.pdf,
+      RECFM=N,LRECL=1048576,File Size (bytes)=78977,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_004_007_001_assertreport/_man_act.pdf" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_004_007_001_assertreport\_man_act.pdf,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        7.1 (assertReport) =====================================
+101
+102        /*-- Error: invalid input data set -------------------------------------------*/
+103        %initTestcase(i_object=boxplot.sas, i_desc=invalid input data set)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_007.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_007.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=3980,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 97 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_007.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        7.2 (assertLog) =====================================
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+44                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_008.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_008.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_008.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_008.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_008.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=361,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+45                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: 9 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_008.log".
+      The minimum record length was 0.
+      The maximum record length was 86.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        8.1 (assertLogMsg) =====================================
+106        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report8.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        8.2 (assertEquals) =====================================
+107        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+108
+109        /*-- Error: input data set missing -------------------------------------------*/
+110        %initTestcase(i_object=boxplot.sas, i_desc=input data set missing)
+46                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_009.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_009.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_009.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_009.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_009.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=345,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+47                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 9 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_009.log".
+      The minimum record length was 0.
+      The maximum record length was 81.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        9.1 (assertLogMsg) =====================================
+113        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report9.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        9.2 (assertEquals) =====================================
+114        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+115
+48                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+116        /*-- Error: invalid x variable -----------------------------------------------*/
+117        %initTestcase(i_object=boxplot.sas, i_desc=invalid x variable)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_010.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_010.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_010.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_010.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_010.log,
+49                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      RECFM=V,LRECL=32767,File Size (bytes)=461,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 9 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_010.log".
+      The minimum record length was 0.
+      The maximum record length was 119.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       10.1 (assertLogMsg) =====================================
+120        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report10.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       10.2 (assertEquals) =====================================
+121        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+50                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+122
+123        /*-- Error: x variable missing -----------------------------------------------*/
+124        %initTestcase(i_object=boxplot.sas, i_desc=x variable missing)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_011.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_011.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_011.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+51                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_011.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_011.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=365,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 9 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_011.log".
+      The minimum record length was 0.
+      The maximum record length was 100.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       11.1 (assertLogMsg) =====================================
+127        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report11.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       11.2 (assertEquals) =====================================
+128        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+52                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+129
+130        /*-- Error: x variable not numeric -------------------------------------------*/
+131        %initTestcase(i_object=boxplot.sas, i_desc=x variable not numeric)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_012.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_012.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+53                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_012.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_012.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_012.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=872,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 21 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_012.log".
+      The minimum record length was 0.
+      The maximum record length was 109.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       12.1 (assertLogMsg) =====================================
+138        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report12.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       12.2 (assertEquals) =====================================
+139        %endTestcase(i_assertLog=0)
+54                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+140
+141        /*-- Error: x variable values not equidistant --------------------------------*/
+142        %initTestcase(i_object=boxplot.sas, i_desc=x variable values not equidistant)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_013.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_013.lst,
+56                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_013.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_013.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_013.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=2565,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 69 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_013.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       13.1 (assertLogMsg) =====================================
+149        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report13.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       13.2 (assertEquals) =====================================
+150        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+151
+152        /*-- Error: x variable has missing values ------------------------------------*/
+153        %initTestcase(i_object=boxplot.sas, i_desc=x variable has missing values)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+59                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_014.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_014.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_014.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_014.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_014.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=2603,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 71 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_014.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       14.1 (assertLogMsg) =====================================
+162        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report14.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+60                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       14.2 (assertEquals) =====================================
+163        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+164
+165        /*-- Error: invalid y variable -----------------------------------------------*/
+166        %initTestcase(i_object=boxplot.sas, i_desc=invalid y variable)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+61                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_015.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_015.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_015.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_015.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_015.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=595,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 14 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_015.log".
+      The minimum record length was 0.
+      The maximum record length was 117.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       15.1 (assertLogMsg) =====================================
+169        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report15.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+62                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       15.2 (assertEquals) =====================================
+170        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+171
+172        /*-- Error: y variable not specified -----------------------------------------*/
+173        %initTestcase(i_object=boxplot.sas, i_desc=y variable not specified)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+63                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_016.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_016.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_016.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_016.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_016.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=505,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 14 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_016.log".
+      The minimum record length was 0.
+      The maximum record length was 102.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+64                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+========================== Check       16.1 (assertLogMsg) =====================================
+176        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report16.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       16.2 (assertEquals) =====================================
+177        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+178
+179        /*-- Error: y variable not numeric -------------------------------------------*/
+180        %initTestcase(i_object=boxplot.sas, i_desc=y variable not numeric)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_017.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_017.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_017.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_017.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_017.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=1268,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+66                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: 28 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_017.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check       17.1 (assertLogMsg) =====================================
+187        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report17.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       17.2 (assertEquals) =====================================
+188        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+189
+190        /*-- Error: invalid group variable -------------------------------------------*/
+67                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+191        %initTestcase(i_object=boxplot.sas, i_desc=invalid group variable)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_018.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_018.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_018.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+68                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_018.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_018.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=595,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 14 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_018.log".
+      The minimum record length was 0.
+      The maximum record length was 117.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       18.1 (assertLogMsg) =====================================
+194        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report18.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       18.2 (assertEquals) =====================================
+195        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+69                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+196
+197        /*-- Error: group variable not specified -------------------------------------*/
+198        %initTestcase(i_object=boxplot.sas, i_desc=group variable not specified)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_019.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_019.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_019.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+70                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_019.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_019.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=517,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 14 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_019.log".
+      The minimum record length was 0.
+      The maximum record length was 102.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       19.1 (assertLogMsg) =====================================
+201        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report19.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       19.2 (assertEquals) =====================================
+202        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+71                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+203
+204        /*-- Error: group variable has only one value --------------------------------*/
+205        %initTestcase(i_object=boxplot.sas, i_desc=group variable has only one value)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+72                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_020.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_020.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_020.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_020.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_020.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=1097,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 31 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_020.log".
+      The minimum record length was 0.
+      The maximum record length was 96.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+73                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+========================== Check       20.1 (assertLogMsg) =====================================
+212        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report20.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       20.2 (assertEquals) =====================================
+213        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+214
+215        /*-- Error: group variable has more than two values -------------------------*/
+216        %initTestcase(i_object=boxplot.sas, i_desc=group variable has more than two values)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_021.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_021.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_021.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+75                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_021.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_021.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=1494,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 38 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_021.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       21.1 (assertLogMsg) =====================================
+228        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report21.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check       21.2 (assertEquals) =====================================
+229        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+76                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+230
+231        /*-- Error: group variable has missing values --------------------------------*/
+232        %initTestcase(i_object=boxplot.sas, i_desc=group variable has missing values)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+77                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_022.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\004_022.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/004_022.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_022.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\004_022.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=1193,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 34 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/004_022.log".
+      The minimum record length was 0.
+      The maximum record length was 99.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       22.1 (assertLogMsg) =====================================
+242        %assertEquals(i_actual=%sysfunc(fileexist(&g_work/report22.pdf)), i_expected=0, i_desc=no report created)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check       22.2 (assertEquals) =====================================
+243        %endTestcase(i_assertLog=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+244
+245        proc datasets lib=work nolist;
+246           delete blood_pressure blood_pressure2 blood_pressure3;
+247        run;
+ 
+NOTE: Deleting WORK.BLOOD_PRESSURE (memtype=DATA).
+NOTE: Deleting WORK.BLOOD_PRESSURE2 (memtype=DATA).
+NOTE: Deleting WORK.BLOOD_PRESSURE3 (memtype=DATA).
+248        quit;
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+249        %endScenario();
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.SCN.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+79                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file WORK._TST_V (memtype=VIEW) was not found, but appears on a DELETE statement.
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+250        /** \endcond */
+ 
+ 
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           2.80 seconds
+      cpu time            2.57 seconds
+ 
+</pre>
+</body>
+</html>

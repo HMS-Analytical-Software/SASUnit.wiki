@@ -1,0 +1,94 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 001 in test scenario 004 (boxplot.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+30         %boxplot(data=testdata.blood_pressure, x=visit, y=sbp, group=med, report=&g_work/report1.pdf)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The data set WORK.DATA1 has 1 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA1 created, with 6 rows and 1 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+8                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 20
+ 
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 30:125
+NOTE: There were 6 observations read from the data set WORK.DATA1.
+NOTE: The data set WORK.DATA1 has 5 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 240 observations read from the data set TESTDATA.BLOOD_PRESSURE.
+NOTE: The data set WORK.DATA2 has 240 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Writing ODS PDF output to DISK destination "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\report1.pdf", printer "PDF".
+ 
+ 
+NOTE: There were 240 observations read from the data set WORK.DATA2.
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+ 
+ 
+NOTE: ODS PDF printed 1 page to C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\report1.pdf.
+NOTE: Table WORK.DATA2 has been dropped.
+NOTE: Table WORK.DATA1 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+31         %assertReport(i_actual=&g_work/report1.pdf, i_expected=,
+32                       i_desc=please compare chart with specification in source code)
+ 
+</pre>
+</body>
+</html>

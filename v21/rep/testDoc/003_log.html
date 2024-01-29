@@ -1,0 +1,1294 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test scenario 003 (asserttext.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+1                                                          The SAS System                           13:55 Tuesday, December 20, 2022
+ 
+NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA.
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M5)
+      Licensed to HMS GMBH STANDARD PACKAGE 64 BIT WINDOWS, Site 70128358.
+NOTE: This session is executing on the X64_10PRO  platform.
+ 
+ 
+ 
+NOTE: Updated analytical products:
+ 
+      SAS/STAT 14.3
+      SAS/ETS 14.3
+      SAS/OR 14.3
+      SAS/IML 14.3
+      SAS/QC 14.3
+ 
+NOTE: Additional host information:
+ 
+ X64_10PRO WIN 10.0.17134  Workstation
+ 
+NOTE: SAS initialization used:
+      real time           0.05 seconds
+      cpu time            0.07 seconds
+ 
+NOTE: The macro _SCENARIO completed compilation without errors.
+      68 instructions 2244 bytes.
+MPRINT(_SCENARIO):   LINESIZE=MAX;
+NOTE: The macro _SETLOG4SASLOGLEVEL completed compilation without errors.
+      59 instructions 1612 bytes.
+NOTE: The macro _ISSUEDEBUGMESSAGE completed compilation without errors.
+      39 instructions 868 bytes.
+MPRINT(_SCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(_SCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(_SCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(_SCENARIO):  ;
+NOTE: The macro _INITERRORHANDLER completed compilation without errors.
+      25 instructions 460 bytes.
+MPRINT(_SCENARIO):  ;
+NOTE: The macro _HANDLEERROR completed compilation without errors.
+      76 instructions 2684 bytes.
+NOTE: The macro _EXISTDIR completed compilation without errors.
+      42 instructions 856 bytes.
+MPRINT(_SCENARIO):   LIBNAME target "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/testdb";
+NOTE: Libref TARGET was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\testdb
+1          /**
+2             \file
+3             \ingroup    SASUNIT_EXAMPLES_TEST
+4
+5             \brief      Test examples for assertText.sas
+6
+7             \version    \$Revision: 559 $
+8             \author     \$Author: klandwich $
+2                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+9             \date       \$Date: 2017-12-18 15:51:42 +0100 (Mo., 18 Dez. 2017) $
+10            \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/tags/v2.1/example/saspgm/asserttext_example_test.sas $
+11            \copyright  Copyright 2010, 2012 HMS Analytical Software GmbH.
+12                        This file is part of SASUnit, the Unit testing framework for SAS(R) programs.
+13                        For terms of usage under the GPL license see included file readme.txt
+14                        or https://sourceforge.net/p/sasunit/wiki/readme.v1.2/.
+15         */ /** \cond */
+16
+17         %initScenario(i_desc=Test examples for assertText.sas);
+NOTE: The macro INITSCENARIO completed compilation without errors.
+      161 instructions 5820 bytes.
+MPRINT(INITSCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO):  ;
+MPRINT(INITSCENARIO):  ;
+NOTE: The macro _READENVMETADATA completed compilation without errors.
+      242 instructions 5600 bytes.
+MPRINT(INITSCENARIO):  ;
+NOTE: The macro _LOADENVIRONMENT completed compilation without errors.
+      247 instructions 8256 bytes.
+NOTE: The macro _NOBS completed compilation without errors.
+      32 instructions 640 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   DATA _null_;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   SET target.tsu;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   call symputx (catt ("G_", substr (tsu_parameterName,5)), trim(tsu_parameterValue), tsu_parameterScope);
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   RUN;
+ 
+NOTE: There were 63 observations read from the data set TARGET.TSU.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _ABSPATH completed compilation without errors.
+      55 instructions 1240 bytes.
+NOTE: The macro _DETECTSYMBOLS completed compilation without errors.
+      23 instructions 548 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME testout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc";
+NOTE: Libref TESTOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME testout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME tempout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc";
+NOTE: Libref TEMPOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc
+3                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME tempout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME testdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+NOTE: Libref TESTDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\dat
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME testdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME refdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+NOTE: Libref REFDATA refers to the same physical library as TESTDATA.
+NOTE: Libref REFDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\dat
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME refdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME doc "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/doc/spec";
+NOTE: The macro _INSERTAUTOCALLPATH completed compilation without errors.
+      68 instructions 1840 bytes.
+NOTE: The macro _ISSUETRACEMESSAGE completed compilation without errors.
+      39 instructions 868 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):   options append=(SASAUTOS=("C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/windows"));
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):   options append=(SASAUTOS=("C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm"));
+NOTE: The macro _OSCMDS completed compilation without errors.
+      119 instructions 4444 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * retrieve dateformat from WINDOWS registry *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Set default if anything goes wrong *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   options noxwait xsync xmin;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   options XWAIT XSYNC NOXMIN;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   data _null_;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   length g_dateformat $40 dateformat $80;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\retrive_dateformat.txt";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   input;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if index (upcase (_INFILE_), "REG_SZ") then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   dateformat = lowcase (scan (_INFILE_,3," "));
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Building SAS-format name from WIN-Dateformat *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Set default for dateformat *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "nldate.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Check if monthname is displayed *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index (dateformat,"mmm")=0) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Check order of day month year *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   index_d=index (dateformat,"d");
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   index_m=index (dateformat,"m");
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   index_y=index (dateformat,"y");
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index_y &lt; index_m) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index_d &lt; index_m) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "yyddmm10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   else do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "yymmdd10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   else do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index_d &gt; index_m) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "mmddyy10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   else do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "ddmmyy10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+4                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   call symputx ("G_DATEFORMAT", trim (g_dateformat));
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   run;
+ 
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\retrive_dateformat.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\retrive_dateformat.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=91,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 4 records were read from the infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\retrive_dateformat.txt".
+      The minimum record length was 0.
+      The maximum record length was 45.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(INITSCENARIO._LOADENVIRONMENT._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):  ;
+MPRINT(_LOADENVIRONMENT):   OPTIONS SOURCE SOURCE2 NOTES MAUTOSOURCE LINESIZE=MAX NOQUOTELENMAX NOMPRINT NOMLOGIC
+GLOBAL G_ASSERTLOGGER App.Program.SASUnitScenario.Asserts
+GLOBAL G_ASSERTTEXTCOMPRESSBLANKS /W
+GLOBAL G_ASSERTTEXTIGNORECASE /C
+GLOBAL G_AUTOEXEC
+GLOBAL G_CASLOGFILE
+GLOBAL G_COPYDIR xcopy /E /I /Y
+GLOBAL G_CROSSREF 1
+GLOBAL G_CROSSREFSASUNIT 1
+GLOBAL G_CURRENTLOGGER App.Program.SASUnitScenario
+GLOBAL G_CURRENTLOGLEVEL DEBUG
+GLOBAL G_DATEFORMAT ddmmyy10.
+GLOBAL G_DBVERSION 2.1
+GLOBAL G_DIRMACRO _dir
+GLOBAL G_DOC C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/doc/spec
+GLOBAL G_ENDCOMMAND
+GLOBAL G_ERROR ERROR
+GLOBAL G_ERROR_CODE
+GLOBAL G_ERROR_MACRO
+GLOBAL G_ERROR_MSG
+GLOBAL G_INFILE_OPTIONS IGNOREDOSEOF
+GLOBAL G_INSCENARIO 0
+GLOBAL G_INTESTCALL 0
+GLOBAL G_INTESTCASE 0
+GLOBAL G_LANGUAGE en
+GLOBAL G_LASTINIT 1987163702.461
+GLOBAL G_LOG4SASASSERTLOGGER App.Program.SASUnitScenario.Asserts
+GLOBAL G_LOG4SASASSERTLOGLEVEL INFO
+GLOBAL G_LOG4SASSCENARIOLOGGER App.Program.SASUnitScenario
+GLOBAL G_LOG4SASSCENARIOLOGLEVEL INFO
+GLOBAL G_LOG4SASSUITELOGGER App.Program.SASUnit
+5                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+GLOBAL G_LOG4SASSUITELOGLEVEL INFO
+GLOBAL G_LOGFILE
+GLOBAL G_LOGFOLDER C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/logs
+GLOBAL G_MAKEDIR md
+GLOBAL G_NOTE NOTE
+GLOBAL G_OSCMDFILESUFFIX cmd
+GLOBAL G_OSENCODING PCOEM850
+GLOBAL G_OVERWRITE 1
+GLOBAL G_PRINTFILE
+GLOBAL G_PROJECT SASUnit Examples
+GLOBAL G_PROJECT_BIN C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example/bin
+GLOBAL G_REFDATA C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat
+GLOBAL G_REMOVEDIR rd /S /Q
+GLOBAL G_REPORTFOLDER C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc
+GLOBAL G_REP_ENCODING UTF8
+GLOBAL G_RESOURCEFOLDER C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows/resources
+GLOBAL G_ROOT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example
+GLOBAL G_RUNENVIRONMENT SASUNIT_DMS
+GLOBAL G_RUNMODE SASUNIT_BATCH
+GLOBAL G_RUNNINGPROGRAM asserttext_example_test.sas
+GLOBAL G_RUNNINGPROGRAMFULLNAME C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm/asserttext_example_test.sas
+GLOBAL G_SASAUTOS C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm
+GLOBAL G_SASAUTOS0 C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm
+GLOBAL G_SASAUTOS1
+GLOBAL G_SASAUTOS10
+GLOBAL G_SASAUTOS11
+GLOBAL G_SASAUTOS12
+GLOBAL G_SASAUTOS13
+GLOBAL G_SASAUTOS14
+GLOBAL G_SASAUTOS15
+GLOBAL G_SASAUTOS16
+GLOBAL G_SASAUTOS17
+GLOBAL G_SASAUTOS18
+GLOBAL G_SASAUTOS19
+GLOBAL G_SASAUTOS2
+GLOBAL G_SASAUTOS20
+GLOBAL G_SASAUTOS21
+GLOBAL G_SASAUTOS22
+GLOBAL G_SASAUTOS23
+GLOBAL G_SASAUTOS24
+GLOBAL G_SASAUTOS25
+GLOBAL G_SASAUTOS26
+GLOBAL G_SASAUTOS27
+GLOBAL G_SASAUTOS28
+GLOBAL G_SASAUTOS29
+GLOBAL G_SASAUTOS3
+GLOBAL G_SASAUTOS4
+GLOBAL G_SASAUTOS5
+GLOBAL G_SASAUTOS6
+GLOBAL G_SASAUTOS7
+GLOBAL G_SASAUTOS8
+GLOBAL G_SASAUTOS9
+GLOBAL G_SASCFG C:/Program Files/SASHome2/SASFoundation/9.4/nls/en/sasv9.cfg
+GLOBAL G_SASSTART "C:\Program Files\SASHome2\SASFoundation\9.4/sas.exe"
+GLOBAL G_SASUNIT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit
+GLOBAL G_SASUNITROOT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows
+GLOBAL G_SASUNIT_OS C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/windows
+GLOBAL G_SASUSER
+6                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+GLOBAL G_SCENARIOLOGGER App.Program.SASUnitScenario
+GLOBAL G_SCNID
+GLOBAL G_SCNLOGFOLDER C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs
+GLOBAL G_SPLASH -nosplash
+GLOBAL G_TARGET C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/testdb
+GLOBAL G_TESTCOVERAGE 1
+GLOBAL G_TESTDATA C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat
+GLOBAL G_TESTOUT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc
+GLOBAL G_VERBOSE 0
+GLOBAL G_WARNING WARNING
+GLOBAL G_WORK C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_
+GLOBAL G_XCMD XCMD
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Fileref _CUR_SCN has been deassigned.
+NOTE: 1 row was updated in TARGET.SCN.
+ 
+NOTE: No rows were deleted from TARGET.CAS.
+ 
+NOTE: No rows were deleted from TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/_nls.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\_nls.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=24200,
+      Last Modified=20. Dezember 2022 13.52 Uhr,
+      Create Time=20. Dezember 2022 13.52 Uhr
+ 
+NOTE: 748 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/_nls.txt".
+      The minimum record length was 9.
+      The maximum record length was 127.
+NOTE: The data set WORK.NLS has 724 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+NOTE: There were 362 observations read from the data set WORK.NLS.
+      WHERE language='EN';
+ 
+NOTE: CALL EXECUTE routine executed successfully, but no SAS statements were generated.
+NOTE: Deleting WORK.NLS (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+7                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+18
+19         %MACRO _createtestfiles;
+20            DATA _NULL_;
+21               FILE "&g_work./text1.txt";
+22               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt";
+23               PUT "ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo";
+24               PUT "dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+25               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut";
+26               PUT "labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores";
+27               PUT "et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+28            RUN;
+29
+30            DATA _NULL_;
+31               FILE "&g_work./text1_copy.txt";
+32               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt";
+33               PUT "ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo";
+34               PUT "dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+35               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut";
+36               PUT "labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores";
+37               PUT "et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+38            RUN;
+39
+40            DATA _NULL_;
+41               FILE "&g_work./text2.txt";
+42               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt";
+43               PUT "ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo";
+44               PUT "dolores blub ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+45               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut";
+46               PUT "labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores";
+47               PUT "et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+48            RUN;
+49
+50            DATA _NULL_;
+51               FILE "&g_work./text3.txt";
+52               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt";
+53               PUT "ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo";
+54               PUT "Dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+55               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut";
+56               PUT "labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores";
+57               PUT "et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+58            RUN;
+59
+60            DATA _NULL_;
+61               FILE "&g_work./text1_blanks.txt";
+62               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt";
+63               PUT "ut labore et dolore  magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo";
+64               PUT "dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+65               PUT "Lorem ipsum dolor sit amet,  consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut";
+66               PUT "labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores";
+67               PUT "et ea rebum. Stet clita kasd gubergren,  no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+68            RUN;
+69
+70            DATA _NULL_;
+8                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+71               FILE "&g_work./text1.bat";
+72               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt";
+73               PUT "ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo";
+74               PUT "dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+75               PUT "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut";
+76               PUT "labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores";
+77               PUT "et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+78            RUN;
+79         %MEND _createtestfiles;
+80
+81         %MACRO _adaptToOS;
+82            %GLOBAL
+83               assertText_script
+84               assertText_CompTool
+85               assertText_OS
+86               assertText_mod1
+87               assertText_mod2
+88               assertText_work1
+89               assertText_work2
+90            ;
+91            /* Prepare macro variables to adapt to OS specific test */
+92            %IF %LOWCASE(%SYSGET(SASUNIT_HOST_OS)) EQ windows %THEN %DO;
+93               %LET assertText_script        =%sysfunc(translate(&g_sasunit_os.\assertText_fc.cmd,\,/));
+94               %LET assertText_CompTool      =fc;
+95               %LET assertText_OS            =Windows;
+96               %LET assertText_mod1          =/C;
+97               %LET assertText_mod2          =/W;
+98               %LET assertText_work1         =%sysfunc(translate(&g_work.\text1.txt,\,/));
+99               %LET assertText_work2         =%sysfunc(translate(&g_work.\text2.txt,\,/));
+100           %END;
+101           %ELSE %IF %LOWCASE(%SYSGET(SASUNIT_HOST_OS)) EQ linux %THEN %DO;
+102              %LET assertText_script        =%_abspath(&g_sasunit_os.,assertText_diff.sh);
+103              %LET assertText_CompTool      =diff;
+104              %LET assertText_OS            =Linux;
+105              %LET assertText_mod1          =-i;
+106              %LET assertText_mod2          =-b;
+107              %LET assertText_work1         =%_abspath(&g_work.,text1.txt);
+108              %LET assertText_work2         =%_abspath(&g_work.,text2.txt);
+109           %END;
+110        %MEND _adaptToOS;
+111
+112        /* create test files */
+113        %_createtestfiles;
+ 
+NOTE: The file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 6 records were written to the file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1.txt".
+      The minimum record length was 95.
+      The maximum record length was 103.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+9                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: The file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1_copy.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1_copy.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 6 records were written to the file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1_copy.txt".
+      The minimum record length was 95.
+      The maximum record length was 103.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text2.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text2.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 6 records were written to the file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text2.txt".
+      The minimum record length was 95.
+      The maximum record length was 105.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text3.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text3.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 6 records were written to the file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text3.txt".
+      The minimum record length was 95.
+      The maximum record length was 103.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1_blanks.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1_blanks.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 6 records were written to the file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1_blanks.txt".
+      The minimum record length was 95.
+      The maximum record length was 103.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+10                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+ 
+NOTE: The file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1.bat" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.bat,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 6 records were written to the file "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1.bat".
+      The minimum record length was 95.
+      The maximum record length was 103.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+114        %_adaptToOS;
+115
+116        %let scnid = %substr(00&g_scnid,%length(&g_scnid));
+117
+118        /* test case 1 ------------------------------------ */
+119        %initTestcase(
+120                     i_object   = asserttext.sas
+121                    ,i_desc     = Specific tests with modifiers for &assertText_OS. compare tool &assertText_CompTool.
+122           )
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+11                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/003_001.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\003_001.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/003_001.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+124
+125           %assertText(i_script            =&assertText_script.
+126                      ,i_expected          =&assertText_work1.
+127                      ,i_actual            =&g_work./text3.txt
+128                      ,i_expected_shell_rc =1
+129                      ,i_modifier          =
+130                      ,i_desc              =%str(Files do not match, one letter in different case. Difference is expected so test case will succeed.)
+131                      );
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt,
+      RECFM=N,LRECL=1048576,File Size (bytes)=598,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_001_asserttext/_text_exp.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_001_asserttext\_text_exp.txt,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+12                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text3.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text3.txt,
+      RECFM=N,LRECL=1048576,File Size (bytes)=598,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_001_asserttext/_text_act.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_001_asserttext\_text_act.txt,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+------&gt;
+ASSERTTEXT I_ACTUAL C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text3.txt
+ASSERTTEXT I_DESC Files do not match, one letter in different case. Difference is expected so test case will succeed.
+ASSERTTEXT I_EXPECTED C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt
+ASSERTTEXT I_EXPECTED_SHELL_RC 1
+ASSERTTEXT I_MODIFIER
+ASSERTTEXT I_SCRIPT C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd
+ASSERTTEXT I_THRESHOLD 1
+ASSERTTEXT L_ACTUAL "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text3.txt"
+ASSERTTEXT L_CASID 1
+ASSERTTEXT L_CMDFILE
+ASSERTTEXT L_DIFF_FILE "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_001_asserttext\_text_diff.txt"
+ASSERTTEXT L_ERRMSG
+ASSERTTEXT L_EXPECTED "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt"
+ASSERTTEXT L_MACNAME ASSERTTEXT
+ASSERTTEXT L_PATH C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_001_asserttext
+ASSERTTEXT L_RC HUGO
+ASSERTTEXT L_RESULT 2
+ASSERTTEXT L_SCRIPT "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd"
+ASSERTTEXT L_TSTID 1
+------&gt;&gt;
+ASSERTTEXT I_ACTUAL C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text3.txt
+ASSERTTEXT I_DESC Files do not match, one letter in different case. Difference is expected so test case will succeed.
+ASSERTTEXT I_EXPECTED C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt
+ASSERTTEXT I_EXPECTED_SHELL_RC 1
+ASSERTTEXT I_MODIFIER
+ASSERTTEXT I_SCRIPT C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd
+ASSERTTEXT I_THRESHOLD 1
+ASSERTTEXT L_ACTUAL "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text3.txt"
+ASSERTTEXT L_CASID 1
+ASSERTTEXT L_CMDFILE
+ASSERTTEXT L_DIFF_FILE "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_001_asserttext\_text_diff.txt"
+ASSERTTEXT L_ERRMSG
+ASSERTTEXT L_EXPECTED "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt"
+ASSERTTEXT L_MACNAME ASSERTTEXT
+ASSERTTEXT L_PATH C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_001_asserttext
+ASSERTTEXT L_RC 1
+ASSERTTEXT L_RESULT 2
+13                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ASSERTTEXT L_SCRIPT "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd"
+ASSERTTEXT L_TSTID 1
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.1 (assertText) =====================================
+132
+133           %assertText(i_script            =&assertText_script.
+134                      ,i_expected          =&assertText_work1.
+135                      ,i_actual            =&g_work./text3.txt
+136                      ,i_expected_shell_rc =0
+137                      ,i_modifier          =&assertText_mod1.
+138                      ,i_desc              =%str(Files do not match, one letter in different case, but &assertText_mod1. modifier used -&gt; Comparision is OK)
+139                      );
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt,
+      RECFM=N,LRECL=1048576,File Size (bytes)=598,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_002_asserttext/_text_exp.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_002_asserttext\_text_exp.txt,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+14                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text3.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text3.txt,
+      RECFM=N,LRECL=1048576,File Size (bytes)=598,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_002_asserttext/_text_act.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_002_asserttext\_text_act.txt,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+------&gt;
+ASSERTTEXT I_ACTUAL C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text3.txt
+ASSERTTEXT I_DESC Files do not match, one letter in different case, but /C modifier used -&gt; Comparision is OK
+ASSERTTEXT I_EXPECTED C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt
+ASSERTTEXT I_EXPECTED_SHELL_RC 0
+ASSERTTEXT I_MODIFIER /C
+ASSERTTEXT I_SCRIPT C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd
+ASSERTTEXT I_THRESHOLD 1
+ASSERTTEXT L_ACTUAL "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text3.txt"
+ASSERTTEXT L_CASID 1
+ASSERTTEXT L_CMDFILE
+ASSERTTEXT L_DIFF_FILE "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_002_asserttext\_text_diff.txt"
+ASSERTTEXT L_ERRMSG
+ASSERTTEXT L_EXPECTED "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt"
+ASSERTTEXT L_MACNAME ASSERTTEXT
+ASSERTTEXT L_PATH C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_002_asserttext
+ASSERTTEXT L_RC HUGO
+ASSERTTEXT L_RESULT 2
+ASSERTTEXT L_SCRIPT "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd"
+ASSERTTEXT L_TSTID 2
+------&gt;&gt;
+ASSERTTEXT I_ACTUAL C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text3.txt
+ASSERTTEXT I_DESC Files do not match, one letter in different case, but /C modifier used -&gt; Comparision is OK
+ASSERTTEXT I_EXPECTED C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt
+ASSERTTEXT I_EXPECTED_SHELL_RC 0
+ASSERTTEXT I_MODIFIER /C
+ASSERTTEXT I_SCRIPT C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd
+ASSERTTEXT I_THRESHOLD 1
+ASSERTTEXT L_ACTUAL "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text3.txt"
+ASSERTTEXT L_CASID 1
+ASSERTTEXT L_CMDFILE
+ASSERTTEXT L_DIFF_FILE "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_002_asserttext\_text_diff.txt"
+ASSERTTEXT L_ERRMSG
+ASSERTTEXT L_EXPECTED "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt"
+ASSERTTEXT L_MACNAME ASSERTTEXT
+15                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ASSERTTEXT L_PATH C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_002_asserttext
+ASSERTTEXT L_RC 0
+ASSERTTEXT L_RESULT 2
+ASSERTTEXT L_SCRIPT "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd"
+ASSERTTEXT L_TSTID 2
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.2 (assertText) =====================================
+140
+141           %assertText(i_script            =&assertText_script.
+142                      ,i_expected          =&assertText_work1.
+143                      ,i_actual            =&g_work./text1_blanks.txt
+144                      ,i_expected_shell_rc =1
+145                      ,i_modifier          =
+146                      ,i_desc              =%str(Files do not match, since extra blanks in text)
+147                      );
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt,
+      RECFM=N,LRECL=1048576,File Size (bytes)=598,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_003_asserttext/_text_exp.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_003_asserttext\_text_exp.txt,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+16                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1_blanks.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1_blanks.txt,
+      RECFM=N,LRECL=1048576,File Size (bytes)=601,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_003_asserttext/_text_act.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_003_asserttext\_text_act.txt,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+------&gt;
+ASSERTTEXT I_ACTUAL C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1_blanks.txt
+ASSERTTEXT I_DESC Files do not match, since extra blanks in text
+ASSERTTEXT I_EXPECTED C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt
+ASSERTTEXT I_EXPECTED_SHELL_RC 1
+ASSERTTEXT I_MODIFIER
+ASSERTTEXT I_SCRIPT C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd
+ASSERTTEXT I_THRESHOLD 1
+ASSERTTEXT L_ACTUAL "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1_blanks.txt"
+ASSERTTEXT L_CASID 1
+ASSERTTEXT L_CMDFILE
+ASSERTTEXT L_DIFF_FILE "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_003_asserttext\_text_diff.txt"
+ASSERTTEXT L_ERRMSG
+ASSERTTEXT L_EXPECTED "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt"
+ASSERTTEXT L_MACNAME ASSERTTEXT
+ASSERTTEXT L_PATH C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_003_asserttext
+ASSERTTEXT L_RC HUGO
+ASSERTTEXT L_RESULT 2
+ASSERTTEXT L_SCRIPT "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd"
+ASSERTTEXT L_TSTID 3
+------&gt;&gt;
+ASSERTTEXT I_ACTUAL C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1_blanks.txt
+ASSERTTEXT I_DESC Files do not match, since extra blanks in text
+ASSERTTEXT I_EXPECTED C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt
+ASSERTTEXT I_EXPECTED_SHELL_RC 1
+ASSERTTEXT I_MODIFIER
+ASSERTTEXT I_SCRIPT C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd
+ASSERTTEXT I_THRESHOLD 1
+ASSERTTEXT L_ACTUAL "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1_blanks.txt"
+ASSERTTEXT L_CASID 1
+ASSERTTEXT L_CMDFILE
+ASSERTTEXT L_DIFF_FILE "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_003_asserttext\_text_diff.txt"
+17                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ASSERTTEXT L_ERRMSG
+ASSERTTEXT L_EXPECTED "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt"
+ASSERTTEXT L_MACNAME ASSERTTEXT
+ASSERTTEXT L_PATH C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_003_asserttext
+ASSERTTEXT L_RC 1
+ASSERTTEXT L_RESULT 2
+ASSERTTEXT L_SCRIPT "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd"
+ASSERTTEXT L_TSTID 3
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.3 (assertText) =====================================
+148
+149           %assertText(i_script            =&assertText_script.
+150                      ,i_expected          =&assertText_work1.
+151                      ,i_actual            =&g_work./text1_blanks.txt
+152                      ,i_expected_shell_rc =0
+153                      ,i_modifier          =&assertText_mod2.
+154                      ,i_desc              =%str(Files do match, extra blanks in text, but compress blanks modifier &assertText_mod2. used)
+155                      );
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt,
+      RECFM=N,LRECL=1048576,File Size (bytes)=598,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_004_asserttext/_text_exp.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_004_asserttext\_text_exp.txt,
+18                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1_blanks.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1_blanks.txt,
+      RECFM=N,LRECL=1048576,File Size (bytes)=601,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_004_asserttext/_text_act.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_004_asserttext\_text_act.txt,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+------&gt;
+ASSERTTEXT I_ACTUAL C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1_blanks.txt
+ASSERTTEXT I_DESC Files do match, extra blanks in text, but compress blanks modifier /W used
+ASSERTTEXT I_EXPECTED C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt
+ASSERTTEXT I_EXPECTED_SHELL_RC 0
+ASSERTTEXT I_MODIFIER /W
+ASSERTTEXT I_SCRIPT C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd
+ASSERTTEXT I_THRESHOLD 1
+ASSERTTEXT L_ACTUAL "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1_blanks.txt"
+ASSERTTEXT L_CASID 1
+ASSERTTEXT L_CMDFILE
+ASSERTTEXT L_DIFF_FILE "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_004_asserttext\_text_diff.txt"
+ASSERTTEXT L_ERRMSG
+ASSERTTEXT L_EXPECTED "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt"
+ASSERTTEXT L_MACNAME ASSERTTEXT
+ASSERTTEXT L_PATH C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_004_asserttext
+ASSERTTEXT L_RC HUGO
+ASSERTTEXT L_RESULT 2
+ASSERTTEXT L_SCRIPT "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd"
+ASSERTTEXT L_TSTID 4
+------&gt;&gt;
+ASSERTTEXT I_ACTUAL C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1_blanks.txt
+ASSERTTEXT I_DESC Files do match, extra blanks in text, but compress blanks modifier /W used
+ASSERTTEXT I_EXPECTED C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt
+ASSERTTEXT I_EXPECTED_SHELL_RC 0
+ASSERTTEXT I_MODIFIER /W
+ASSERTTEXT I_SCRIPT C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd
+ASSERTTEXT I_THRESHOLD 1
+ASSERTTEXT L_ACTUAL "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1_blanks.txt"
+19                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ASSERTTEXT L_CASID 1
+ASSERTTEXT L_CMDFILE
+ASSERTTEXT L_DIFF_FILE "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_004_asserttext\_text_diff.txt"
+ASSERTTEXT L_ERRMSG
+ASSERTTEXT L_EXPECTED "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt"
+ASSERTTEXT L_MACNAME ASSERTTEXT
+ASSERTTEXT L_PATH C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_004_asserttext
+ASSERTTEXT L_RC 0
+ASSERTTEXT L_RESULT 2
+ASSERTTEXT L_SCRIPT "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd"
+ASSERTTEXT L_TSTID 4
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.4 (assertText) =====================================
+156
+157           %assertText(i_script            =&assertText_script.
+158                      ,i_expected          =&assertText_work1.
+159                      ,i_actual            =&g_work./text1.bat
+160                      ,i_expected_shell_rc =0
+161                      ,i_modifier          =&assertText_mod2.
+162                      ,i_desc              =%str(Files do match, extra blanks in text, but compress blanks modifier &assertText_mod2. used)
+163                      );
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt,
+      RECFM=N,LRECL=1048576,File Size (bytes)=598,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+20                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_005_asserttext/_text_exp.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_005_asserttext\_text_exp.txt,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1.bat" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.bat,
+      RECFM=N,LRECL=1048576,File Size (bytes)=598,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: UNBUFFERED is the default with RECFM=N.
+NOTE: The file "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_005_asserttext/_text_act.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_005_asserttext\_text_act.txt,
+      RECFM=N,LRECL=32768,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+------&gt;
+ASSERTTEXT I_ACTUAL C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1.bat
+ASSERTTEXT I_DESC Files do match, extra blanks in text, but compress blanks modifier /W used
+ASSERTTEXT I_EXPECTED C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt
+ASSERTTEXT I_EXPECTED_SHELL_RC 0
+ASSERTTEXT I_MODIFIER /W
+ASSERTTEXT I_SCRIPT C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd
+ASSERTTEXT I_THRESHOLD 1
+ASSERTTEXT L_ACTUAL "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.bat"
+ASSERTTEXT L_CASID 1
+ASSERTTEXT L_CMDFILE
+ASSERTTEXT L_DIFF_FILE "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_005_asserttext\_text_diff.txt"
+ASSERTTEXT L_ERRMSG
+ASSERTTEXT L_EXPECTED "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt"
+ASSERTTEXT L_MACNAME ASSERTTEXT
+ASSERTTEXT L_PATH C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_005_asserttext
+ASSERTTEXT L_RC HUGO
+ASSERTTEXT L_RESULT 2
+ASSERTTEXT L_SCRIPT "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd"
+ASSERTTEXT L_TSTID 5
+------&gt;&gt;
+ASSERTTEXT I_ACTUAL C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_/text1.bat
+ASSERTTEXT I_DESC Files do match, extra blanks in text, but compress blanks modifier /W used
+ASSERTTEXT I_EXPECTED C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt
+ASSERTTEXT I_EXPECTED_SHELL_RC 0
+ASSERTTEXT I_MODIFIER /W
+21                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ASSERTTEXT I_SCRIPT C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd
+ASSERTTEXT I_THRESHOLD 1
+ASSERTTEXT L_ACTUAL "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.bat"
+ASSERTTEXT L_CASID 1
+ASSERTTEXT L_CMDFILE
+ASSERTTEXT L_DIFF_FILE "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_003_001_005_asserttext\_text_diff.txt"
+ASSERTTEXT L_ERRMSG
+ASSERTTEXT L_EXPECTED "C:\WINDOWS\TEMP\SAS Temporary Files\_TD1412_HD1PCMS0240_\text1.txt"
+ASSERTTEXT L_MACNAME ASSERTTEXT
+ASSERTTEXT L_PATH C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc/_003_001_005_asserttext
+ASSERTTEXT L_RC 0
+ASSERTTEXT L_RESULT 2
+ASSERTTEXT L_SCRIPT "C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\windows\assertText_fc.cmd"
+ASSERTTEXT L_TSTID 5
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.5 (assertText) =====================================
+164
+165           %assertLog (i_errors=0, i_warnings=0);
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/003_001.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\003_001.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=171,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 7 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/003_001.log".
+      The minimum record length was 0.
+      The maximum record length was 50.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+22                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.6 (assertLog) =====================================
+166        %endTestcase();
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+167
+168        %endScenario();
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.SCN.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: The file WORK._TST_V (memtype=VIEW) was not found, but appears on a DELETE statement.
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+169        /** \endcond */
+ 
+ 
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           0.64 seconds
+      cpu time            0.49 seconds
+ 
+</pre>
+</body>
+</html>

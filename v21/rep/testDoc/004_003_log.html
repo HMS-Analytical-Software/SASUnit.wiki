@@ -1,0 +1,109 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 003 in test scenario 004 (boxplot.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+42         data work.blood_pressure;
+43            set testdata.blood_pressure;
+44            output;
+45            sbp=.;
+46            output;
+47         run;
+ 
+NOTE: There were 240 observations read from the data set TESTDATA.BLOOD_PRESSURE.
+NOTE: The data set WORK.BLOOD_PRESSURE has 480 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+48         %boxplot(data=blood_pressure, x=visit, y=sbp, group=med, report=&g_work/report3.pdf)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The data set WORK.DATA7 has 1 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA7 created, with 6 rows and 1 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+19                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 20
+ 
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 48:125
+NOTE: There were 6 observations read from the data set WORK.DATA7.
+NOTE: The data set WORK.DATA7 has 5 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 480 observations read from the data set WORK.BLOOD_PRESSURE.
+NOTE: The data set WORK.DATA8 has 480 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Writing ODS PDF output to DISK destination "C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\report3.pdf", printer "PDF".
+ 
+NOTE: 240 observation(s) contained a MISSING value for the SBP * Visit = Med request.
+ 
+NOTE: There were 480 observations read from the data set WORK.DATA8.
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+ 
+ 
+NOTE: ODS PDF printed 1 page to C:\WINDOWS\TEMP\SAS Temporary Files\_TD16152_HD1PCMS0240_\report3.pdf.
+NOTE: Table WORK.DATA8 has been dropped.
+NOTE: Table WORK.DATA7 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+49         %assertReport(i_actual=&g_work/report3.pdf, i_expected=&g_refdata/boxplot1.pdf,
+50                       i_desc=%str(please compare the two charts, no changes produced by missing values in the y variable))
+ 
+</pre>
+</body>
+</html>

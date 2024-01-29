@@ -1,0 +1,143 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 001 in test scenario 008 (generate.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+32
+33         /* assign two temporary librefs */
+34         %_mkdir(&g_work/test1)
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+35         libname test1 "&g_work/test1";
+NOTE: Libref TEST1 was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\WINDOWS\TEMP\SAS Temporary Files\_TD14892_HD1PCMS0240_\test1
+36         %_mkdir(&g_work/test2)
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+37         libname test2 "&g_work/test2";
+NOTE: Libref TEST2 was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\WINDOWS\TEMP\SAS Temporary Files\_TD14892_HD1PCMS0240_\test2
+38
+8                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 20
+ 
+39         proc sort data=sashelp.class out=test2.class1 (label="Dataset for sex=F (9 observations)");
+40            by sex;
+41            where sex='F';
+42         run;
+ 
+NOTE: There were 9 observations read from the data set SASHELP.CLASS.
+      WHERE sex='F';
+NOTE: The data set TEST2.CLASS1 has 9 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+43         proc sort data=sashelp.class out=test2.class2 (label="Dataset for sex=M (10 observations)");
+44            by sex;
+45            where sex='M';
+46         run;
+ 
+NOTE: There were 10 observations read from the data set SASHELP.CLASS.
+      WHERE sex='M';
+NOTE: The data set TEST2.CLASS2 has 10 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+47
+48         %generate(data=sashelp.class, by=sex, out=test1.class)
+ 
+NOTE: The data set WORK.DATA1 has 1 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The data set WORK.DATA2 has 1 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.DATA1 has 19 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 19 observations read from the data set WORK.DATA1.
+NOTE: The data set WORK.DATA2 has 2 observations and 3 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+9                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 20
+ 
+ 
+NOTE: There were 1 observations read from the data set WORK.DATA2.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 2 observations read from the data set WORK.DATA2.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 19 observations read from the data set WORK.DATA1.
+NOTE: The data set TEST1.CLASS1 has 9 observations and 5 variables.
+NOTE: The data set TEST1.CLASS2 has 10 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: Deleting WORK.DATA1 (memtype=DATA).
+NOTE: Deleting WORK.DATA2 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+49         %endTestcall()
+ 
+</pre>
+</body>
+</html>

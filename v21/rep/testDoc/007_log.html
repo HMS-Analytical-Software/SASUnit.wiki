@@ -1,0 +1,1884 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test scenario 007 (basedatasets.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 0 
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+1                                                          The SAS System                           13:55 Tuesday, December 20, 2022
+ 
+NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA.
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M5)
+      Licensed to HMS GMBH STANDARD PACKAGE 64 BIT WINDOWS, Site 70128358.
+NOTE: This session is executing on the X64_10PRO  platform.
+ 
+ 
+ 
+NOTE: Updated analytical products:
+ 
+      SAS/STAT 14.3
+      SAS/ETS 14.3
+      SAS/OR 14.3
+      SAS/IML 14.3
+      SAS/QC 14.3
+ 
+NOTE: Additional host information:
+ 
+ X64_10PRO WIN 10.0.17134  Workstation
+ 
+NOTE: SAS initialization used:
+      real time           0.05 seconds
+      cpu time            0.07 seconds
+ 
+NOTE: The macro _SCENARIO completed compilation without errors.
+      68 instructions 2244 bytes.
+MPRINT(_SCENARIO):   LINESIZE=MAX;
+NOTE: The macro _SETLOG4SASLOGLEVEL completed compilation without errors.
+      59 instructions 1612 bytes.
+NOTE: The macro _ISSUEDEBUGMESSAGE completed compilation without errors.
+      39 instructions 868 bytes.
+MPRINT(_SCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(_SCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(_SCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(_SCENARIO):  ;
+NOTE: The macro _INITERRORHANDLER completed compilation without errors.
+      25 instructions 460 bytes.
+MPRINT(_SCENARIO):  ;
+NOTE: The macro _HANDLEERROR completed compilation without errors.
+      76 instructions 2684 bytes.
+NOTE: The macro _EXISTDIR completed compilation without errors.
+      42 instructions 856 bytes.
+MPRINT(_SCENARIO):   LIBNAME target "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/testdb";
+NOTE: Libref TARGET was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\testdb
+1          /**
+2             \file
+3             \ingroup    SASUNIT_EXAMPLES_TEST
+4
+5             \brief      Tests for buildlng a database
+6
+7                      Example for a test scenario with the following features:
+8                      - Creating three tables for bulding up a sample database.
+2                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+9                      - These are the created tables:
+10                        - Customer\n Table containing 5 customers.\n Variables are CustomerNumber and CustomerName.\n
+11                          Primary key ist CustomerNumber.
+12                        - Contracts\n Table containing 8 contracts.\n Variales are ContractNumer and ContractType.\n
+13                          Primary key is ContractNumber. ContractType should range from 1 to 3.
+14                        - CustomerContracts\n Table mapping contracts to customers.\n Variables are CustomerNumber and ContractNumber.\n
+15                          Primary key ist ContractNumber and CustomerNumber.
+16                     - All foreign key relations are checked
+17                     - A combined dataset is created
+18                        - Combined datasets should containg 8 rows.\n Primary key is ContractNumber and CustomerNumber.
+19                        - Checking if there are customers without contracts and vice versa.
+20
+21            \version    \$Revision: 540 $
+22            \author     \$Author: klandwich $
+23            \date       \$Date: 2017-10-31 10:50:14 +0100 (Di., 31 Okt. 2017) $
+24
+25            \sa         For further information please refer to https://sourceforge.net/p/sasunit/wiki/User%27s%20Guide/
+26                        Here you can find the SASUnit documentation, release notes and license information.
+27            \sa         \$HeadURL: https://svn.code.sf.net/p/sasunit/code/tags/v2.1/example/saspgm/database_test.sas $
+28            \copyright  This file is part of SASUnit, the Unit testing framework for SAS(R) programs.
+29                        For copyright information and terms of usage under the GPL license see included file readme.txt
+30                        or https://sourceforge.net/p/sasunit/wiki/readme/.
+31
+32         */ /** \cond */
+33
+34         %initScenario(i_desc=Tests for building a database);
+NOTE: The macro INITSCENARIO completed compilation without errors.
+      161 instructions 5820 bytes.
+MPRINT(INITSCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO):  ;
+MPRINT(INITSCENARIO):  ;
+NOTE: The macro _READENVMETADATA completed compilation without errors.
+      242 instructions 5600 bytes.
+MPRINT(INITSCENARIO):  ;
+NOTE: The macro _LOADENVIRONMENT completed compilation without errors.
+      247 instructions 8256 bytes.
+NOTE: The macro _NOBS completed compilation without errors.
+      32 instructions 640 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   DATA _null_;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   SET target.tsu;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   call symputx (catt ("G_", substr (tsu_parameterName,5)), trim(tsu_parameterValue), tsu_parameterScope);
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   RUN;
+ 
+NOTE: There were 63 observations read from the data set TARGET.TSU.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+3                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: The macro _ABSPATH completed compilation without errors.
+      55 instructions 1240 bytes.
+NOTE: The macro _DETECTSYMBOLS completed compilation without errors.
+      23 instructions 548 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME testout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc";
+NOTE: Libref TESTOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME testout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME tempout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc";
+NOTE: Libref TEMPOUT was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME tempout "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/tempDoc";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME testdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+NOTE: Libref TESTDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\dat
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME testdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   LIBNAME refdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+NOTE: Libref REFDATA refers to the same physical library as TESTDATA.
+NOTE: Libref REFDATA was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\dat
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME refdata "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat";
+MPRINT(INITSCENARIO._LOADENVIRONMENT):   FILENAME doc "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/doc/spec";
+NOTE: The macro _INSERTAUTOCALLPATH completed compilation without errors.
+      68 instructions 1840 bytes.
+NOTE: The macro _ISSUETRACEMESSAGE completed compilation without errors.
+      39 instructions 868 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):   options append=(SASAUTOS=("C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/windows"));
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._INSERTAUTOCALLPATH):   options append=(SASAUTOS=("C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm"));
+NOTE: The macro _OSCMDS completed compilation without errors.
+      119 instructions 4444 bytes.
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * retrieve dateformat from WINDOWS registry *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Set default if anything goes wrong *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   options noxwait xsync xmin;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   options XWAIT XSYNC NOXMIN;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   data _null_;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   length g_dateformat $40 dateformat $80;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD18396_HD1PCMS0240_\retrive_dateformat.txt";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   input;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if index (upcase (_INFILE_), "REG_SZ") then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   dateformat = lowcase (scan (_INFILE_,3," "));
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Building SAS-format name from WIN-Dateformat *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Set default for dateformat *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "nldate.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Check if monthname is displayed *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index (dateformat,"mmm")=0) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   * Check order of day month year *;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   index_d=index (dateformat,"d");
+4                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   index_m=index (dateformat,"m");
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   index_y=index (dateformat,"y");
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index_y &lt; index_m) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index_d &lt; index_m) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "yyddmm10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   else do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "yymmdd10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   else do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   if (index_d &gt; index_m) then do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "mmddyy10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   else do;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   g_dateformat = "ddmmyy10.";
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   call symputx ("G_DATEFORMAT", trim (g_dateformat));
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   end;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._OSCMDS):   run;
+ 
+NOTE: The infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD18396_HD1PCMS0240_\retrive_dateformat.txt" is:
+      Filename=C:\WINDOWS\TEMP\SAS Temporary Files\_TD18396_HD1PCMS0240_\retrive_dateformat.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=91,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 4 records were read from the infile "C:\WINDOWS\TEMP\SAS Temporary Files\_TD18396_HD1PCMS0240_\retrive_dateformat.txt".
+      The minimum record length was 0.
+      The maximum record length was 45.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+MPRINT(INITSCENARIO._LOADENVIRONMENT._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT._SETLOG4SASLOGLEVEL):  ;
+MPRINT(INITSCENARIO._LOADENVIRONMENT):  ;
+MPRINT(_LOADENVIRONMENT):   OPTIONS SOURCE SOURCE2 NOTES MAUTOSOURCE LINESIZE=MAX NOQUOTELENMAX NOMPRINT NOMLOGIC
+GLOBAL G_ASSERTLOGGER App.Program.SASUnitScenario.Asserts
+GLOBAL G_ASSERTTEXTCOMPRESSBLANKS /W
+GLOBAL G_ASSERTTEXTIGNORECASE /C
+GLOBAL G_AUTOEXEC
+GLOBAL G_CASLOGFILE
+GLOBAL G_COPYDIR xcopy /E /I /Y
+GLOBAL G_CROSSREF 1
+GLOBAL G_CROSSREFSASUNIT 1
+GLOBAL G_CURRENTLOGGER App.Program.SASUnitScenario
+GLOBAL G_CURRENTLOGLEVEL DEBUG
+GLOBAL G_DATEFORMAT ddmmyy10.
+GLOBAL G_DBVERSION 2.1
+GLOBAL G_DIRMACRO _dir
+5                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+GLOBAL G_DOC C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/doc/spec
+GLOBAL G_ENDCOMMAND
+GLOBAL G_ERROR ERROR
+GLOBAL G_ERROR_CODE
+GLOBAL G_ERROR_MACRO
+GLOBAL G_ERROR_MSG
+GLOBAL G_INFILE_OPTIONS IGNOREDOSEOF
+GLOBAL G_INSCENARIO 0
+GLOBAL G_INTESTCALL 0
+GLOBAL G_INTESTCASE 0
+GLOBAL G_LANGUAGE en
+GLOBAL G_LASTINIT 1987163702.461
+GLOBAL G_LOG4SASASSERTLOGGER App.Program.SASUnitScenario.Asserts
+GLOBAL G_LOG4SASASSERTLOGLEVEL INFO
+GLOBAL G_LOG4SASSCENARIOLOGGER App.Program.SASUnitScenario
+GLOBAL G_LOG4SASSCENARIOLOGLEVEL INFO
+GLOBAL G_LOG4SASSUITELOGGER App.Program.SASUnit
+GLOBAL G_LOG4SASSUITELOGLEVEL INFO
+GLOBAL G_LOGFILE
+GLOBAL G_LOGFOLDER C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/logs
+GLOBAL G_MAKEDIR md
+GLOBAL G_NOTE NOTE
+GLOBAL G_OSCMDFILESUFFIX cmd
+GLOBAL G_OSENCODING PCOEM850
+GLOBAL G_OVERWRITE 1
+GLOBAL G_PRINTFILE
+GLOBAL G_PROJECT SASUnit Examples
+GLOBAL G_PROJECT_BIN C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example/bin
+GLOBAL G_REFDATA C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat
+GLOBAL G_REMOVEDIR rd /S /Q
+GLOBAL G_REPORTFOLDER C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc
+GLOBAL G_REP_ENCODING UTF8
+GLOBAL G_RESOURCEFOLDER C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows/resources
+GLOBAL G_ROOT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example
+GLOBAL G_RUNENVIRONMENT SASUNIT_DMS
+GLOBAL G_RUNMODE SASUNIT_BATCH
+GLOBAL G_RUNNINGPROGRAM database_test.sas
+GLOBAL G_RUNNINGPROGRAMFULLNAME C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm/database_test.sas
+GLOBAL G_SASAUTOS C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm
+GLOBAL G_SASAUTOS0 C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/saspgm
+GLOBAL G_SASAUTOS1
+GLOBAL G_SASAUTOS10
+GLOBAL G_SASAUTOS11
+GLOBAL G_SASAUTOS12
+GLOBAL G_SASAUTOS13
+GLOBAL G_SASAUTOS14
+GLOBAL G_SASAUTOS15
+GLOBAL G_SASAUTOS16
+GLOBAL G_SASAUTOS17
+GLOBAL G_SASAUTOS18
+GLOBAL G_SASAUTOS19
+GLOBAL G_SASAUTOS2
+GLOBAL G_SASAUTOS20
+GLOBAL G_SASAUTOS21
+GLOBAL G_SASAUTOS22
+GLOBAL G_SASAUTOS23
+GLOBAL G_SASAUTOS24
+GLOBAL G_SASAUTOS25
+6                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+GLOBAL G_SASAUTOS26
+GLOBAL G_SASAUTOS27
+GLOBAL G_SASAUTOS28
+GLOBAL G_SASAUTOS29
+GLOBAL G_SASAUTOS3
+GLOBAL G_SASAUTOS4
+GLOBAL G_SASAUTOS5
+GLOBAL G_SASAUTOS6
+GLOBAL G_SASAUTOS7
+GLOBAL G_SASAUTOS8
+GLOBAL G_SASAUTOS9
+GLOBAL G_SASCFG C:/Program Files/SASHome2/SASFoundation/9.4/nls/en/sasv9.cfg
+GLOBAL G_SASSTART "C:\Program Files\SASHome2\SASFoundation\9.4/sas.exe"
+GLOBAL G_SASUNIT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit
+GLOBAL G_SASUNITROOT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows
+GLOBAL G_SASUNIT_OS C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/windows
+GLOBAL G_SASUSER
+GLOBAL G_SCENARIOLOGGER App.Program.SASUnitScenario
+GLOBAL G_SCNID
+GLOBAL G_SCNLOGFOLDER C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs
+GLOBAL G_SPLASH -nosplash
+GLOBAL G_TARGET C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/testdb
+GLOBAL G_TESTCOVERAGE 1
+GLOBAL G_TESTDATA C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/dat
+GLOBAL G_TESTOUT C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc
+GLOBAL G_VERBOSE 0
+GLOBAL G_WARNING WARNING
+GLOBAL G_WORK C:\WINDOWS\TEMP\SAS Temporary Files\_TD18396_HD1PCMS0240_
+GLOBAL G_XCMD XCMD
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Fileref _CUR_SCN has been deassigned.
+NOTE: 1 row was updated in TARGET.SCN.
+ 
+NOTE: No rows were deleted from TARGET.CAS.
+ 
+NOTE: No rows were deleted from TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/_nls.txt" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\saspgm\sasunit\_nls.txt,
+      RECFM=V,LRECL=32767,File Size (bytes)=24200,
+      Last Modified=20. Dezember 2022 13.52 Uhr,
+      Create Time=20. Dezember 2022 13.52 Uhr
+ 
+NOTE: 748 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/saspgm/sasunit/_nls.txt".
+      The minimum record length was 9.
+      The maximum record length was 127.
+NOTE: The data set WORK.NLS has 724 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+7                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+NOTE: There were 362 observations read from the data set WORK.NLS.
+      WHERE language='EN';
+ 
+NOTE: CALL EXECUTE routine executed successfully, but no SAS statements were generated.
+NOTE: Deleting WORK.NLS (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+ 
+ 
+35
+36         /*-- Creation of base datasets -----------------------------------------*/
+37         %initTestcase(i_object=basedatasets.sas, i_desc=Creation of base datasets)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/007_001.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\007_001.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/007_001.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+40
+41         %assertTableExists (i_libref =work
+42                            ,i_memname=Customer
+43                            ,i_desc   =Table was successfuly created?
+44                            )
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      44:112   44:152
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+9                                                                                                                        The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.1 (assertTableExists) =====================================
+45         %assertRecordCount (i_libref    =work
+46                            ,i_memname   =Customer
+47                            ,i_recordsExp=5
+48                            ,i_desc      =Does table contain all expected Rows?
+49                            )
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      49:1
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK._ARCTABLE created, with 5 rows and 2 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _ARCLIB was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_001_002_assertrecordcount
+NOTE: There were 5 observations read from the data set WORK._ARCTABLE.
+NOTE: The data set _ARCLIB._ARCTABLE has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _ARCLIB has been deassigned.
+10                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: Deleting WORK._ARCTABLE (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.2 (assertRecordCount) =====================================
+50         %assertPrimaryKey (i_library  =work
+51                           ,i_dataset  =Customer
+52                           ,i_variables=CustomerNumber
+53                           ,i_desc     =Is the generated key unique?
+54                           )
+ 
+NOTE: The data set WORK._VARIABLES has 2 observations and 41 variables.
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _APK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_001_003_assertprimarykey
+ 
+11                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: There were 5 observations read from the data set WORK.CUSTOMER.
+NOTE: The data set WORK._SORTED has 5 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: There were 5 observations read from the data set WORK._SORTED.
+NOTE: The data set WORK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 5 observations read from the data set WORK._SORTED.
+NOTE: The data set _APK._SORTED has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 0 observations read from the data set WORK._NOTUNIQUE.
+NOTE: The data set _APK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _APK has been deassigned.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.3 (assertPrimaryKey) =====================================
+NOTE: Deleting WORK._VARIABLES (memtype=DATA).
+NOTE: Deleting WORK._SORTED (memtype=DATA).
+NOTE: Deleting WORK._NOTUNIQUE (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+12                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+55
+56         %assertTableExists (i_libref =work
+57                            ,i_memname=Contracts
+58                            ,i_desc   =Table was successfuly created?
+59                            )
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      59:112   59:152
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.4 (assertTableExists) =====================================
+60         %assertRecordCount (i_libref    =work
+61                            ,i_memname   =Contracts
+62                            ,i_recordsExp=8
+63                            ,i_desc      =Does table contain all expected Rows?
+64                            )
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      64:1
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK._ARCTABLE created, with 8 rows and 2 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+13                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: Libref _ARCLIB was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_001_005_assertrecordcount
+NOTE: There were 8 observations read from the data set WORK._ARCTABLE.
+NOTE: The data set _ARCLIB._ARCTABLE has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _ARCLIB has been deassigned.
+ 
+NOTE: Deleting WORK._ARCTABLE (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.5 (assertRecordCount) =====================================
+65         %assertPrimaryKey (i_library  =work
+66                           ,i_dataset  =Contracts
+67                           ,i_variables=ContractNumber)
+ 
+NOTE: The data set WORK._VARIABLES has 2 observations and 41 variables.
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+14                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _APK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_001_006_assertprimarykey
+ 
+NOTE: There were 8 observations read from the data set WORK.CONTRACTS.
+NOTE: The data set WORK._SORTED has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set WORK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set _APK._SORTED has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 0 observations read from the data set WORK._NOTUNIQUE.
+NOTE: The data set _APK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+15                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: Libref _APK has been deassigned.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.6 (assertPrimaryKey) =====================================
+NOTE: Deleting WORK._VARIABLES (memtype=DATA).
+NOTE: Deleting WORK._SORTED (memtype=DATA).
+NOTE: Deleting WORK._NOTUNIQUE (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+68
+69         %assertRecordExists (i_dataset  =work.Contracts
+70                             ,i_whereExpr=%str(ContractType=1)
+71                             ,i_desc     =Do we have at least one record per contract type 1?
+72                             );
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.7 (assertRecordExists) =====================================
+73         %assertRecordExists (i_dataset  =work.Contracts
+74                             ,i_whereExpr=%str(ContractType=2)
+75                             ,i_desc     =Do we have at least one record per contract type 2?
+76                             );
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+16                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.8 (assertRecordExists) =====================================
+77         %assertRecordExists (i_dataset  =work.Contracts
+78                             ,i_whereExpr=%str(ContractType=3)
+79                             ,i_desc     =Do we have at least one record per contract type 3?
+80                             );
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.9 (assertRecordExists) =====================================
+81
+82         %assertTableExists (i_libref =work
+83                            ,i_memname=CustomerContracts
+84                            ,i_desc   =Table was successfuly created?
+85                            )
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      85:112   85:152
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+17                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.10 (assertTableExists) =====================================
+86         %assertRecordCount (i_libref    =work
+87                            ,i_memname   =CustomerContracts
+88                            ,i_recordsExp=8
+89                            ,i_desc      =Does table contain all expected Rows?
+90                            )
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      90:1
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK._ARCTABLE created, with 8 rows and 2 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _ARCLIB was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_001_011_assertrecordcount
+NOTE: There were 8 observations read from the data set WORK._ARCTABLE.
+NOTE: The data set _ARCLIB._ARCTABLE has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _ARCLIB has been deassigned.
+18                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: Deleting WORK._ARCTABLE (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.11 (assertRecordCount) =====================================
+91         %assertPrimaryKey (i_library  =work
+92                           ,i_dataset  =CustomerContracts
+93                           ,i_variables=ContractNumber CustomerNumber)
+ 
+NOTE: The data set WORK._VARIABLES has 2 observations and 41 variables.
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _APK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_001_012_assertprimarykey
+ 
+NOTE: There were 8 observations read from the data set WORK.CUSTOMERCONTRACTS.
+NOTE: The data set WORK._SORTED has 8 observations and 2 variables.
+19                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set WORK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set _APK._SORTED has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 0 observations read from the data set WORK._NOTUNIQUE.
+NOTE: The data set _APK._NOTUNIQUE has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _APK has been deassigned.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.12 (assertPrimaryKey) =====================================
+NOTE: Deleting WORK._VARIABLES (memtype=DATA).
+NOTE: Deleting WORK._SORTED (memtype=DATA).
+NOTE: Deleting WORK._NOTUNIQUE (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+94
+20                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+95         %assertForeignKey (i_mstrLib  =work
+96                           ,i_mstMem   =CustomerContracts
+97                           ,i_mstKey   =ContractNumber
+98                           ,i_lookupLib=work
+99                           ,i_lookupMem=Contracts
+100                          ,i_lookupKey=ContractNumber
+101                          ,i_desc     =Check ContractNumber
+102                          );
+ 
+NOTE: There were 8 observations read from the data set WORK.CUSTOMERCONTRACTS.
+NOTE: The data set WORK.MSTRCOPY has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.MASTER_MISSING created, with 0 rows and 2 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DISTKEYSLOOKUP created, with 8 rows and 1 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 8 observations read from the data set WORK.MSTRCOPY.
+NOTE: The data set WORK.MSTRSORTED has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 8 observations read from the data set WORK.MSTRSORTED.
+NOTE: There were 8 observations read from the data set WORK.DISTKEYSLOOKUP.
+NOTE: The data set WORK.KEYNOTFNDMSTR has 0 observations and 2 variables.
+NOTE: The data set WORK.KEYNOTFNDLOOKUP has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+21                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref TAR_AFK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_001_013_assertforeignkey
+ 
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDLOOKUP.
+NOTE: The data set WORK.KEYNOTFNDLOOKUP has 0 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.03 seconds
+ 
+ 
+ 
+NOTE: Copying WORK.KEYNOTFNDLOOKUP to TAR_AFK.KEYNOTFNDLOOKUP (memtype=DATA).
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDLOOKUP.
+NOTE: The data set TAR_AFK.KEYNOTFNDLOOKUP has 0 observations and 1 variables.
+NOTE: PROCEDURE COPY used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDMSTR.
+NOTE: The data set WORK.KEYNOTFNDMSTR has 0 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: Copying WORK.KEYNOTFNDMSTR to TAR_AFK.KEYNOTFNDMSTR (memtype=DATA).
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDMSTR.
+NOTE: The data set TAR_AFK.KEYNOTFNDMSTR has 0 observations and 1 variables.
+NOTE: PROCEDURE COPY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref TAR_AFK has been deassigned.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+22                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.13 (assertForeignKey) =====================================
+ 
+NOTE: Deleting WORK.MSTRCOPY (memtype=DATA).
+NOTE: Deleting WORK.DISTKEYSLOOKUP (memtype=DATA).
+NOTE: Deleting WORK.MSTRSORTED (memtype=DATA).
+NOTE: Deleting WORK.KEYNOTFNDMSTR (memtype=DATA).
+NOTE: Deleting WORK.KEYNOTFNDLOOKUP (memtype=DATA).
+NOTE: Deleting WORK.MASTER_MISSING (memtype=DATA).
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+103
+104        %assertForeignKey (i_mstrLib  =work
+105                          ,i_mstMem   =CustomerContracts
+106                          ,i_mstKey   =CustomerNumber
+107                          ,i_lookupLib=work
+108                          ,i_lookupMem=Customer
+109                          ,i_lookupKey=CustomerNumber
+110                          ,i_desc     =Check CustomerNumber
+111                          );
+ 
+NOTE: There were 8 observations read from the data set WORK.CUSTOMERCONTRACTS.
+NOTE: The data set WORK.MSTRCOPY has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.MASTER_MISSING created, with 0 rows and 2 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DISTKEYSLOOKUP created, with 5 rows and 1 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+23                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 8 observations read from the data set WORK.MSTRCOPY.
+NOTE: The data set WORK.MSTRSORTED has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 8 observations read from the data set WORK.MSTRSORTED.
+NOTE: There were 5 observations read from the data set WORK.DISTKEYSLOOKUP.
+NOTE: The data set WORK.KEYNOTFNDMSTR has 0 observations and 2 variables.
+NOTE: The data set WORK.KEYNOTFNDLOOKUP has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref TAR_AFK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_001_014_assertforeignkey
+ 
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDLOOKUP.
+NOTE: The data set WORK.KEYNOTFNDLOOKUP has 0 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: Copying WORK.KEYNOTFNDLOOKUP to TAR_AFK.KEYNOTFNDLOOKUP (memtype=DATA).
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDLOOKUP.
+NOTE: The data set TAR_AFK.KEYNOTFNDLOOKUP has 0 observations and 1 variables.
+NOTE: PROCEDURE COPY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+24                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+ 
+ 
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDMSTR.
+NOTE: The data set WORK.KEYNOTFNDMSTR has 0 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: Copying WORK.KEYNOTFNDMSTR to TAR_AFK.KEYNOTFNDMSTR (memtype=DATA).
+NOTE: There were 0 observations read from the data set WORK.KEYNOTFNDMSTR.
+NOTE: The data set TAR_AFK.KEYNOTFNDMSTR has 0 observations and 1 variables.
+NOTE: PROCEDURE COPY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref TAR_AFK has been deassigned.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        1.14 (assertForeignKey) =====================================
+ 
+NOTE: Deleting WORK.MSTRCOPY (memtype=DATA).
+NOTE: Deleting WORK.DISTKEYSLOOKUP (memtype=DATA).
+NOTE: Deleting WORK.MSTRSORTED (memtype=DATA).
+NOTE: Deleting WORK.KEYNOTFNDMSTR (memtype=DATA).
+NOTE: Deleting WORK.KEYNOTFNDLOOKUP (memtype=DATA).
+NOTE: Deleting WORK.MASTER_MISSING (memtype=DATA).
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+112
+113        %assertLog (i_errors=0, i_warnings=0)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/007_001.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\007_001.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=1101,
+25                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 31 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/007_001.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+========================== Check        1.15 (assertLog) =====================================
+114        %endTestCase()
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+115
+116        /*-- Creation of combined table --------------------------------------------*/
+117        %initTestcase(i_object=combineddataset.sas, i_desc=Creating combined dataset)
+NOTE: 1 row was inserted into TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/007_002.lst" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\testDoc\007_002.lst,
+      RECFM=V,LRECL=32767,File Size (bytes)=0,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 0 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/doc/testDoc/007_002.lst".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+120
+121        %assertTableExists (i_libref =work
+122                           ,i_memname=CombinedDataset
+123                           ,i_desc   =Table was successfuly created?
+124                           )
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      124:112   124:152
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+27                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.1 (assertTableExists) =====================================
+125        %assertRecordCount (i_libref    =work
+126                           ,i_memname   =CombinedDataset
+127                           ,i_recordsExp=8
+128                           ,i_desc      =Does table contain all expected Rows?
+129                           )
+ 
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      129:1
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK._ARCTABLE created, with 8 rows and 4 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _ARCLIB was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_002_002_assertrecordcount
+NOTE: There were 8 observations read from the data set WORK._ARCTABLE.
+28                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: The data set _ARCLIB._ARCTABLE has 8 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _ARCLIB has been deassigned.
+ 
+NOTE: Deleting WORK._ARCTABLE (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.2 (assertRecordCount) =====================================
+130        %assertPrimaryKey (i_library  =work
+131                          ,i_dataset  =CombinedDataset
+132                          ,i_variables=ContractNumber CustomerNumber)
+ 
+NOTE: The data set WORK._VARIABLES has 4 observations and 41 variables.
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+29                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+ 
+NOTE: Libref _APK was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_002_003_assertprimarykey
+ 
+NOTE: There were 8 observations read from the data set WORK.COMBINEDDATASET.
+NOTE: The data set WORK._SORTED has 8 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set WORK._NOTUNIQUE has 0 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 8 observations read from the data set WORK._SORTED.
+NOTE: The data set _APK._SORTED has 8 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 0 observations read from the data set WORK._NOTUNIQUE.
+NOTE: The data set _APK._NOTUNIQUE has 0 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _APK has been deassigned.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.3 (assertPrimaryKey) =====================================
+NOTE: Deleting WORK._VARIABLES (memtype=DATA).
+NOTE: Deleting WORK._SORTED (memtype=DATA).
+30                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: Deleting WORK._NOTUNIQUE (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+133
+134        %assertRowExpression(i_libref  =work
+135                            ,i_memname =CustomerContracts
+136                            ,i_where   =%str(not missing %(ContractNumber%))
+137                            ,i_desc    =There should be no customers without contracts
+138                            );
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _ARELIB was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_002_004_assertrowexpression
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 0 observations read from the data set WORK.CUSTOMERCONTRACTS.
+      WHERE not (not MISSING(ContractNumber));
+NOTE: The data set _ARELIB.VIOLATINGOBSERVATIONS has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _ARELIB has been deassigned.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.4 (assertRowExpression) =====================================
+139
+140        %assertRowExpression(i_libref  =work
+141                            ,i_memname =CustomerContracts
+142                            ,i_where   =%str(not missing %(CustomerNumber%))
+143                            ,i_desc    =There should be no contracts without customer
+144                            );
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Libref _ARELIB was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\doc\tempDoc\_007_002_005_assertrowexpression
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: There were 0 observations read from the data set WORK.CUSTOMERCONTRACTS.
+      WHERE not (not MISSING(CustomerNumber));
+NOTE: The data set _ARELIB.VIOLATINGOBSERVATIONS has 0 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: Libref _ARELIB has been deassigned.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.5 (assertRowExpression) =====================================
+145
+146        %assertLog (i_errors=0, i_warnings=0)
+32                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/007_002.log" is:
+      Filename=C:\jenkins1\workspace\00773_KF_SAS_SASUNIT\SASUnit Build Release ZIP-File under windows\example\en\scn_logs\007_002.log,
+      RECFM=V,LRECL=32767,File Size (bytes)=671,
+      Last Modified=20. Dezember 2022 13.55 Uhr,
+      Create Time=20. Dezember 2022 13.55 Uhr
+ 
+NOTE: 17 records were read from the infile "C:/jenkins1/workspace/00773_KF_SAS_SASUNIT/SASUnit Build Release ZIP-File under windows/example/en/scn_logs/007_002.log".
+      The minimum record length was 0.
+      The maximum record length was 257.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+NOTE: 1 row was inserted into TARGET.TST.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+========================== Check        2.6 (assertLog) =====================================
+147        %endTestCase();
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.CAS.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+148
+149        proc datasets lib=work nolist;
+150           delete customer contracts
+151                  customercontracts
+152        		  combineddataset
+153           ;
+33                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 202
+ 
+154        run;
+ 
+NOTE: Deleting WORK.CUSTOMER (memtype=DATA).
+NOTE: Deleting WORK.CONTRACTS (memtype=DATA).
+NOTE: Deleting WORK.CUSTOMERCONTRACTS (memtype=DATA).
+NOTE: Deleting WORK.COMBINEDDATASET (memtype=DATA).
+155        quit;
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+156
+157        %endScenario();
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: 1 row was updated in TARGET.SCN.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: The file WORK._TST_V (memtype=VIEW) was not found, but appears on a DELETE statement.
+ 
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+158        /** \endcond */
+ 
+ 
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           1.06 seconds
+      cpu time            0.90 seconds
+ 
+</pre>
+</body>
+</html>

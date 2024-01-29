@@ -1,0 +1,425 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<link rel="shortcut icon" href="./../favicon.ico" type="image/x-icon" />
+<meta name="Generator" content="SAS Software Version 9.4, see www.sas.com">
+<meta http-equiv="Content-Style-Type" content="text/css" /><meta http-equiv="Content-Language" content="en" />
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<title>Program Documentation | SASUnit Examples - SASUnit Test Documentation</title>
+<link rel="stylesheet" type="text/css" href="./../css/SASUnit.css">
+<style type="text/css">
+<!--
+.l {text-align: left }
+.c {text-align: center }
+.r {text-align: right }
+.d {text-align: right }
+.j {text-align: justify }
+.t {vertical-align: top }
+.m {vertical-align: middle }
+.b {vertical-align: bottom }
+TD, TH {vertical-align: top }
+.stacked_cell{padding: 0 }
+-->
+</style>
+<script language="javascript" type="text/javascript">
+<!-- 
+function startup(){
+
+}
+function shutdown(){
+
+}
+
+//-->
+</script>
+
+</head>
+<body onload="startup()" onunload="shutdown()" class="body">
+
+<script language="javascript" type="text/javascript">
+<!-- 
+var _info = navigator.userAgent
+var _ie = (_info.indexOf("MSIE") > 0
+          && _info.indexOf("Win") > 0
+          && _info.indexOf("Windows 3.1") < 0);
+var _ie64 = _info.indexOf("x64") > 0
+
+//-->
+</script>
+
+<div class="branch">
+<a name="IDX511"></a>
+<table class="systitleandfootercontainer" width="100%" cellspacing="1" cellpadding="1" rules="none" frame="void" summary="Page Layout">
+<tr>
+<td class="c systemtitle">Program Documentation | SASUnit Examples - SASUnit Test Documentation</td>
+</tr>
+<tr>
+<td class="c systemtitle2">Program Documentation for Program runsasunitsetup.sas</td>
+</tr>
+</table><br>
+<div>
+<div align="left">
+<table class="table" style=" width: 90em;" cellspacing="0" cellpadding="0" rules="all" frame="box" summary="Procedure Report: Detailed and/or summarized report">
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="c blindheader" scope="col">new_description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="c pgmdocheader" scope="col">Detailed&nbsp;description</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">Wrapper macro for sasunitsetup that deals with parameters and autocall paths</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">&nbsp;</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">&nbsp;</td>
+</tr>
+<tr>
+<td class="c blindheader" scope="col">&nbsp;</td>
+</tr>
+<tr>
+<td class="c pgmdocheader" scope="col">Version</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">\$Revision: 774 $</td>
+</tr>
+<tr>
+<td class="c blindheader" scope="col">&nbsp;</td>
+</tr>
+<tr>
+<td class="c pgmdocheader" scope="col">Author</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">\$Author: klandwich $</td>
+</tr>
+<tr>
+<td class="c blindheader" scope="col">&nbsp;</td>
+</tr>
+<tr>
+<td class="c pgmdocheader" scope="col">Date</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">\$Date: 2021-05-10 14:56:09 +0200 (Mo., 10 Mai 2021) $</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">&nbsp;</td>
+</tr>
+<tr>
+<td class="c blindheader" scope="col">&nbsp;</td>
+</tr>
+<tr>
+<td class="c pgmdocheader" scope="col">See&nbsp;also</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">For further information please refer to https://sourceforge.net/p/sasunit/wiki/User%27s%20Guide/</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">Here you can find the SASUnit documentation, release notes and license information.</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">\$HeadURL: https://svn.code.sf.net/p/sasunit/code/tags/v2.1/saspgm/sasunit/runsasunitsetup.sas $</td>
+</tr>
+<tr>
+<td class="c blindheader" scope="col">&nbsp;</td>
+</tr>
+<tr>
+<td class="c pgmdocheader" scope="col">Copyright</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">This file is part of SASUnit, the Unit testing framework for SAS(R) programs.</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">For copyright information and terms of usage under the GPL license see included file readme.txt</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">or https://sourceforge.net/p/sasunit/wiki/readme/.</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddata">&nbsp;</td>
+</tr>
+<tr>
+<td class="c blindheader" scope="col">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<br>
+</div>
+<div class="branch">
+<a name="IDX512"></a>
+<div>
+<div align="left">
+<table class="table" style=" width: 90em;" cellspacing="0" cellpadding="0" rules="all" frame="box" summary="Procedure Report: Detailed and/or summarized report">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="c blindheader" scope="col">new_name</th>
+<th class="c blindheader" scope="col">new_description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="c pgmdocheader" colspan="2" scope="colgroup">Parameters</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasunitRootFolder</td>
+<td class="l m pgmdocblinddata">Path and name of the root folder of SASUnit</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_projectRootFolder</td>
+<td class="l m pgmdocblinddata">Path and name of the root folder of the project</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasunitLogFolder</td>
+<td class="l m pgmdocblinddata">Path and name of the folder for SASUnit suite log files (run_all.log and new ones)</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasunitScnLogFolder</td>
+<td class="l m pgmdocblinddata">Path and name of the folder for SASUnit scenario log files (001.log, 001_001.log etc.)</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasunitTestDBFolder</td>
+<td class="l m pgmdocblinddata">Path and name of the folder for SASUnit test data base (tsu, exa, scn, cas, tst)</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_projectBinFolder</td>
+<td class="l m pgmdocblinddata">Path and name of the folder where the binaries of the project should reside</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasunitLanguage</td>
+<td class="l m pgmdocblinddata">Language that should be used inside SASUnit (de or en)</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasunitRunAllPgm</td>
+<td class="l m pgmdocblinddata">Path an name of run_all.sas</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_operatingSystem</td>
+<td class="l m pgmdocblinddata">Operating system that is used to execute SASUnit</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasVersion</td>
+<td class="l m pgmdocblinddata">SAS Version that is used to run SASUnit</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasExe</td>
+<td class="l m pgmdocblinddata">Path and name of the sas executable</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasConfig</td>
+<td class="l m pgmdocblinddata">Path and name of the sas config file</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasunitReportFolder</td>
+<td class="l m pgmdocblinddata">Path and name of the folder where the documentation should be geenarted in</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasunitLogLevel</td>
+<td class="l m pgmdocblinddata">Default logging level for SASUnit suite</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_sasunitScnLogLevel</td>
+<td class="l m pgmdocblinddata">Default logging level for SASUnit scenarios</td>
+</tr>
+<tr>
+<td class="l m pgmdocblinddatastrong">i_OSEncoding</td>
+<td class="l m pgmdocblinddata">Encoding of OS which can be different from encoding of SAS session</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<br>
+</div>
+<div class="branch">
+<a name="IDX513"></a>
+<table class="systitleandfootercontainer" width="100%" cellspacing="1" cellpadding="1" rules="none" frame="void" summary="Page Layout">
+<tr>
+<td class="c systemtitle2">Source Code of Program runsasunitsetup.sas</td>
+</tr>
+<tr>
+<td class="c systemtitle3" style=" font-size: 10pt;"><a href="../testDoc/src/00/runsasunitsetup.sas">[Download]</a>
+</td>
+</tr>
+</table><br>
+<div>
+<div align="left">
+<table class="blindtable" style=" border: 0px none #000000; border-spacing: 0px;" cellspacing="0" cellpadding="0" rules="all" frame="box" border="0" summary="Procedure Print: Data Set WORK._PGMSRC_VIEW">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="l blindheader" scope="col">ObsNum</th>
+<th class="l blindheader" scope="col">Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l m pgmdocsource">00001</td>
+<td class="l m pgmdocsource">%let g_sSASUnitRootFolder     = %sysget (SASUNIT_ROOT);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00002</td>
+<td class="l m pgmdocsource">%let g_sProjectRootFolder     = %sysget (SASUNIT_PROJECTROOT);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00003</td>
+<td class="l m pgmdocsource">%let g_sSASUnitLogFolder      = %sysget (SASUNIT_LOG_PATH);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00004</td>
+<td class="l m pgmdocsource">%let g_sSASUnitScnLogFolder   = %sysget (SASUNIT_SCN_LOG_PATH);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00005</td>
+<td class="l m pgmdocsource">%let g_sasunitTestDBFolder    = %sysget (SASUNIT_TESTDB_PATH);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00006</td>
+<td class="l m pgmdocsource">%let g_sSASUnitRunAllPgm      = %sysget (SASUNIT_RUNALL);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00007</td>
+<td class="l m pgmdocsource">%let g_sSASUnitHostOS         = %sysget (SASUNIT_HOST_OS);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00008</td>
+<td class="l m pgmdocsource">%let g_sSASUnitSASVersion     = %sysget (SASUNIT_SAS_VERSION);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00009</td>
+<td class="l m pgmdocsource">%let g_sSASUnitSASExe         = %sysget (SASUNIT_SAS_EXE);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00010</td>
+<td class="l m pgmdocsource">%let g_sSASUnitConfig         = %sysget (SASUNIT_SAS_CFG);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00011</td>
+<td class="l m pgmdocsource">%let g_sSASUnitLanguage       = %sysget (SASUNIT_LANGUAGE);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00012</td>
+<td class="l m pgmdocsource">%let g_sSASUnitReportFolder   = %sysget (SASUNIT_REPORT_PATH);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00013</td>
+<td class="l m pgmdocsource">%let g_sSASUnitLogLevel       = %sysget (SASUNIT_LOG_LEVEL);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00014</td>
+<td class="l m pgmdocsource">%let g_sSASUnitScnLogLevel    = %sysget (SASUNIT_SCN_LOG_LEVEL);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00015</td>
+<td class="l m pgmdocsource">%let g_currentLogger          = App.Program;</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00016</td>
+<td class="l m pgmdocsource">%let g_OSEncoding             = %sysget (SASUNIT_HOST_ENCODING);</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00017</td>
+<td class="l m pgmdocsource">&nbsp;</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00018</td>
+<td class="l m pgmdocsource">options mrecall mprint;</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00019</td>
+<td class="l m pgmdocsource">options append=(SASAUTOS=(&quot;&amp;g_sSASUnitRootFolder./saspgm/sasunit&quot; &quot;&amp;g_sSASUnitRootFolder./saspgm/sasunit/%lowcase(%sysget(SASUNIT_HOST_OS))&quot;));</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00020</td>
+<td class="l m pgmdocsource">&nbsp;</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00021</td>
+<td class="l m pgmdocsource">%SASUnitSetup(i_sasunitRootFolder   =&amp;g_sSASUnitRootFolder.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00022</td>
+<td class="l m pgmdocsource">,i_projectRootFolder   =&amp;g_sProjectRootFolder.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00023</td>
+<td class="l m pgmdocsource">,i_sasunitLogFolder    =&amp;g_sSASUnitLogFolder.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00024</td>
+<td class="l m pgmdocsource">,i_sasunitScnLogFolder =&amp;g_sSASUnitScnLogFolder.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00025</td>
+<td class="l m pgmdocsource">,i_sasunitTestDBFolder =&amp;g_sasunitTestDBFolder.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00026</td>
+<td class="l m pgmdocsource">,i_projectBinFolder    =&amp;g_sProjectRootFolder./bin</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00027</td>
+<td class="l m pgmdocsource">,i_sasunitLanguage     =&amp;g_sSASUnitLanguage.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00028</td>
+<td class="l m pgmdocsource">,i_sasunitRunAllPgm    =&amp;g_sSASUnitRunAllPgm.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00029</td>
+<td class="l m pgmdocsource">,i_operatingSystem     =&amp;g_sSASUnitHostOS.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00030</td>
+<td class="l m pgmdocsource">,i_sasVersion          =&amp;g_sSASUnitSASVersion.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00031</td>
+<td class="l m pgmdocsource">,i_sasExe              =&amp;g_sSASUnitSASExe.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00032</td>
+<td class="l m pgmdocsource">,i_sasConfig           =&amp;g_sSASUnitConfig.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00033</td>
+<td class="l m pgmdocsource">,i_sasunitReportFolder =&amp;g_sSASUnitReportFolder.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00034</td>
+<td class="l m pgmdocsource">,i_sasunitLogLevel     =&amp;g_sSASUnitLogLevel.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00035</td>
+<td class="l m pgmdocsource">,i_sasunitScnLogLevel  =&amp;g_sSASUnitScnLogLevel.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00036</td>
+<td class="l m pgmdocsource">,i_OSEncoding          =&amp;g_OSEncoding.</td>
+</tr>
+<tr>
+<td class="l m pgmdocsource">00037</td>
+<td class="l m pgmdocsource">);</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<br>
+</div>
+</body>
+</html>

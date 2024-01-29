@@ -1,0 +1,90 @@
+<html>
+<head>
+<meta http-equiv="Content-Language" content="de">
+<meta name="GENERATOR" content="SAS &sysver">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>SAS log for test case 006 in test scenario 004 (boxplot.sas)</title>
+</head>
+<body>
+<p style="background-color:#EAEAEA; font-family:Fixedsys,Courier,monospace">
+Errors&#160;&#160;: 1 
+==>
+<a href="#error001">1</a>
+<br>
+Warnings: 0 
+<br>
+</p>
+<pre>
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+78         data work.blood_pressure;
+79            set testdata.blood_pressure;
+80            where visit in (3);
+81         run;
+ 
+NOTE: There were 40 observations read from the data set TESTDATA.BLOOD_PRESSURE.
+      WHERE visit=3;
+NOTE: The data set WORK.BLOOD_PRESSURE has 40 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+82         %boxplot(data=blood_pressure, x=visit, y=sbp, group=med, report=&g_work/report6.pdf)
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+36                                                                                                                       The SAS System                                                                                         13:55 Tuesday, December 20, 20
+ 
+ 
+ 
+ 
+NOTE: The data set WORK.DATA16 has 1 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: Table WORK.DATA16 created, with 1 rows and 1 columns.
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+ 
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 82:125
+NOTE: There were 1 observations read from the data set WORK.DATA16.
+NOTE: The data set WORK.DATA16 has 0 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+ 
+ 
+<span style="color:#FF0000"><a name="error001">ERROR: boxplot: x variable must have at least two values</a></span>
+NOTE: Table WORK.DATA16 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+ 
+ 
+83         %assertLogMsg(i_logMsg=ERROR: boxplot: x variable must have at least two values)
+ 
+</pre>
+</body>
+</html>
