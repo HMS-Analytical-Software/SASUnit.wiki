@@ -108,7 +108,7 @@ ol.hms-treeview
 
 .hms-treeview  input:not(:checked) + label.node::before
 {
-	background: url("./images/FolderClosed.png") no-repeat;
+	background: url("https://raw.githubusercontent.com/wiki/HMS-Analytical-Software/SASUnit/v21/rep/images/FolderClosed.png") no-repeat;
 	background-position: center center;
 }
 
