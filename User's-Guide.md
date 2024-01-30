@@ -26,7 +26,7 @@ December 2022
 July 1st 2019
 
 * [Release Notes Version 2.0.2](Release%20Notes%20Version%202.0.2)
-* [Example for SASUnit output](http://sasunit.sourceforge.net/v202/rep/index.html)
+* [Example for SASUnit output](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/HMS-Analytical-Software/SASUnit/v202/rep/index.html)
 
 
 #### Version 2.0
