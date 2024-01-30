@@ -6,7 +6,7 @@ A ticket is an element contained within the issue tracking system of our GitHub 
 
 The ticket system of SASUnit uses two major labels of tickets: **enhancement** as well as **bug** are requirements created by users of SASUnit, **task** are assignments for developers created and managed by project managers.
 
-* [Create new tickets as a SASUnit user](Create%20new%20tickets%20as%20a%20SASUnit%20user) - guidelines for the requesting user to create tickets. 
+* [Create new tickets as a SASUnit user](Create-new-tickets-as-a-SASUnit-user) - guidelines for the requesting user to create tickets. 
 * [Components of SASUnit](Components%20of%20SASUnit) - components of SASUnit used for categorization of tickets.
 * [Ticket Types](Ticket%20Types) - categorization of tickets with respect to origin and content.
 * [Ticket Status](Ticket%20Status) - categorization of tickets with respect to the current state of the workflow.
