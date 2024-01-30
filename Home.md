@@ -6,11 +6,11 @@ SASUnit is a [unit testing](http://en.wikipedia.org/wiki/Unit_testing) framework
 
 #### Documentation
 
-**Users of SASUnit**: please refer to our [User's Guide](User's%20Guide).
+**Users of SASUnit**: please refer to our [User's Guide](User's-Guide).
 
 **Developers of SASUnit**: please refer to our [Development Guidelines](Development%20Guidelines).
 
-**Users of the ticket system**: please refer to our [Ticket Management Guidelines](Ticket%20Management%20Guidelines).
+**Users of the ticket system**: please refer to our [Ticket Management Guidelines](Ticket-Management-Guidelines).
 
 
 #### Features
@@ -27,8 +27,8 @@ SASUnit is a [unit testing](http://en.wikipedia.org/wiki/Unit_testing) framework
 * Thoroughly tested under SAS 9.4 under Windows 10 and CentOS
 * With version 1.2.1 we discontinued testing under SAS 9.1
 * With version 2.0.2 we discontinued testing und SAS 9.2 and SAS 9.3
-* see [Release Notes Version 2.1](Release%20Notes%20Version%202.1).
-* see [System Requirements](System%20Requirements) for detailed test environements
+* see [Release Notes Version 2.1](Release-Notes-Version-2.1).
+* see [System Requirements](System-Requirements) for detailed test environements
 
 
 #### Project Videos on YouTube

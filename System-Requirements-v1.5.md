@@ -39,6 +39,6 @@ SASUnit has been fully tested in the following environments with SAS language co
 
 * Microsoft Internet Explorer 11
 * Firefox 44.0.2
-* Chrome 48.x
+* Chrome 48.x 
 
 Back to [User's Guide](User's%20Guide)
