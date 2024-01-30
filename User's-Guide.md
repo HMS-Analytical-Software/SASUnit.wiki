@@ -113,7 +113,7 @@ April 27th 2010
 
 Until we have established further support options: If you need support, please contact the project via the [SourceForge message system](https://sourceforge.net/sendmessage.php?touser=2889312).
 
-If you think you have found a bug or if you have a proposal for an enhancement of SASUnit, please use the [ticket system](https://sourceforge.net/p/sasunit/bugs) which is documented in the [ticket management guidelines](Ticket%20Management%20Guidelines).
+If you think you have found a bug or if you have a proposal for an enhancement of SASUnit, please use the [ticket system](https://sourceforge.net/p/sasunit/bugs) which is documented in the [ticket management guidelines](Ticket-Management-Guidelines).
 
 
 <br> 
