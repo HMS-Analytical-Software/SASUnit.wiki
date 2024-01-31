@@ -10,7 +10,7 @@ The ticket system of SASUnit uses two major labels of tickets: **enhancement** a
 * [Components of SASUnit](Components-of-SASUnit) - components of SASUnit used for categorization of tickets.
 * [Ticket Types](Ticket-Types) - categorization of tickets with respect to origin and content.
 * [Ticket Status](Ticket-Status) - categorization of tickets with respect to the current state of the workflow.
-* [Ticket Workflow](Ticket-Workflow) - detailed description of the workflow of ticket creation, assignment and closure.
+* [Ticket Workflow](Ticket-workflow) - detailed description of the workflow of ticket creation, assignment and closure.
 
 
 \
