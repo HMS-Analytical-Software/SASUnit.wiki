@@ -2,7 +2,7 @@ Download and extract ZIP-file
 --------
 There is only one distribution zip file for all supported environments. Download the current zip file for sasunit from the [download section](https://sourceforge.net/projects/sasunit/files/Distributions/) and extract it to a folder of your choice on the machine running your SAS installation. In that folder, a substructure headed by a folder named sasunit\\ should have been created now. 
 
-If you have a plain SAS installation and a configuration as described in the [Release Notes](Release%20Notes%20Version%201.2.1) under "Execution environments fully tested", you should now be able to run the example test suite. Otherwise, refer to the trouble shooting section below. 
+If you have a plain SAS installation and a configuration as described in the [Release Notes](Release-Notes-Version-1.2.1) under "Execution environments fully tested", you should now be able to run the example test suite. Otherwise, refer to the trouble shooting section below. 
 
 Choose appropriate command script
 ------
