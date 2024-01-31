@@ -19,5 +19,5 @@ Because of the markdown syntax used by the SourceForge environment, link texts h
 Language is always English. 
 
 \
-Back to [Development Guidelines](Development%20Guidelines).
+Back to [Development Guidelines](Development-Guidelines).
 
