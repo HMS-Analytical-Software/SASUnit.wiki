@@ -18,7 +18,7 @@ Just have a look [here...](http://sasunit.sourceforge.net/v170/rep/index.html)
 
 ### How SASUnit style works
 
-[Concepts for SASUnit style](Concepts%20for%20SASUnit%20style)
+[Concepts for SASUnit style](Concepts-for-SASUnit-style)
 
 
 ## Creating your own Style
