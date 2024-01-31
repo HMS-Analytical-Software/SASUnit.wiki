@@ -9,9 +9,9 @@ So you see if you post questions you can contribute to the contents of this wiki
 
 ##  Tips for using SASUnit
 
-* Usage of new setup scripts: [Explaining SASUnit setup script](Explaining%20SASUnit%20setup%20script)
-* [Best practice configuring SASUnit](Best%20practice%20configuring%20SASUnit)
-* [How to create your own SASUnit style](How%20to%20create%20your%20own%20SASUnit%20style)
+* Usage of new setup scripts: [Explaining SASUnit setup script](Explaining-SASUnit-setup-script)
+* [Best practice configuring SASUnit](Best-practice-configuring-SASUnit)
+* [How to create your own SASUnit style](How-to-create-your-own-SASUnit-style)
 
 
 ##  List of supported tags for program documentation
