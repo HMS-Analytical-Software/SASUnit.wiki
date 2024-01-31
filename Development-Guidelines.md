@@ -11,5 +11,3 @@
 <br><br>
 
 * [Usage notes for the project environment](Usage%20notes%20for%20the%20project%20environment)
-
-Documentation for the SourceForge project management environment can be found [here](https://sourceforge.net/p/forge/documentation/Docs%20Home/).
