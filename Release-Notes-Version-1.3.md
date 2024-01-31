@@ -177,4 +177,4 @@ Oliver Thieleman (programming)
 Andreas Mangold (project management)
 
 <br>
-Back to [User's Guide](User's%20Guide)
+Back to [User's Guide](User's-Guide)
