@@ -472,3 +472,5 @@ Please note that the purpose of this test suite is to have a number of tests whi
             * compare to baseline
     *  "Compare to baseline" means: Compare the results on each platform to the results of the baseline (Windows 7 64 English / SAS 9.3 64 bit) above. Compare HTML reports using Firefox (latest version) under Microsoft Windows 7. 
     * Please note that the sort order of test scenarios differs between Windows and Linux: Linux ignores the underscore when sorting scenario program names while windows doesn't.  
+
+Back to [Development Guidelines](Development-Guidelines)
