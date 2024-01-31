@@ -509,4 +509,4 @@ This is what your folder structure could be like:
 
 Now you can start the script file and have a look at Documentation output when clicking on myOwnProject\\testreport\\rep\\index.html
 
-Back to [User's Guide](User's%20Guide)
+Back to [User's Guide](User's-Guide)
