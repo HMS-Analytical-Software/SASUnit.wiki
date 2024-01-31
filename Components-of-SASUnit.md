@@ -12,4 +12,4 @@ Components of SASUnit are categorized as follows:
 Those categories are being used in the form for ticket submission.
 \
 \
-Back to [Ticket Management Guidelines](Ticket%20Management%20Guidelines).
+Back to [Ticket Management Guidelines](Ticket-Management-Guidelines).
