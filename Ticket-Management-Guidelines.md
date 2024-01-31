@@ -1,4 +1,4 @@
-This part of the [Development Guidelines](Development%20Guidelines) provides guidelines for the ticket management of the SASUnit project. 
+This part of the [Development Guidelines](Development-Guidelines) provides guidelines for the ticket management of the SASUnit project. 
 
 The purpose of our ticket system is to be a framework which enables project managers to assess requirements and other issues from users, break them down into developer activities and manage the development and quality assurance process in order to achieve the best user satisfaction with the least effort. 
 
@@ -7,11 +7,11 @@ A ticket is an element contained within the issue tracking system of our GitHub 
 The ticket system of SASUnit uses two major labels of tickets: **enhancement** as well as **bug** are requirements created by users of SASUnit, **task** are assignments for developers created and managed by project managers.
 
 * [Create new tickets as a SASUnit user](Create-new-tickets-as-a-SASUnit-user) - guidelines for the requesting user to create tickets. 
-* [Components of SASUnit](Components%20of%20SASUnit) - components of SASUnit used for categorization of tickets.
-* [Ticket Types](Ticket%20Types) - categorization of tickets with respect to origin and content.
-* [Ticket Status](Ticket%20Status) - categorization of tickets with respect to the current state of the workflow.
-* [Ticket Workflow](Ticket%20Workflow) - detailed description of the workflow of ticket creation, assignment and closure.
+* [Components of SASUnit](Components-of-SASUnit) - components of SASUnit used for categorization of tickets.
+* [Ticket Types](Ticket-Types) - categorization of tickets with respect to origin and content.
+* [Ticket Status](Ticket-Status) - categorization of tickets with respect to the current state of the workflow.
+* [Ticket Workflow](Ticket-Workflow) - detailed description of the workflow of ticket creation, assignment and closure.
 
 
 \
-Back to [Development Guidelines](Development%20Guidelines).
+Back to [Development Guidelines](Development-Guidelines).
