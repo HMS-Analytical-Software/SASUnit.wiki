@@ -2,4 +2,4 @@
 
 
 \
-Back to [Development Guidelines](Development%20Guidelines).
+Back to [Development Guidelines](Development-Guidelines).
