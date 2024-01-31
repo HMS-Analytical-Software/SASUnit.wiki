@@ -20,7 +20,7 @@ Tickets can have the following status, depending on the [type of ticket](Ticket%
 * **rejected**: The developer has rejected the task and has documented the reasons in the ticket and the project manager has to decide about how to continue.
 * **closed**: The developer has successfully finished his development, testing and documentation activities.
 
-See also [ticket workflow](Ticket%20Workflow).
+See also [Ticket Workflow](Ticket-Workflow).
 
 \
-Back to [Ticket Management Guidelines](Ticket%20Management%20Guidelines).
+Back to [Ticket Management Guidelines](Ticket-Management-Guidelines).
