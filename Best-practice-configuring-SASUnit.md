@@ -1,7 +1,4 @@
 
-# Best Practice configuring SASUnit
-
-
 ##  Introduction / Motivation
 
 I use SASUnit alot in my daily life and in different customer projects. 
