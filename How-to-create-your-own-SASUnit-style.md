@@ -13,7 +13,7 @@ We decide to brush up SASUnit a bit.
 
 Since we don't need DoxyGen anymore we can freely choose what SASUnit shuld look like.
 We tried to give SASUnit a more modern looking style, with little color and tabs as you know them from mobile devices.
-Just have a look [here...](http://sasunit.sourceforge.net/v170/rep/index.html)
+Just have a look [here...](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/HMS-Analytical-Software/SASUnit/v170/rep/index.html)
 
 
 ### How SASUnit style works
