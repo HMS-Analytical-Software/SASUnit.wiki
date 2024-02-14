@@ -14,7 +14,7 @@ Following are the system requirements for SASUnit, supporting different versions
 
 
 * 9.4 (64 bit version only)
-* SAS running on operating systems Windows 10 and Linux
+* SAS running on operating systems Windows 10 and Linux (curretnly CentOS 7)
 * SAS running on operating system AIX is still in experimental status
 * SAS language configuration: English and German
 
