@@ -1,16 +1,17 @@
-New tickets can be created by every registered user of Github, not only by project members. When creating a new ticket, please fill out the details as following:
+New tickets can be created by every registered user of Github, not only by project members. When creating a new ticket, please fill out the details as requested by the issue template:
+\* Items marked with an asteriks are mandatory
 
-* **Ticket title**: should be short and descriptive.
-* **Milestone**: assignment to a specific completion time frame. You should not change the milestone from the default setting.
-* **Status**: should be left "open" for a new ticket. 
-* **Owner**: should be left blank for a new ticket. 
-* **Release**: select the release of SASUnit you are using. The release is appended to the name of the distribution archive or choose "svn-head", if you got the sources from there. 
-* **Configuration**: if you report a defect or make an enhancement request for a specific configuration of SASUnit, select from a set of standard configurations or select "Other" if your configuration is not present and specify under **Specify other Configuration**.
-* **Ticket Type**: "Enhancement Request" or "Defect Report", depending on the contents of the ticket. Do not use "Task Assignment".
+### Bug Report
+* **Ticket title**\*: should be short and descriptive.
+* **Contact Details**: Leave your contact information here so we can reach out to you
+* **Current Behaviour**\*: What is the current behaviour you observe?
+* **Expected Behaviour**: Explain your expected behaviour
+* **Steps To Reproduce**\*: List the steps to reproduce the behavior.
+* **Environment**: Enter your operating system and SAS version you are using
+* **Release**\*: select the release of SASUnit you are using. 
 * **Component**: select a component or leave "unknown" if you are not familiar with the components. See [components](Components-of-SASUnit) page. 
-* **Priority**: select a priority according to your impression of the urgency and severity of the requirement.
-* **Labels**: leave blank. 
-* **Description**: please enter a detailed description of your enhancement request or defect report and attach log files, programs or images where appropriate.
+* **Priority**\*: select a priority according to your impression of the urgency and severity of the requirement.
+* **Relevant log output**: Paste log files section to further describe the behaviour
 
 The developer team will inform you about further steps as soon as possible after you submitted your ticket.
 \
