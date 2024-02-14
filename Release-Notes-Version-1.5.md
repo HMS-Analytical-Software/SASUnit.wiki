@@ -41,7 +41,7 @@ Changes since version 1.3
 
 ** Major Changes **
 
-* Getting started section is completed in a first version (See [Getting started with unit testing of SAS programs](Getting%20started%20with%20unit%20testing%20of%20SAS%20programs))
+* Getting started section is completed in a first version (See [Getting started with unit testing of SAS programs](Getting-started-with-unit-testing-of-SAS-programs))
 * A video covering all topics of Getting started is hosted on YouTube ([Video: SASUnit Getting Started](http://www.youtube.com/watch?v=Kc66hADHNyI))
 * SASUnit still ships with a DoxyGen configuration file,  that is bound to DoxyGen Version 1.8.2
 * SASUnit does no longer use DoxyGen resources
@@ -69,7 +69,7 @@ Changes since version 1.3
 
 * Detection of date and time values is now more stable
     * If running on windows a query to reg.exe is submitted to get current date/time format
-* Log when displayed as  HTML-page contained misleading text due to SAS quotation
+* Log when displayed as HTML-page contained misleading text due to SAS quotation
 * Table for scenario overview is now sortable. We use table sorter by Christian Bach under GPL license. JQuery Framework is under MIT license.
 
 Changes since version 1.2.1

@@ -88,4 +88,4 @@ If a script does not run, i.e. shows errors in the command prompt window, try th
 * We have a support forum at https://github.com/HMS-Analytical-Software/SASUnit/issues. 
 
 
-Back to [User's Guide](User's%20Guide)
+Back to [User's Guide](User's-Guide)

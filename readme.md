@@ -19,16 +19,16 @@ SASUnit requires SAS. SAS is a product and registered trademark of
 SAS Institute, Cary, NC (http://www.sas.com).
 
 Release notes (changes since previous version, supported and tested environments) can be found at 
-https://github.com/HMS-Analytical-Software/SASUnit/wiki/Release%20Notes%20Version%202.1.
+https://github.com/HMS-Analytical-Software/SASUnit/wiki/Release-Notes-Version-2.1.
 
 For installation and initial operation see 
-https://github.com/HMS-Analytical-Software/SASUnit/wiki/Installation%20and%20initial%20operation.
+https://github.com/HMS-Analytical-Software/SASUnit/wiki/Installation-and-initial-operation.
 
 For how to start with unit testing of SAS programs see 
-https://github.com/HMS-Analytical-Software/SASUnit/wiki/Getting%20started%20with%20unit%20testing%20of%20SAS%20programs.
+https://github.com/HMS-Analytical-Software/SASUnit/wiki/Getting-started-with-unit-testing-of-SAS-programs.
 
 Tips and Best Practices can be found here
-https://github.com/HMS-Analytical-Software/SASUnit/wiki/How%20to%20and%20Best%20Practices.
+https://github.com/HMS-Analytical-Software/SASUnit/wiki/How-to-and-Best-Practices.
 
 Development of SASUnit is hosted on GitHub (https://github.com/HMS-Analytical-Software/SASUnit/wiki/) 
 and read-only on SourceForge (https://sourceforge.net/projects/sasunit/). 

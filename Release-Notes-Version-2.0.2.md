@@ -54,7 +54,7 @@ Fixed bugs:
 ##### Test coverage
 
 
-* Macros names that are contained in other macro names are now ahndled correctly.
+* Macros names that are contained in other macro names are now handled correctly.
 * e.g. Macro1 and Macro1_14 are treated seperately.
 
 
@@ -146,7 +146,7 @@ None.
 * In some cases SASUnit couldn't find the source code of the macro and therefore the description of the test scenario was missing. 
     * Fixed using a default from the test database
 * Incorrect behaviour of assertText and assertImage
-    * If one results is missing, the assert now grants access to the existing result
+    * If one results is missing, the assert now grants access to the existing result
 
 
 #### New features
@@ -198,7 +198,7 @@ None.
             * Under Linux ImageMagick is also used
                 * Version 6.6.9-7 or higher is needed. Earlier versions do not deliver a proper return code
     * assertExternal
-        * A generic assert that calls an shell script and evaluates the return code of the shell script.assertText and assertImage are two specific implementations of assertExternal.
+        * A generic assert that calls an shell script and evaluates the return code of the shell script. assertText and assertImage are two specific implementations of assertExternal.
 
 
 #### Enhancements

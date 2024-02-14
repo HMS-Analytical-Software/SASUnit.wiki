@@ -1,4 +1,4 @@
-Tickets can have the following status, depending on the [type of ticket](Ticket%20Types): 
+Tickets can have the following status, depending on the [type of ticket](Ticket-Types): 
 
 
 ##### Ticket status for requirement type tickets

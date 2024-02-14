@@ -5,7 +5,7 @@ Milestone names follow this convention:
 * ordinary milestones: v\<major release\>.\<minor release\> or v\<major release\>.\<minor release\>.\<fix no.\>, where \<fix no.\> is being used for quick fixes to recent releases. The numbering of releases starts with 1 and the frequency of increment is decided by project managers. An example is v2.1 or v2.1.1 for the first quick fix for version 2.1.
 * development milestones: d\<major release\>.\<minor release\>.\<number\> where \<number\> is a consecutive numbering of development milestones per minor release.
 
-Milestones are being assigned to tickets as part of the [ticket workflow](Ticket%20Workflow).
+Milestones are being assigned to tickets as part of the [ticket workflow](Ticket-Workflow).
 
 \
-Back to [Release Management Guidelines](Release%20Management%20Guidelines).
+Back to [Release Management Guidelines](Release-Management-Guidelines).

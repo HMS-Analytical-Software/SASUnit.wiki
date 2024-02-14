@@ -439,7 +439,7 @@ When you click on No. 006 you will see more details for this test case and that 
 
 When looking at the overview of the test scenarios you can see that the description of our test scenario is missing. For this description we need a DoxyGen tag in our macro getFirstNobs\_test.sas. So we need to add the following code at the beginning and end of our test program.
 
-SASUnit uses a built-in documentation feature for program documentatio since release 1.6 though no DoxyGen resources are used any more and there is no need to install DoxyGen anymore. SASUnit supports some DoxyGen tags and has a similar behaviour. A list of supported tags is onclude in the How to section ([read more...](How%20to%20and%20Best%20Practices)).
+SASUnit uses a built-in documentation feature for program documentatio since release 1.6 though no DoxyGen resources are used any more and there is no need to install DoxyGen anymore. SASUnit supports some DoxyGen tags and has a similar behaviour. A list of supported tags is onclude in the How to section ([read more...](How-to-and-Best-Practices)).
 
 Please make sure to leave a blank line after your tag because a DoxyGen-Tag ends at a blank line or a new tag. For more information about how to use DoxyGen and further tags refer to [DoxyGen Documentation](http://www.stack.nl/~dimitri/doxygen/manual/index.html%20"DoxyGen%20Documentation"). 
 

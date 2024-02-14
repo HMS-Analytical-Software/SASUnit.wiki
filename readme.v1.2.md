@@ -10,12 +10,12 @@ SASUnit requires SAS. SAS is a product and registered trademark of SAS Institute
 
 SASUnit contains parts of Doxygen (http://www.doxygen.org).
 
-Release notes (changes since previous version, supported and tested environments) can be found at https://sourceforge.net/p/sasunit/wiki/Release%20Notes%20Version%201.2/.
+Release notes (changes since previous version, supported and tested environments) can be found at https://sourceforge.net/p/sasunit/wiki/Release-Notes-Version-1.2/.
 
-For installation and initial operation see https://sourceforge.net/p/sasunit/wiki/Installation%20and%20initial%20operation/.
+For installation and initial operation see https://sourceforge.net/p/sasunit/wiki/Installation-and-initial-operation/.
 
-For how to start with unit testing of SAS programs see https://sourceforge.net/p/sasunit/wiki/Getting%20started%20with%20unit%20testing%20of%20SAS%20programs/.
+For how to start with unit testing of SAS programs see https://sourceforge.net/p/sasunit/wiki/Getting-started-with-unit-testing-of-SAS-programs/.
 
 Development of SASUnit is hosted on SourceForge (https://sourceforge.net/projects/sasunit/) and all source code, documentation and support options can be found there.
 
-Back to [User's Guide](User's%20Guide)
+Back to [User's Guide](User's-Guide)

@@ -40,7 +40,7 @@ Changes since version 1.5
 
 ** Major Changes **
 
-* There's a new chapter in SASUnit Users' Guide:  [Best Practice configuring SASUnit](Best%20practice%20configuring%20SASUnit)
+* There's a new chapter in SASUnit Users' Guide:  [Best Practice configuring SASUnit](Best-practice-configuring-SASUnit)
 * SASUnit has now a built-in feature for program documentation and no longer needs DoxyGen.
 
 ** New features **
@@ -60,7 +60,7 @@ Changes since version 1.5
             * Under Linux ImageMagick is also used
                 * Version 6.6.9-7 or higher is needed. Earlier versions do not deliver a proper return code
     * assertExternal
-        * A generic assert that calls an shell script and evaluates the return code of the shell script.assertText and assertImage are two specific implementations of assertExternal.
+        * A generic assert that calls an shell script and evaluates the return code of the shell script. assertText and assertImage are two specific implementations of assertExternal.
 
 ** Enhancements **
 
@@ -79,7 +79,7 @@ Changes since version 1.3
 
 ** Major Changes **
 
-* Getting started section is completed in a first version (See [Getting started with unit testing of SAS programs](Getting%20started%20with%20unit%20testing%20of%20SAS%20programs))
+* Getting started section is completed in a first version (See [Getting started with unit testing of SAS programs](Getting-started-with-unit-testing-of-SAS-programs))
 * A video covering all topics of Getting started is hosted on YouTube ([Video: SASUnit Getting Started](http://www.youtube.com/watch?v=Kc66hADHNyI))
 * SASUnit still ships with a DoxyGen configuration file,  that is bound to DoxyGen Version 1.8.2
 * SASUnit does no longer use DoxyGen resources

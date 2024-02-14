@@ -29,7 +29,7 @@ This section will guide you through the whole process of creating your own SASUn
 ### Add your style definition to %\_report_createstyles
 
 The first step is to create your style definition in PROC TEMAPLATE. These definitions are stored here: [SASUnit style definitions](http://sasunit.sourceforge.net/v170/rep/pgm__reportcreatestyle.html)
-This style definitions are copies of styles.default. You can any style as parent. Import is that you add all necessary style elements definied here: [Concepts for SASUnit style](Concepts%20for%20SASUnit%20style)
+This style definitions are copies of styles.default. You can any style as parent. Import is that you add all necessary style elements definied here: [Concepts for SASUnit style](Concepts-for-SASUnit-style)
 
 
 ### Create the &lt;YourStyle&gt;\_PROC_TEMPLATE.css

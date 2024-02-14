@@ -18,4 +18,4 @@ For how to start with unit testing of SAS programs see <https://sourceforge.net/
 
 Development of SASUnit is hosted on SourceForge (https://sourceforge.net/projects/sasunit/) and all source code, documentation and support options can be found there.
 
-Back to [User's Guide](User's%20Guide)
+Back to [User's Guide](User's-Guide)

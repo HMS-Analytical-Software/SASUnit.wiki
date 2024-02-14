@@ -8,7 +8,7 @@ SASUnit is a [unit testing](http://en.wikipedia.org/wiki/Unit_testing) framework
 
 **Users of SASUnit**: please refer to our [User's Guide](User's-Guide).
 
-**Developers of SASUnit**: please refer to our [Development Guidelines](Development%20Guidelines).
+**Developers of SASUnit**: please refer to our [Development Guidelines](Development-Guidelines).
 
 **Users of the ticket system**: please refer to our [Ticket Management Guidelines](Ticket-Management-Guidelines).
 

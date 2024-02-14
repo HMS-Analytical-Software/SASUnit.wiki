@@ -8,12 +8,12 @@ You can find a copy of the GNU General Public License in the file gpl.txt of the
 
 SASUnit requires SAS. SAS is a product and registered trademark of SAS Institute, Cary, NC (http://www.sas.com).
 
-Release notes (changes since previous version, supported and tested environments) can be found at [Release Notes 1.5](https://sourceforge.net/p/sasunit/wiki/Release%20Notes%20Version%201.5/%20"Current%20Release%20Notes").
+Release notes (changes since previous version, supported and tested environments) can be found at [Release Notes 1.5](https://sourceforge.net/p/sasunit/wiki/Release-Notes-Version-1.5/-"Current-Release-Notes").
 
-For installation and initial operation see [Installation and Initial Operation](https://sourceforge.net/p/sasunit/wiki/Installation%20and%20initial%20operation/).
+For installation and initial operation see [Installation and Initial Operation](https://sourceforge.net/p/sasunit/wiki/Installation-and-initial-operation/).
 
-For how to start with unit testing of SAS programs see [Getting Started](https://sourceforge.net/p/sasunit/wiki/Getting%20started%20with%20unit%20testing%20of%20SAS%20programs/).
+For how to start with unit testing of SAS programs see [Getting Started](https://sourceforge.net/p/sasunit/wiki/Getting-started-with-unit-testing-of-SAS-programs/).
 
 Development of SASUnit is hosted on SourceForge (https://sourceforge.net/projects/sasunit/) and all source code, documentation and support options can be found there.
 
-Back to [User's Guide](User's%20Guide)
+Back to [User's Guide](User's-Guide)
