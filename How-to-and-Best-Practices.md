@@ -41,7 +41,12 @@ So you see if you post questions you can contribute to the contents of this wiki
 
 SASUnit Plugin moves a part of SASUnit configuration (the path to SASUnit installation) into jenkins. Now you can influence SASUnit from within jenkins. The value of the jenkins variable is pass on to SASUnit as an enviroment variable by the \*.ci.\*-scripts.
 Now you can use one(!) jenkins job on nodes with different operating system because paths can be specified on master and node. If no definition on a node is present the definition of the master is used.
-Using the plugIn you can manage multiple SASUnit version under jenkins. 
+Using the plugIn you can manage multiple SASUnit version under jenkins.  
+
+**Currently SASUnit Jenkins PlugIn is not kept up to date.**  
+**DoxyGen is no longer used but the dialog still has the according checkbox.**  
+**HMS has switched to GitHub so the PlugIn can no longer be used.**  
+**Currently there are no plans to update SASUnit Jenkins PlugIn.**  
 
 
 #### SASUnit PlugIn in Jenkins Wiki
