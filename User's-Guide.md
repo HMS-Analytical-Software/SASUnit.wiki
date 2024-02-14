@@ -1,5 +1,5 @@
 
-# <img src=./images/SASUnit_Logo_small.png/ height="28" alt="SASUnit Logo" style="display: inline; margin: 0px 0px -5px 0px "/> SASUnit - Unit testing for SAS(tm)-programs
+# <img src=./images/SASUnit_Logo_small.png height="28" alt="SASUnit Logo" style="display: inline; margin: 0px 0px -5px 0px "/> SASUnit - Unit testing for SAS(tm)-programs
 
 
 ## User's Guide
