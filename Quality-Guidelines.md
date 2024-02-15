@@ -1,14 +1,48 @@
-Before releasing a new version, the following tests have to be run successfully. All deviances have to be documented.
+Before releasing a new version, the following tests have to be condcuted and checked succesfully. All deviances have to be documented.
 
-For all the following checks, use IE9, most current version, unless stated otherwise.
+For all the following checks, use Microsoft Edge in most current version, unless stated otherwise.
 
-For each run of SASUnit, make sure that all other SAS sessions have been close before. Warnings will appear in the logs otherwise. 
-			
-* __On first platform (Windows SAS 9.3 64 bit, OS settings English)__
-	
-    * __run example project test suite in overwrite-mode in English__
-Please note that the purpose of this project is the demonstration of SASUnit functionality to the end user (i.e. the SAS programmer who wants to test his programs) and to serve as a starting point for his own tests. When comparing boxplot results, please note that as always in report inspection there might be some small visual differences between the actual and the expected outcome. 
+SASUnit uses continouus integration (CI), therefore most runs are triggered automatically.
 
+Parts of these test are:
+* __SASUnit self tests__  
+    Please note that the purpose of this test suite is to have a number of tests which check for correct functionality of SASUnit itself. This implies that some tests have to fail and that testing involves checking whether every test has the intended outcome. 
+* __SASUnit example project__  
+    Please note that the purpose of this project is the demonstration of SASUnit functionality to the end user (i.e. the SAS programmer who wants to test his programs) and to serve as a starting point for his own tests. When comparing boxplot results, please note that as always in report inspection there might be some small visual differences between the actual and the expected outcome.   
+
+* __Common functionality moved into CI tool (e.g. GitHub - actions / workflow)__
+    Using a pipleline helps in automating testing and reducing testing afford.
+    Therefore some workflows (aka GitHub actions) were created.
+    This sections focuses on the workflow __test.yaml__ that runs after each push to a branch.
+    The workflow contains the following global tests as jobs:
+    * __Run Self Test__
+        This is a matrix that starts self tests in English and German under Windows 10 (German) and CentOS 7 (English)
+        So this job will run four tests.
+    * __Test Path with spaces__
+        This job tests SASUnit under CentOS with a path that contains spaces to ensure proper handling of this paths.
+
+    Each of these jobs runs the following steps:
+    * __Run SASUnit self tests__
+        * Create SASUnit start scripts by executing sasunit.setup.EE_CI_xx scripts
+        * Run only changed programs  
+          by executing sasunit.\<SASVersion>.\<Operating system>.\<language>.fast.cmd (.sh)
+        * Run all programs with full documnentation  
+          by executing sasunit.\<SASVersion>.\<Operating system>.\<language>.overwrite.full.cmd (.sh)
+    * __Run SASUnit example project__
+        * Create SASUnit start scripts by executing sasunit.setup.EE_CI_xx scripts
+        * Run all programs with full documnentation  
+          by executing sasunit.\<SASVersion>.\<Operating system>.\<language>.overwrite.full.cmd (.sh)
+    * __Test Distribution on Linux System (in /etc /opt /var)__
+        This is recreates the distribution of files and data into /etc, /opt/ and /var tree. The job runs under CentOS.  
+        * Distribute programs and data into the /etc, /opt, /var structure.
+        * Create SASUnit start scripts by executing sasunit.setup.EE_CI_CentOS_etcoptvar.sh.
+        * Run all test of the example project  
+          by executing sasunit.9.4.linux.de.overwrite.full.sh.
+
+* __For first platform: Windows 10, 64-Bit, German / SAS 9.4 64 bit / SASUnit settings English__
+	* __check status of pipelines in CI workflow (GitHub: test.yaml)__  
+        * Check the status of each run noted above.
+    * __Check the example project test suite__  
         * check test scenario page: 
             * All scenarios present? Check with scenario programs.
             * Result as expected for each scenario? Result must be red where indicated in test scenario description, otherwise green or white!
@@ -39,9 +73,7 @@ Please note that the purpose of this project is the demonstration of SASUnit fun
             * correct overall appearance? 
             * run_all.log must not contain any errors or warnings
 	
-    * __run self-test suite in overwrite-mode in English __
-Please note that the purpose of this test suite is to have a number of tests which check for correct functionality of SASUnit itself. This implies that some tests have to fail and that testing involves checking whether every test has the intended outcome. 
-		
+    * __Check the self-test suite__  
         * check test scenario page: 
             * All scenarios present? Check with scenario programs.
             * Result as expected for each scenario? Result must be red where indicated in test scenario description, otherwise green or white! Test scenario number 001 must be red although not stated in the description. 
@@ -61,375 +93,367 @@ Please note that the purpose of this test suite is to have a number of tests whi
         * Check main page of output, 
             * run_all.log must not contain any errors or warnings
             * must be as follows, all links must be functional:
+                <table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
+                style='border-collapse:collapse;border:none'>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Name
+                of project</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border:solid #A3A3A3 1.0pt;
+                border-left:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_project</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border:solid #A3A3A3 1.0pt;
+                border-left:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SASUnit</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Root
+                directory</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_root</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>[check root
+                directory and link]</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Path
+                to test repository</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_target</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>doc/sasunit/en</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Program
+                libraries</span></p>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>(macro
+                autocall paths)</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'><span style='color:black'>&amp;g_sasautos</span></p>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'><span style='color:black'>&amp;g_sasautos1</span></p>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'><span style='color:black'>&amp;g_sasautos2</span></p>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'><span lang=EN-US style='color:black'>&amp;g_sasautos3</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'><span lang=EN-US>saspgm/sasunit</span></p>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'><span lang=EN-US>saspgm/test</span></p>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'><span lang=EN-US>saspgm/test/pgmlib1</span></p>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'><span lang=EN-US>saspgm/test/pgmlib2</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SAS
+                configuration file for test scenarios</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_sascfg</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>bin/sasunit.9.3.windows.en.cfg</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Folder
+                for test data</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_testdata</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>dat</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Folder
+                for reference data</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_refdata</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>dat</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Folder
+                for specification documents</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_doc</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>doc/spec</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Path
+                to SASUnit macros</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_sasunit</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>saspgm/sasunit</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SAS
+                log of reporting job</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'><span lang=EN-US>&nbsp;</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>doc/sasunit/en/run_all.log</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Platform</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;SYSCPL</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>W64_7PRO</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SAS
+                Version</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;SYSVLONG4</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>9.03[id
+                of maintenance release]</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>User
+                ID</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;SYSUSERID</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>[user
+                id of operator]</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SASUnit
+                Language</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SASUNIT_LANGUAGE</span></p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>en</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Number
+                of test scenarios</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'>&nbsp;</p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>189 (6)</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Number
+                of test cases</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'>&nbsp;</p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>515 (3)</span></p>
+                </td>
+                </tr>
+                <tr>
+                <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
+                border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Number
+                of assertions</span></p>
+                </td>
+                <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+                normal'>&nbsp;</p>
+                </td>
+                <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
+                none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
+                padding:4.0pt 4.0pt 4.0pt 4.0pt'>
+                <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>2163 (3)</span></p>
+                </td>
+                </tr>
+                </table>      
 
-<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
- style='border-collapse:collapse;border:none'>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Name
-  of project</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border:solid #A3A3A3 1.0pt;
-  border-left:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_project</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border:solid #A3A3A3 1.0pt;
-  border-left:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SASUnit</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Root
-  directory</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_root</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>[check root
-  directory and link]</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Path
-  to test repository</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_target</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>doc/sasunit/en</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Program
-  libraries</span></p>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>(macro
-  autocall paths)</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'><span style='color:black'>&amp;g_sasautos</span></p>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'><span style='color:black'>&amp;g_sasautos1</span></p>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'><span style='color:black'>&amp;g_sasautos2</span></p>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'><span lang=EN-US style='color:black'>&amp;g_sasautos3</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'><span lang=EN-US>saspgm/sasunit</span></p>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'><span lang=EN-US>saspgm/test</span></p>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'><span lang=EN-US>saspgm/test/pgmlib1</span></p>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'><span lang=EN-US>saspgm/test/pgmlib2</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SAS
-  configuration file for test scenarios</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_sascfg</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>bin/sasunit.9.3.windows.en.cfg</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Folder
-  for test data</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_testdata</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>dat</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Folder
-  for reference data</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_refdata</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>dat</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Folder
-  for specification documents</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_doc</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>doc/spec</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Path
-  to SASUnit macros</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;g_sasunit</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>saspgm/sasunit</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SAS
-  log of reporting job</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'><span lang=EN-US>&nbsp;</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US>doc/sasunit/en/run_all.log</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Platform</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;SYSCPL</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>W64_7PRO</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SAS
-  Version</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;SYSVLONG4</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>9.03[id
-  of maintenance release]</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>User
-  ID</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>&amp;SYSUSERID</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>[user
-  id of operator]</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SASUnit
-  Language</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>SASUNIT_LANGUAGE</span></p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>en</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Number
-  of test scenarios</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'>&nbsp;</p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>[count]</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Number
-  of test cases</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'>&nbsp;</p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>[count]</span></p>
-  </td>
- </tr>
- <tr>
-  <td width=119 valign=top style='width:89.55pt;border:solid #A3A3A3 1.0pt;
-  border-top:none;padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Number
-  of assertions</span></p>
-  </td>
-  <td width=137 valign=top style='width:103.05pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-  normal'>&nbsp;</p>
-  </td>
-  <td width=219 valign=top style='width:164.0pt;border-top:none;border-left:
-  none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
-  padding:4.0pt 4.0pt 4.0pt 4.0pt'>
-  <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-  1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>[count]</span></p>
-  </td>
- </tr>
-</table>
-
-* 
-		
-    * __run example project test suite in overwrite-mode in German__
-        * Compare to English version - differences must be only due to language and run date/time
-		
-    * __run self-test suite in overwrite-mode in German__
-        * Compare to English version - differences must be only due to language and run date/time
-		
-    * __test incremental build facility with example project__
+    * __test incremental build facility with example project__  
+        On a local checkout of the cuurent version do the following checks:
         * Touch (save without changes) programs example/saspgm/nobs.sas and getvars_test.sas
         * Run example project test suite in non-overwrite-mode in English
         * Check last run date/time on scenario overview page - must have been updated for nobs.sas and getvars.sas tests and unchanged for all other scenarios except for scenario tree1_test.sas which will always run.
@@ -437,40 +461,26 @@ Please note that the purpose of this test suite is to have a number of tests whi
         * Check generation date/time of a small sample of test case details pages of test cases for nobs.sas and getvars.sas - must have been updated
         * Check generation date/time of a small sample of test case details pages of other test cases - must be unchanged
 			
-    * __run doxygen for example project__
-        * Check whether report has been created properly and all programs have been documented
-        * Check contents of navigation tree 
-        * Check complete documentation for a small sample of programs
-    * __run doxygen for self test project__
-        * Check whether report has been created properly and all programs have been documented
-			
     * __Check rendering in Firefox (latest version)__
+        * Open report of example project (Windows SAS 9.3 64 bit, OS settings German, SASUnit English) in Firefox (latest version) and compare with IE9
+        * open doxygen for example project in Firefox (latest version) and compare with IE9
+    * __Check rendering in Chrome (latest version)__
         * Open report of example project (Windows SAS 9.3 64 bit, OS settings German, SASUnit English) in Firefox (latest version) and compare with IE9
         * open doxygen for example project in Firefox (latest version) and compare with IE9
 	
 * __On each of the following further platforms repeat the following steps__
     * __Platforms__
-        * __Windows 7 64 German / SAS 9.3 64 bit__
-        * __Windows 7 64 English / SAS 9.3 32 bit__
-        * __Windows 7 64 English / SAS 9.2 32 bit__
-        * __Linux Ubuntu 12.04 LTS / SAS 9.3 64 bit__
-        * __Linux Suse 10.3 / SAS 9.2 32 bit__
+        * __Windows 10, 64-Bit, German / SAS 9.4 64 bit / SASUnit settings English__
+        * __CentOS 7 / SAS 9.4 64 bit / SASUnit settings English__
+        * __CentOS 7 / SAS 9.4 64 bit / with spaces__
+        * __CentOS 7 / SAS 9.4 64 bit / etc_opt_var__
     * __Steps__
-        * __run example project test suite in overwrite-mode in English __
+        * __Check example project test suite__
             * compare to baseline: compare all main pages and a sample of the test case details pages
-        * __run self-test suite in overwrite-mode in English __
+        * __Check self-test suite__
             * compare to baseline: compare all main pages and a sample of the test case details pages
-        * __run example project test suite in overwrite-mode in German__
-            * compare to baseline: compare all main pages and a sample of the test case details pages
-        * __run self-test suite in overwrite-mode in German__
-            * compare to baseline: compare all main pages and a sample of the test case details pages
-        * __test incremental build facility with example project__
-            * same procedure as specified with baseline above
-        * __run doxygen for example project__
-            * compare to baseline
-        * __run doxygen for self test project__
-            * compare to baseline
-    *  "Compare to baseline" means: Compare the results on each platform to the results of the baseline (Windows 7 64 English / SAS 9.3 64 bit) above. Compare HTML reports using Firefox (latest version) under Microsoft Windows 7. 
+    *  "Compare to baseline" means:  
+    Compare the results on each platform to the results of the baseline (Windows 10, 64-Bit,  English / SAS 9.3 64 bit) above. Compare HTML reports using Firefox (latest version) under Microsoft Windows 7. 
     * Please note that the sort order of test scenarios differs between Windows and Linux: Linux ignores the underscore when sorting scenario program names while windows doesn't.  
 
 Back to [Development Guidelines](Development-Guidelines)
