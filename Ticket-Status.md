@@ -8,6 +8,10 @@ Tickets can have the following status, depending on the [type of ticket](Ticket-
 * **completed**: The ticket has been successfully implemented and has been closed by a project manager.
 * **not planned**: The ticket has been rejected and closed by a project manager.
 
+Additional information can be provided via labels
+* **deprecated**: Issue is no longer aüpplicable
+* **rejected**: Issue will not be worked on
+
 See also [Ticket Workflow](Ticket-Workflow).
 
 \
