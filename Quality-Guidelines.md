@@ -32,7 +32,7 @@ __Each of these jobs runs the following steps:__
     * Create SASUnit start scripts by executing sasunit.setup.EE_CI_xx scripts
     * Run all programs with full documnentation  
       by executing sasunit.\<SASVersion>.\<Operating system>.\<language>.overwrite.full.cmd (.sh)
-* __Test Distribution on Linux System (in /etc /opt /var)__
+* __Test Distribution on Linux System (in /etc /opt /var)__  
     This is recreates the distribution of files and data into /etc, /opt/ and /var tree. The job runs under CentOS.  
     * Distribute programs and data into the /etc, /opt, /var structure.
     * Create SASUnit start scripts by executing sasunit.setup.EE_CI_CentOS_etcoptvar.sh.
