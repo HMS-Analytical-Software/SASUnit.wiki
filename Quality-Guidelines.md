@@ -4,43 +4,43 @@ For all the following checks, use Microsoft Edge in most current version, unless
 
 SASUnit uses continouus integration (CI), therefore most runs are triggered automatically.
 
-Parts of these test are:
+__Parts of these test are:__
 * __SASUnit self tests__  
     Please note that the purpose of this test suite is to have a number of tests which check for correct functionality of SASUnit itself. This implies that some tests have to fail and that testing involves checking whether every test has the intended outcome. 
 * __SASUnit example project__  
     Please note that the purpose of this project is the demonstration of SASUnit functionality to the end user (i.e. the SAS programmer who wants to test his programs) and to serve as a starting point for his own tests. When comparing boxplot results, please note that as always in report inspection there might be some small visual differences between the actual and the expected outcome.   
 
-* __Common functionality moved into CI tool (e.g. GitHub - actions / workflow)__
-    Using a pipleline helps in automating testing and reducing testing afford.
-    Therefore some workflows (aka GitHub actions) were created.
-    This sections focuses on the workflow __test.yaml__ that runs after each push to a branch.
-    The workflow contains the following global tests as jobs:
-    * __Run Self Test__
-        This is a matrix that starts self tests in English and German under Windows 10 (German) and CentOS 7 (English)
-        So this job will run four tests.
-    * __Test Path with spaces__
-        This job tests SASUnit under CentOS with a path that contains spaces to ensure proper handling of this paths.
+__Common functionality moved into CI tool (e.g. GitHub - actions / workflow)__  
+    Using a pipleline helps in automating testing and reducing testing effort.  
+    Therefore some workflows (aka GitHub actions) were created.  
+    This sections focuses on the workflow __test.yaml__ that runs after each push to a branch.  
+    The workflow contains the following global tests as jobs:  
+* __Run Self Test__  
+    This is a matrix that starts self tests in English and German under Windows 10 (German) and CentOS 7 (English).
+    So this job will run four tests.
+* __Test Path with spaces__  
+    This job tests SASUnit under CentOS with a path that contains spaces to ensure proper handling of this paths.  
 
-    Each of these jobs runs the following steps:
-    * __Run SASUnit self tests__
-        * Create SASUnit start scripts by executing sasunit.setup.EE_CI_xx scripts
-        * Run only changed programs  
-          by executing sasunit.\<SASVersion>.\<Operating system>.\<language>.fast.cmd (.sh)
-        * Run all programs with full documnentation  
-          by executing sasunit.\<SASVersion>.\<Operating system>.\<language>.overwrite.full.cmd (.sh)
-    * __Run SASUnit example project__
-        * Create SASUnit start scripts by executing sasunit.setup.EE_CI_xx scripts
-        * Run all programs with full documnentation  
-          by executing sasunit.\<SASVersion>.\<Operating system>.\<language>.overwrite.full.cmd (.sh)
-    * __Test Distribution on Linux System (in /etc /opt /var)__
-        This is recreates the distribution of files and data into /etc, /opt/ and /var tree. The job runs under CentOS.  
-        * Distribute programs and data into the /etc, /opt, /var structure.
-        * Create SASUnit start scripts by executing sasunit.setup.EE_CI_CentOS_etcoptvar.sh.
-        * Run all test of the example project  
-          by executing sasunit.9.4.linux.de.overwrite.full.sh.
+Each of these jobs runs the following steps:
+* __Run SASUnit self tests__
+    * Create SASUnit start scripts by executing sasunit.setup.EE_CI_xx scripts
+    * Run only changed programs  
+      by executing sasunit.\<SASVersion>.\<Operating system>.\<language>.fast.cmd (.sh)
+    * Run all programs with full documnentation  
+      by executing sasunit.\<SASVersion>.\<Operating system>.\<language>.overwrite.full.cmd (.sh)
+* __Run SASUnit example project__
+    * Create SASUnit start scripts by executing sasunit.setup.EE_CI_xx scripts
+    * Run all programs with full documnentation  
+      by executing sasunit.\<SASVersion>.\<Operating system>.\<language>.overwrite.full.cmd (.sh)
+* __Test Distribution on Linux System (in /etc /opt /var)__
+    This is recreates the distribution of files and data into /etc, /opt/ and /var tree. The job runs under CentOS.  
+    * Distribute programs and data into the /etc, /opt, /var structure.
+    * Create SASUnit start scripts by executing sasunit.setup.EE_CI_CentOS_etcoptvar.sh.
+    * Run all test of the example project  
+      by executing sasunit.9.4.linux.de.overwrite.full.sh.
 
 * __For first platform: Windows 10, 64-Bit, German / SAS 9.4 64 bit / SASUnit settings English__
-	* __check status of pipelines in CI workflow (GitHub: test.yaml)__  
+    * __check status of pipelines in CI workflow (GitHub: test.yaml)__  
         * Check the status of each run noted above.
     * __Check the example project test suite__  
         * check test scenario page: 
