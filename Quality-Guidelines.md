@@ -21,7 +21,7 @@ __Common functionality moved into CI tool (e.g. GitHub - actions / workflow)__
 * __Test Path with spaces__  
     This job tests SASUnit under CentOS with a path that contains spaces to ensure proper handling of this paths.  
 
-Each of these jobs runs the following steps:
+__Each of these jobs runs the following steps:__
 * __Run SASUnit self tests__
     * Create SASUnit start scripts by executing sasunit.setup.EE_CI_xx scripts
     * Run only changed programs  
@@ -39,6 +39,7 @@ Each of these jobs runs the following steps:
     * Run all test of the example project  
       by executing sasunit.9.4.linux.de.overwrite.full.sh.
 
+__Procedure to thoroughly test all environments:__
 * __For first platform: Windows 10, 64-Bit, German / SAS 9.4 64 bit / SASUnit settings English__
     * __check status of pipelines in CI workflow (GitHub: test.yaml)__  
         * Check the status of each run noted above.
