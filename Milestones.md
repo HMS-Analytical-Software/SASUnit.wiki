@@ -1,4 +1,6 @@
-A milestone is a timeframe for the completion of a set of requirements or a set of task assignments. There are ordinary milestones for requirements and developer milestones for task assignments, the latter being only necessary for complex releases. For simple releases, ordinary milestones also can be used for task assignments. 
+A milestone is a timeframe for the completion of a set of requirements or a set of task assignments.  
+There are ordinary milestones for requirements and developer milestones for task assignments, the latter being only necessary for complex releases.  
+For simple releases, ordinary milestones also can be used for task assignments. 
 
 Milestone names follow this convention:
 
@@ -8,7 +10,7 @@ __v\<major release\>.\<minor release\>__ or __v\<major release\>.\<minor release
  __d\<major release\>.\<minor release\>.\<number\>__ where __\<number\>__ is a consecutive numbering of development milestones per minor release.
 * __non-release milestones:__  
 It should be possible to have milestones not attached to any SASUnit release.  
-Changes to GitHub workflows or documentation can be ggregated here.
+Changes to GitHub workflows or documentation can be aggregated here.
 
 Milestones are being assigned to tickets as part of the [ticket workflow](Ticket-Workflow).
 
