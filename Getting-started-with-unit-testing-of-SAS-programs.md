@@ -1,7 +1,5 @@
 
 # Terminology
-
-
 **Test Macro:**
 SAS Code that needs to be tested.
 
@@ -17,35 +15,25 @@ The collection of all test cases for one or more test macro. A scenario covers a
 **Test driver:**
 A program that represents a test scenario.
 
-
 # Installation
-
-
-
 ## Prerequisites
-
-
-Windows or Linux or AIX  
-SAS® 9.4, 9.3 or 9.2 in English or German
-
-
+Windows or Linux or experimental AIX  
+SAS® 9.4 in English or German
 
 ## Download and unpack ZIP-file
 
-
-Download the current SASUnit-Version from 
-[sourceforge.net/projects/sasunit/](https://sourceforge.net/projects/sasunit/)  
+Download the current SASUnit-Version from [GitHub](https://github.com/HMS-Analytical-Software/SASUnit/releases) or as legacy from [sourceforge.net/projects/sasunit/](https://sourceforge.net/projects/sasunit/)  
+Choose the release file appropriate for your operating system
 Unpack the downloaded ZIP-file at your preferred location. For example C:\\sasunit.
 
-*For non-Windows users:* Since the zip-file was packed in Windows you need to unpack it on a windows client and copy the files to your target platform using WinSCP or similar. This ensures correction of CR/LF (carriage return / line feed) in text and program files. Unpacking the archive directly on LINUX requires additional steps to clean CR/LF in text and program files.
-
-After installation your folder structure should look like this:
-
-![Installation_1_FolderStructure](http://sasunit.sourceforge.net/wikiimages/2_Installation_1_FolderStructure.png)
+After installation your folder structure should look like this:  
+__SASUnit folder__  
+![Installation_1_FolderStructure](https://github.com/HMS-Analytical-Software/SASUnit/wiki/images/SASUnit_Logo_small.png/2_Installation_1_FolderStructure.png)  
 **example:** includes a sample program to practice SASUnit and to ensure the proper functionality of SASUnit (Operational Qualification). Inside the example folder there is a predefined example to test SASUnit and to learn what SASUnit is all about.  
 **saspgm:** includes the macro code for the Unit Testing Framework
 
-![Installation_2_BinFolder](http://sasunit.sourceforge.net/wikiimages/2_Installation_2_BinFolder.png)
+__Example bin folder__  
+![Installation_2_BinFolder](https://github.com/HMS-Analytical-Software/SASUnit/wiki/images/2_Installation_2_BinFolder.png)  
 **bin:** Includes all the scripts to run the SASUnit-code depending on which version of SAS® and which operating system you are running.
 
 ![Installation_3_DatFolder](http://sasunit.sourceforge.net/wikiimages/2_Installation_3_DatFolder.png)
