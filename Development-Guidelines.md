@@ -10,7 +10,4 @@
 * [Deployment Guidelines](Deployment-Guidelines)
 <br><br>
 
-* [Usage notes for the project environment](Usage-notes-for-the-project-environment)   
-<br>
-
 Back to [SASUnit Documentation Home](Home)
