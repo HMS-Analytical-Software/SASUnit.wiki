@@ -20,11 +20,10 @@ You always have a triplet of files:
 **sasunit.setup.9.4.de.cmd**: Will create script files using german as SASUnit language.  
 This represents the script under Windows
 
-There is also a triplet with ending **.sh** for Linux environments.
+If you are running SASUnit thne the triplest has then ending **.sh**.
 
-And there still is a third triplet with **asIs** in the name that uses the traditionell folderstructure.  
+And there a second triplet with **asIs** in the name that uses the traditionell folderstructure.  
 The ones mentioned above use the new folder structure we impemented.
-
 
 ## Why is there a new folder structure?
 
