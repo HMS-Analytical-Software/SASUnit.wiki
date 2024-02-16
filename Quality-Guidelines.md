@@ -408,7 +408,7 @@ __Procedure to thoroughly test all environments:__
                 none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
                 padding:4.0pt 4.0pt 4.0pt 4.0pt'>
                 <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>189 (6)</span></p>
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Self Tests:<br/>&nbsp;&nbsp;&nbsp;189 (6)<br/>Example project:<br/>&nbsp;&nbsp;&nbsp;12 (1)</span></p>
                 </td>
                 </tr>
                 <tr>
@@ -428,7 +428,7 @@ __Procedure to thoroughly test all environments:__
                 none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
                 padding:4.0pt 4.0pt 4.0pt 4.0pt'>
                 <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>515 (3)</span></p>
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Self Tests:<br/>&nbsp;&nbsp;&nbsp;516 (2)<br/>Example project:<br/>&nbsp;&nbsp;&nbsp;55 (1)</span></p>
                 </td>
                 </tr>
                 <tr>
@@ -448,7 +448,7 @@ __Procedure to thoroughly test all environments:__
                 none;border-bottom:solid #A3A3A3 1.0pt;border-right:solid #A3A3A3 1.0pt;
                 padding:4.0pt 4.0pt 4.0pt 4.0pt'>
                 <p class=MsoNormal style='margin-top:1.0pt;margin-right:0cm;margin-bottom:
-                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>2163 (3)</span></p>
+                1.0pt;margin-left:0cm;line-height:normal'><span lang=EN-US style='color:black'>Self Tests:<br/>&nbsp;&nbsp;&nbsp;2165 (2)<br/>Example project:<br/>&nbsp;&nbsp;&nbsp;142 (1)</span></p>
                 </td>
                 </tr>
                 </table>      
