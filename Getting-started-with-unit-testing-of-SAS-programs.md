@@ -28,7 +28,7 @@ Unpack the downloaded ZIP-file at your preferred location. For example C:\\sasun
 
 After installation your folder structure should look like this:  
 __SASUnit folder__  
-![Installation_1_FolderStructure](./wiki/images/2_Installation_1_FolderStructure.png)  
+![Installation_1_FolderStructure](./images/2_Installation_1_FolderStructure.png)  
 **example:** includes a sample program to practice SASUnit and to ensure the proper functionality of SASUnit (Operational Qualification). Inside the example folder there is a predefined example to test SASUnit and to learn what SASUnit is all about.  
 **saspgm:** includes the macro code for the Unit Testing Framework
 
