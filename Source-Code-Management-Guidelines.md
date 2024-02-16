@@ -1,3 +1,8 @@
+## How to start developing?
+SASUnit is now hosted on GitHub, so any developer needs to have Git installed on his local development environment.  
+It is intended that all developers work in a local copy of the private SASUnit repository SASUnitDev
+
+## Linking tickets (issues) and implementation (branches)
 Any changes to the code to add a __new feature__ to the project should be triggered by a __ticket__.  
 
 Each new feature should idealy be implemented in __one feature branch__.
