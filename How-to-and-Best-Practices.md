@@ -66,10 +66,10 @@ Using the plugIn you can manage multiple SASUnit version under jenkins.
 
 Displaying SASUnit logfiles in jenkins is done by using post build step "Archive the Artifacts". Just tell that you search the whole workspace for log files. Ant syntax to do that is "**/\*.log".
 In the screenshots you will see that there are to serch request. One for \*run_all.log and one for \*junit.xml
-![Postbuild ArchiveArtifatcs](http://sasunit.sourceforge.net/wikiimages/PostBuild_ArchiveArtifacts.png)
+![Postbuild ArchiveArtifatcs](./images/PostBuild_ArchiveArtifacts.png)
 
 This is the result in Jenkins:
-![Jenkins ArchiveArtifatcs](http://sasunit.sourceforge.net/wikiimages/Jenkins_Artifacts.png)
+![Jenkins ArchiveArtifatcs](./images/Jenkins_Artifacts.png)
 
 
 #### 
@@ -102,7 +102,7 @@ The only thing left to do is telling Jenkins where to search for this file:
 **/\*junit.xml tells jenkins to search all folder in the workspace for "\*junit.xml"
 
 This is the result in Jenkins:
-![Jenkins TestResults](http://sasunit.sourceforge.net/wikiimages/Jenkins_TestResults.png)
+![Jenkins TestResults](./images/Jenkins_TestResults.png)
 
 
 #### 
@@ -116,4 +116,4 @@ In our SASUnit tests there are to different calls to SASUnit, that create two di
 ![Postbuild PublishHTML](http://sasunit.sourceforge.net/wikiimages/PostBuild_PublishHTML.png)
 
 This is the result in Jenkins:
-![Jenkins HTMLReports](http://sasunit.sourceforge.net/wikiimages/Jenkins_HTMLReports.png)
+![Jenkins HTMLReports](./images/Jenkins_HTMLReports.png)
