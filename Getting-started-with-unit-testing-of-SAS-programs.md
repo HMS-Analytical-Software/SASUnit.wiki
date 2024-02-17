@@ -420,7 +420,7 @@ Adjust the values as described [here](Explaining-SASUnit-setup-script).
 ​3. Copy or generate macros in your macros folder. These macros can either be the code to be tested or supplementary code. Generate tests in your tests folder.  
 ​4. Copy the file run\_all.sas from example\\saspgm to your tests folder  
 ​5. Adjust autocall paths in the run\_all file
-![OwnProject_4_runAllChanges](http://sasunit.sourceforge.net/wikiimages/9_OwnProject_4_runAllChanges.png)
+![9_OwnProject_4_runAllChanges](./images/9_OwnProject_4_runAllChanges.png)
 
 Now you can start the script file and have a look at Documentation output when clicking on myOwnProject\\testreport\\rep\\index.html
 
