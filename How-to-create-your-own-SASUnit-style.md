@@ -112,7 +112,7 @@ If you want the tabs look different you need to change their definiiton.
 ### Copy your css files to SASUnit resources
 
 The next step is to copy those two css files into your SASUnit implementation under **.../resources/html/css**
-![Copy_CSS_Files](http://sasunit.sourceforge.net/wikiimages/Copy_CSS_Files.png)
+![Copy_CSS_Files](./images/Copy_CSS_Files.png)
 
 
 ### Tell SASUnit to use your style
