@@ -28,23 +28,23 @@ Unpack the downloaded ZIP-file at your preferred location. For example C:\\sasun
 
 After installation your folder structure should look like this:  
 __SASUnit folder__  
-![Installation_1_FolderStructure](./images/2_Installation_1_FolderStructure.png)  
+![2_Installation_1_FolderStructure](./images/2_Installation_1_FolderStructure.png)  
 **example:** includes a sample program to practice SASUnit and to ensure the proper functionality of SASUnit (Operational Qualification). Inside the example folder there is a predefined example to test SASUnit and to learn what SASUnit is all about.  
 **saspgm:** includes the macro code for the Unit Testing Framework
 
 __Example bin folder__  
-![Installation_2_BinFolder](./images/2_Installation_2_BinFolder.png)  
+![2_Installation_2_BinFolder](./images/2_Installation_2_BinFolder.png)  
 **bin:** Includes SASUnit setup scripts depending on which operating system you are running. Currently there is only support for SAS® 9.4
 SASUnit setup scripts will create different shells scripts for running the SASUnit-code depending on which version of SAS® and which operating system you are running.
 For more details take a look [here](Explaining-SASUnit-setup-script)
 
 __Example dat folder__  
-![Installation_3_DatFolder](./images/2_Installation_3_DatFolder.png)  
+![2_Installation_3_DatFolder](./images/2_Installation_3_DatFolder.png)  
 **dat:** Contains test- and reference data that is used in the SASUnit
 examples.
 
 __Example <\language> folder__  
-![Installation_4_DocFolder](./images/2_Installation_4_DocFolder.png)  
+![2_Installation_4_DocFolder](./images/2_Installation_4_DocFolder.png)  
 **\<language>:** Contains SASUnit outputs and configuration files
 refer to the results page. The SASUnit documentation is stored in
 subdirectories.  
@@ -56,7 +56,7 @@ subdirectories.
 **\<language>\\testdb:** Contains all SAS files of SASUnit (tsu, scn, cas, tst)
 
 __Example \<language>\\doc folder__  
-![Installation_5_DocSASUnitEnFolder](./images/2_Installation_5_DocSASUnitEnFolder.png)  
+![2_Installation_5_DocSASUnitEnFolder](./images/2_Installation_5_DocSASUnitEnFolder.png)  
 **css:** contains the css styles used in SASUnit  
 **images:** contains icons used in the SASUnit documentation  
 **js:** contains java scripts for sorting tables ans tree view functionality  
@@ -109,8 +109,13 @@ The naming convention is as follows: Sasunit.\<SASVersion\>.\<OS\>.\<Language\>
       </td>
     </tr>
     <tr>
-      <td>sasunit.&lt;SASVersion&gt;.&lt;OS&gt;.&lt;Language&gt;.full.cmd</td>
+      <td>sasunit.&lt;SASVersion&gt;.&lt;OS&gt;.&lt;Language&gt;.overwrite.full.cmd</td>
       <td>Run SASUnit suite and scenarios with all functionality.<br>
+      </td>
+    </tr>
+    <tr>
+      <td>sasunit.&lt;SASVersion&gt;.&lt;OS&gt;.&lt;Language&gt;.reports_only.cmd</td>
+      <td>Creates SASUnit documentation without running scenarios.<br>
       </td>
     </tr>
     <tr>
@@ -122,47 +127,63 @@ The naming convention is as follows: Sasunit.\<SASVersion\>.\<OS\>.\<Language\>
 
 Double click on the filename that fits your needs. A console and a batch version of SAS® will start. If you start one of the above script files only the changed test scenarios will be executed.  
 The inffix *.overwrite.* will execute all test scenarios independent of any changes made in the test macros.  
-![Documentation_1_Console](./images/4_Documentation_1_Console.png)
+![4_Documentation_1_Console](./images/4_Documentation_1_Console.png)
 
 SASUnit now checks the example code, which you find in sasunit\\example\\saspgm. This folder contains a program and testcase for each example. The testcase is always named *\*\_test.sas* at the end.
 
 ## SASUnit Test Documentation
 Once the script is done you will find the results in the folder sasunit\\example\\doc.  
-<img src="http://sasunit.sourceforge.net/wikiimages/4_Documentation_2_DocFolder.png" alt="Documentation_2_DocFolder" width="100%">
+!["4_Documentation_2_DocFolder](./images/4_Documentation_2_DocFolder.png)
 
 Have a look at the documentation. Depending on the language settings you chose you double click on the equivalent HTML-file. Your standard browser will open and forward you to the main page of SASUnit Test Documentation.  
-<img src="http://sasunit.sourceforge.net/wikiimages/4_Documentation_3_Main.png" alt="Documentation_3_Main" width="100%">
+!["4_Documentation_3_Main](./images/4_Documentation_3_Main.png)  
 
 The Tab „Test Scenarios“ shows an overview of the different tests, where you can find them and when they were executed.  
-<img src="http://sasunit.sourceforge.net/wikiimages/4_Documentation_4_TestScenario.png" alt="Documentation_4_TestScenario" width="100%">
+!["4_Documentation_4_TestScenario](./images/4_Documentation_4_TestScenario.png)  
 
 In SASUnit you see at a glance if your code is correct. The checkbox shows the results.  
-![Documentation_5_TestCorrect](http://sasunit.sourceforge.net/wikiimages/4_Documentation_5_TestCorrect.png) - test turned out correct
+![4_Documentation_5_TestCorrect](./images/4_Documentation_5_TestCorrect.png) - test turned out correct
 
-![Documentation_6_TestNeedsManualCheck](http://sasunit.sourceforge.net/wikiimages/4_Documentation_6_TestNeedsManualCheck.png) - test needs a manual check
+![4_Documentation_6_TestNeedsManualCheck](./images/4_Documentation_6_TestNeedsManualCheck.png) - test needs a manual check
 
-![Documentation_7_TestIncorrect](http://sasunit.sourceforge.net/wikiimages/4_Documentation_7_TestIncorrect.png) - test result is not correct
+![4_Documentation_7_TestIncorrect](./images/4_Documentation_7_TestIncorrect.png) - test result is not correct
 
-When clicking on the failed scenario (No. 004) you can see that the test scenario contains 6 tests and one of them failed. This is also the tab “Test cases” which lists all test cases for each test scenario with detailed information and a link to the log file when clicking on the Last Run.
-<img src="http://sasunit.sourceforge.net/wikiimages/4_Documentation_8_TestCases.png" alt="Documentation_8_TestCases" width="100%">
+When clicking on the failed scenario (No. 010) you can see that the test scenario contains 6 tests and one of them failed. This is also the tab “Test cases” which lists all test cases for each test scenario with detailed information and a link to the log file when clicking on the Last Run.  
+![4_Documentation_8_TestCases](./images/4_Documentation_8_TestCases.png)
 
-You will get a detailed description of every executed assertion when you click on a test scenario and then on a test case. Here for example you find an overview of test scenario 1 and test case 3. As you can see it shows which assertion was executed, some details about the ran test and the expected and actual results.
-<img src="http://sasunit.sourceforge.net/wikiimages/4_Documentation_9_DetailedTestCase.png" alt="Documentation_9_DetailedTestCase" width="100%">
+You will get a detailed description of every executed assertion when you click on a test scenario and then on a test case. Here for example you find an overview of test scenario 4 and test case 3. As you can see it shows which assertion was executed, some details about the ran test and the expected and actual results.
+![4_Documentation_9_DetailedTestCase](./images/4_Documentation_9_DetailedTestCase.png)
 
 When clicking on the last tab you will find an overview of all units that where tested in this test scenario. There is a Column “Test Coverage” – this is only shown when using SAS9.3 or higher. 
-<img src="http://sasunit.sourceforge.net/wikiimages/4_Documentation_10_UnitsUnderTest.png" alt="Documentation_10_UnitsUnderTest" width="100%">
+![4_Documentation_10_UnitsUnderTest](./images/4_Documentation_10_UnitsUnderTest.png)
 
 The Column “Test Coverage” gives you an overview of how much code is covered. For example when looking at the Unit under Test boxplot.sas one can see that not all of the code is covered. When clicking on the 97 you will get coloured code with a colour legend.
-<img src="http://sasunit.sourceforge.net/wikiimages/4_Documentation_11_CodeCoverageColours.png" alt="Documentation_11_CodeCoverageColours" width="100%">
-<img src="http://sasunit.sourceforge.net/wikiimages/4_Documentation_12_CodeCoverageCode.png" alt="Documentation_12_CodeCoverageCode" width="100%">
+![4_Documentation_11_CodeCoverageColours](./images/4_Documentation_11_CodeCoverageColours.png)
+![4_Documentation_12_CodeCoverageCode](./images/4_Documentation_12_CodeCoverageCode.png)
 
 
 ## Logfiles
+Each SASUnit Session generates its own logfiles and stores them in the coeesponding folder under \<language\>.  
+### SASUnit test suite log files in Folder \<language\>\\logs
+In the folder \<language\>\\logs you can find three log files:
+* log4sasunit\_run\_all.log
+This log is written by the SASUnit test suite. This log combines controller and report generation
+* log4sasunit\_suite.log
+This log holds aggregated information of the SASUnit runs like message from \%init_sasunit and whhich scenarios are started.
+* log4sasunit\_asserts.log
+The last log file is experimental and contains messages from all asserts. This is the first step towards running SASUnit without test data base.
+### SASUnit test scenarios log files in Folder \<language\>\\scn_logs
+This folder cotains many log files starting with 000.log. It contains messages of the test for spawning SAS sessions.
+Each scneario can have multiple log files (examples for scenario 1).
+* 001.log
+The pverall log of that scenario
+* 001\_nnn.log
+Each test case has it's own log file.
+* 001.tcg
+File with the information for the test coverage
 
-
-Each SASUnit Session generates its own logfiles and stores them in doc\\sasunit\\\<language\>\\log. The log of controller and report are combined into one log which is called run\_all.log and can be found directly in the sasunit\\\<language\> folder.  
-For each test scenario there is one logfile per test case and a different logfile for the rest like the preliminary code and asserts.  
-![Documentation_13_Logs](http://sasunit.sourceforge.net/wikiimages/4_Documentation_13_Logs.png)
+Here is the overview of the scenario process with log file names:
+![Documentation_13_Logs](./images/4_Documentation_13_Logs.png)
 
 
 
@@ -313,13 +334,15 @@ Check whether a condition is true.
 
 
 Add two new SAS® files to the folder sasunit\\example\\saspgm.  
-Call them for our example *getFirstNobs\_test.sas*and*getFirstNobs.sas.* The test will check if
-your SAS® program writes the first 5 observations of a SAS® table to a new table. 
+Call them for our example __getfirstnobs\_test.sas__ and __getfirstnobs.sas__.  
+The test will check if your SAS® program writes the first 5 observations of a SAS® table to a new table. 
 
-Open the test file *getFirstNobs\_test.sas* in your preferred SAS® development environment and write the following code into it:
+Open the test file __getfirstnobs\_test.sas__ in your preferred SAS® development environment and write the following code into it:
 
 ~~~~~~
-%initTestCase (i_object = getFirstNobs.sas, i_desc = %STR(My first Testscenario))
+%initScenario(i_desc=Test scenario for getFirstNObs.sas);
+
+%initTestCase (i_object = getFirstNObs.sas, i_desc = %STR(My first Testscenario))
 
 DATA work.expected;
    SET SASHELP.class (obs = 5);
@@ -336,13 +359,15 @@ RUN;
                 , i_desc       = compare estimated values) 
 %assertLog()
 
-%endTestcase
+%endTestcase()
+
+%endScenario()
 ~~~~~~
 
-Paste the following code to the *getFirstNobs.sas* file
+Paste the following code to the __getFirstNObs.sas__ file
 
 ~~~~~~
-%Macro getFirstNobs ( i_input =, i_output = );
+%Macro getFirstNObs ( i_input =, i_output = );
 
    DATA &i_output.;
       SET &i_input. (obs = 5);
@@ -355,64 +380,26 @@ Paste the following code to the *getFirstNobs.sas* file
 ## Execute the test
 
 
-After you have written and saved your macro and test code start the batch file again.  
+After you have written and saved your macro and test code, start the batch file again.  
 SASUnit now checks for all the test files in the saspgm folder and executes new and changed tests.
 
 
 ## Look at the results
 
 
-So now you can refresh your browser showing the SASUnit Test Documentation and will find the new generated test in the tab “test scenarios”. Here you can see that No. 006 is our newly written SASUnit test and that it works correctly.
-<img src="http://sasunit.sourceforge.net/wikiimages/8_ExecuteTest_1_ScenariosWithout.png" alt="ExecuteTest_1_ScenariosWithout" width="100%">
+So now you can refresh your browser showing the SASUnit Test Documentation and will find the new generated test in the tab “test scenarios”. Here you can see that No. 009 is our newly written SASUnit test and that it works correctly.
+![8_ExecuteTest_1_ScenariosWithout](./images/8_ExecuteTest_1_ScenariosWithout.png)
 
-When you click on No. 006 you will see more details for this test case and that each assertion succeeded.
-<img src="http://sasunit.sourceforge.net/wikiimages/8_ExecuteTest_2_DetailsForTest.png" alt="ExecuteTest_2_DetailsForTest" width="100%">
-
-When looking at the overview of the test scenarios you can see that the description of our test scenario is missing. For this description we need a DoxyGen tag in our macro getFirstNobs\_test.sas. So we need to add the following code at the beginning and end of our test program.
+When you click on No. 009 and then on the first (and only) test case you will see more details for this test case and that each assertion succeeded.
+![8_ExecuteTest_2_DetailsForTest](./images/8_ExecuteTest_2_DetailsForTest.png)
 
 SASUnit uses a built-in documentation feature for program documentatio since release 1.6 though no DoxyGen resources are used any more and there is no need to install DoxyGen anymore. SASUnit supports some DoxyGen tags and has a similar behaviour. A list of supported tags is onclude in the How to section ([read more...](How-to-and-Best-Practices)).
 
 Please make sure to leave a blank line after your tag because a DoxyGen-Tag ends at a blank line or a new tag. For more information about how to use DoxyGen and further tags refer to [DoxyGen Documentation](http://www.stack.nl/~dimitri/doxygen/manual/index.html%20"DoxyGen%20Documentation"). 
 
-~~~~~~
-/**
-\brief Tests for getFirstNobs.sas
-
-*/ /** \cond */
-
-
-%initTestCase (i_object = getFirstNobs.sas
-               , i_desc = %STR(My first Testscenario))
-
-DATA work.expected;
-   SET SASHELP.class (obs = 5);
-RUN;
- 
-%getFirstNobs (i_input = SASHELP.class
-             , i_output = work.output)
-                            
-%endTestcall()
-
-%assertColumns (  i_actual     =  work.output
-                , i_expected   = work.expected
-                , i_desc       = compare estimated values)
- 
-%assertLog()
-%endTestcase
-
-/** \endcond */
-~~~~~~
-
-After adding the DoxyGen tag save your SAS code and execute the batch file again. The overview of the test scenario should look like this now.
-<img src="http://sasunit.sourceforge.net/wikiimages/8_ExecuteTest_3_ScenariosWithTag.png" alt="ExecuteTest_4_ScenariosWithTag" width="100%">
-
 For SASUnit 1.3 and higher you do not need to set a DoxyGen tag. If nothing is set the Documentation will show the name of the test scenario as shown as follows for test scenario 2:
-<img src="http://sasunit.sourceforge.net/wikiimages/8_ExecuteTest_4_ScenariosWithoutTag.png" alt="ExecuteTest_4_ScenariosWithoutTag" width="100%">
-
 
 # Creating your own project
-
-
 ​1. Create a folder structure that includes the following folder:
 
 - bin
@@ -422,16 +409,13 @@ For SASUnit 1.3 and higher you do not need to set a DoxyGen tag. If nothing is s
 - a folder for the documentation
 
 This is what your folder structure could be like:  
-![OwnProject_1_FolderStructure](http://sasunit.sourceforge.net/wikiimages/9_OwnProject_1_FolderStructure.png)
+![9_OwnProject_1_FolderStructure](./images/9_OwnProject_1_FolderStructure.png)
 
 ​2. Copy all needed script files to your bin folder  
-![OwnProject_2_BinFolder](http://sasunit.sourceforge.net/wikiimages/9_OwnProject_2_BinFolder.png)
+![9_OwnProject_2_BinFolder](./images/9_OwnProject_2_BinFolder.png)
 
-- Adjust SASUNIT\_ROOT in the script file  
-![OwnProject_3_CMDChanges](http://sasunit.sourceforge.net/wikiimages/9_OwnProject_3_CMDChanges.png)
-
-- Adjust installation paths in script and config file  
-![OwnProject_4_ConfigChanges](http://sasunit.sourceforge.net/wikiimages/9_OwnProject_4_ConfigChanges.png)
+- Adjust paths in the sasunit.setup.9.4.cmd shell script  
+Adjust the values as described [here](Explaining-SASUnit-setup-script).
 
 ​3. Copy or generate macros in your macros folder. These macros can either be the code to be tested or supplementary code. Generate tests in your tests folder.  
 ​4. Copy the file run\_all.sas from example\\saspgm to your tests folder  
