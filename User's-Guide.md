@@ -8,7 +8,7 @@ SASUnit is a unit testing framework for SAS(TM)-programs. It can be used for the
 
 * [System Requirements](System-Requirements)
 * [Readme file and licence information](readme)
-* [Installation and initial operation](Installation-and-initial-operation)
+* Installation and initial operation is merge into [Getting started with unit testing of SAS programs](Getting-started-with-unit-testing-of-SAS-programs)
 * [Getting started with unit testing of SAS programs](Getting-started-with-unit-testing-of-SAS-programs) ([corresponding video on YouTube](http://www.youtube.com/watch?v=Kc66hADHNyI))
 * [How to and Best Practices](How-to-and-Best-Practices)
 
