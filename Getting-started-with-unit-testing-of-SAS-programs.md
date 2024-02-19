@@ -65,7 +65,7 @@ __Example \<language>\\doc folder__
 **testDoc:** contains the SASUnit test documentation  
 
 
-## Configuration
+# Configuration
 The process of configuring and running SASUnit setup scripts is already discussed [here](Explaining-SASUnit-setup-script)
 
 # Documentation
