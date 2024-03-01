@@ -96,7 +96,7 @@ Explaining the variables
 * **SASUNIT_ROOT**:  
 Points to the root folder of SASUnit. This folder must contain the folders resources and saspgm.  
 * **SASUNIT_PROJECTROOT**:  
-Is the base folder of your project you want to test with SASUnit. The **setup scripts** interpret this folder as a working folder and expects all files (including your programs to test) inside. We will remove this restrictions in the future. You can still configure SASUnit to work accordingly see #20. There we outlined a work around with minimal effort.  
+Is the base folder of your project you want to test with SASUnit. The **setup scripts** interpret this folder as a working folder and expects all files (including your programs to test) inside. We will remove this restrictions in the future. You can still configure SASUnit to work accordingly see [Issue 20](#20). There we outlined a work around with minimal effort.  
 * **SASUNIT_TESTDB_PATH**:  
 Points to the folder were SASUnit stores the test database  
 * **SASUNIT_LOG_PATH**:  
