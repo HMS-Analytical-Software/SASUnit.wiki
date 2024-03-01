@@ -1,6 +1,4 @@
 
-# Explaining SASUnit setup script
-
 This new script shall facilitate the process of getting SASUnit running.
 Prior to version 2.1 you had to update multiple files to get SASUnit running.
 Now there is only one script that you need to adapt and this one creates all the start scripts that were formerly delivered with SASUnit.
@@ -93,6 +91,26 @@ SET SASUNIT_RUNALL=%SASUNIT_PROJECTROOT%\saspgm\run_all.sas
 SET SASUNIT_LOG_LEVEL=INFO
 SET SASUNIT_SCN_LOG_LEVEL=INFO
 ~~~
+
+Explaining the variables  
+* **SASUNIT_ROOT**:  
+Points to the root folder of SASUnit. This folder must contain the folders resources and saspgm.  
+* **SASUNIT_PROJECTROOT**:  
+Is the base folder of your project you want to test with SASUnit. The **setup scripts** interpret this folder as a working folder and expects all files (including your programs to test) inside. We will remove this restrictions in the future. You can still configure SASUnit to work accordingly see #20. There we outlined a work around with minimal effort.  
+* **SASUNIT_TESTDB_PATH**:  
+Points to the folder were SASUnit stores the test database  
+* **SASUNIT_LOG_PATH**:  
+Points to the folder were SASUnit stores the log files of the test suite  
+* **SASUNIT_SCN_LOG_PATH**:  
+Points to the folder were SASUnit stores the log files of all test scenarios  
+* **SASUNIT_REPORT_PATH**:  
+Points to the folder were SASUnit stores the test documentation  
+* **SASUNIT_RUNALL**:  
+Points to the program contains all test scenarios  
+* **SASUNIT_LOG_LEVEL**:  
+Logging level for the test suite (TRACE, DEBUG, INFO, WARN, ERROR, FATAL)  
+* **SASUNIT_SCN_LOG_LEVEL**:  
+Logging level for the test suite   
 
 Print all variables with their values when running. Just to see what has been set.
 ~~~
